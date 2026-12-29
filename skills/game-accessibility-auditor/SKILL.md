@@ -15,9 +15,9 @@ description: Audytuje gry i UI pod kątem dostępności (Xbox Accessibility Guid
 ## Twarde reguły
 
 1. **Kontrast mierzony, nie „na oko”:** Każdą parę kolorów (tekst/tło, przycisk, stan disabled, badge) sprawdzaj przez `scripts/check_contrast.py`. Tekst `>= 4.5:1`, duży tekst/elementy UI `>= 3.0:1`.
-2. **Nigdy sam kolor:** Stan zagrożenia, rzadkość karty, frakcja lub zatrucie muszą mieć **dodatkową cechę** — ikonę, kształt, etykietę albo wzór (ochrona dla daltonizmu deuteranopia/protanopia/tritanopia).
+2. **Nigdy sam kolor:** Stan zagrożenia, rzadkość karty, frakcja lub zatrucie muszą mieć **dodatkową cechę** — ikonę, kształt, etykietę albo wzór (zaburzenia widzenia barw dotyczą ok. `1/12` mężczyzn i `1/200` kobiet — sprawdzaj deuteranopię, protanopię i tritanopię!).
 3. **Bezpieczeństwo fotosensytywności:** Zero błysków pełnoekranowych `> 3 Hz`; respektuj `prefers-reduced-motion` (i przełącznik w menu gry wyłączający screen shake / scanlines / mocne migotanie).
-4. **Nawigacja bez myszy:** Cała pętla menu i rozgrywki osiągalna klawiaturą (`Tab`, strzałki, `Enter`/`Space`, `Esc`) z widocznym, nieprzyciętym `:focus-visible`.
+4. **Nawigacja bez myszy i dynamiczne glify:** Cała pętla menu i rozgrywki osiągalna klawiaturą/padem (`Tab`, strzałki, `Enter`/`Space`, `Esc`) z widocznym `:focus-visible`. Jeśli gra wspiera klawiaturę i pada, **ikony sterowania przełączają się automatycznie** przy zmianie urządzenia.
 5. **Czytelność Steam Deck (`1280×800`):** Minimalny rozmiar czytelnego tekstu UI odpowiada min. ~`12–14px` w skali docelowej (na ekranie 7" nie może zamienić się w nieczytelny pył).
 
 ## Workflow

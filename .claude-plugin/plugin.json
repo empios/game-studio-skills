@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "1.3.0",
-  "description": "37 wyspecjalizowanych skilli studia gier w 11 działach (w tym Dział 2D, Dział Klimatu Gatunkowego i reguły anty-slop r/aigamedev) z bramkami G1-G6, makietami 2D/Blender 3D, flow Nano Banana -> lokalne ComfyUI i obowiązkową redakcją humanizer-polish.",
+  "version": "1.4.0",
+  "description": "38 wyspecjalizowanych skilli studia gier w 11 działach (w tym Dział 2D, Dział 3D i Animacji, Dział Klimatu Gatunkowego i reguły anty-slop r/aigamedev) z bramkami G1-G6, makietami 2D/Blender 3D, flow Nano Banana -> lokalne ComfyUI i obowiązkową redakcją humanizer-polish.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"

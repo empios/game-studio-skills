@@ -16,6 +16,7 @@
 | Cięcie sprite-sheetów, chroma-key, atlas WebP | `sprite-and-atlas-engineer` |
 | **Makieta 3D**, greybox 3D, proporcje, kamera | `blender-3d-mockup` |
 | Finalny model 3D, retopo, UV, bake, LOD, GLB | `blender-3d-production` *(po G2!)* |
+| **Rigging 3D, animacja, retargeting, IK/foot-lock, state machine, mikro-ruch UI** | `animation-and-rigging-artist` *(po G2/G3!)* |
 | Spójność stylu, *art bible*, odbiór makiet i kotwicy | `art-director` |
 | Koncept, *moodboard*, *anchor frame* (subskrypcja) | `concept-gen-subscription` *(np. Nano Banana)* |
 | Batch wariantów, inpaint, upscale, tekstury lokalnie | `comfyui-local-pipeline` *(po G3!)* |

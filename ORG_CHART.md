@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**37 ról (skilli)** w **11 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
+**38 ról (skilli)** w **11 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
 
 ## Dział 0 — Kierownictwo i Produkcja (2)
 
@@ -35,12 +35,13 @@
 | `character-and-animation-2d-artist` | 2D Character & Animation Artist | *Scale lineup* (G2), *anchor frame* (G3) | Paski klatek (4 fazy ataku) lub *cutout* + `timing-sheet.json` | Nie pakuje atlasu (`sprite-and-atlas-engineer`) ani nie koduje AI |
 | `sprite-and-atlas-engineer` | 2D Sprite & Atlas Tech Artist | Surowe paski/arkusze 2D | Wycięte klatki (chroma-peel), atlas WebP + JSON, *contact sheet* (`sprite_tools.py`) | Nie projektuje ramek 9-slice UI (`game-ui-designer`) |
 
-## Dział 4 — Dział 3D: Makiety i Produkcja w Blenderze (2)
+## Dział 4 — Dział 3D i Animacja: Makiety, Produkcja, Rigging (3)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
 | `blender-3d-mockup` | Blender Blockout / Greybox Artist | Brief wymiarowy, referencje 2D / Nano Banana | `*.blend` + skrypty `bpy`, rendery *clay*, sylwetka, *turntable* (bramka G2!) | Nie robi retopo, UV ani eksportu końcowego GLB |
 | `blender-3d-production` | 3D Production Artist | Zaakceptowany blockout z G2 | Retopo, UV, bake map, LOD0–2, `*.glb` + test *round-trip* i manifest | Nie zmienia proporcji bez zgody `art-director` / G2 |
+| `animation-and-rigging-artist` | Technical Animator & Rigger | Model `LOW` (`>= 3` pętle na stawach), referencje `0°/90°` | Rig (`RIG_DEF`/`RIG_CTRL`), klipy `*.glb`/`.fbx`, `anim-state-machine.json`, `anim-events.json`, mikro-ruch UI | Nie rysuje sprite-sheetów 2D (`character-and-animation-2d-artist`) ani nie robi *hit-stop* (`game-feel-and-juice`) |
 
 ## Dział 5 — Kierownictwo Artystyczne i Hybrydowy Pipeline Graficzny (4)
 

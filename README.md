@@ -1,12 +1,12 @@
 # game-studio-skills
 
-Kompletny system **37 wyspecjalizowanych skilli** działających jak pracownicy prawdziwego studia gier (11 działów) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
+Kompletny system **38 wyspecjalizowanych skilli** działających jak pracownicy prawdziwego studia gier (11 działów) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
 ## Najważniejsze zasady studia
 
-1. **Jedna czynność = jeden pracownik (skill):** 37 niezależnych ról w 11 działach zamiast jednego przeładowanego promptu. `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
+1. **Jedna czynność = jeden pracownik (skill):** 38 niezależnych ról w 11 działach zamiast jednego przeładowanego promptu. `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
 2. **Najpierw klimat do gatunku, bez klisz (*Mood Dossier*):** `genre-mood-director`, `color-script-and-lighting-mood` i `audio-and-pacing-mood-curator` dobierają świeży klimat, paletę i profil dźwiękowy do gatunku przed jakimikolwiek makietami i artem.
 3. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
    - Design → 1-stronicowy `game-brief.md` i symulacja matematyczna przed kodem.
@@ -37,7 +37,7 @@ Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla 
          ▼  [G2: Mockup / Blockout Gate — bez zgody brak implementacji!]
 2. Art & Pipeline 2-etap. art-director -> concept-gen-subscription (Nano Banana)
                           -> comfyui-local-pipeline (ComfyUI lokalne)
-                          -> Dział 2D (tilemap + animacja + sprite_tools) / blender-3d-production
+                          -> Dział 2D (tilemap + animacja + sprite_tools) / blender-3d-production + animation-and-rigging-artist
                           -> asset-provenance-archivist
          │
          ▼  [G3: Anchor Art Gate]
@@ -63,14 +63,14 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 37 pracowników w 11 działach (Handoff IN/OUT)
+├── ORG_CHART.md                         # 38 pracowników w 11 działach (Handoff IN/OUT)
 ├── PIPELINE.md                          # 7 faz produkcji i 6 twardych bramek Stage Gate
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
 │   └── sync_to_project.py               # syndykacja skilli/pakietów do repozytoriów gier + SHA-256
 ├── templates/                           # gotowe szablony artefaktów studia (brief, GDD, gate, bug)
-├── skills/                              # 37 skilli bazowych (każdy <= 500 linii!)
+├── skills/                              # 38 skilli bazowych (każdy <= 500 linii!)
 └── packs/                               # ładowane WYŁĄCZNIE per projekt (bez Context Storm!)
     ├── engines/blood-engine/
     └── genres/{deckbuilder-roguelite,topdown-survival-horror}/

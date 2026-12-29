@@ -19,7 +19,8 @@ description: Projektuje i buduje dopracowane, diegetyczne UI wewnątrz gry (HUD,
 - **Bez klonów gatunkowych:** Nie kopiuj estetyki Hearthstone (owalne portrety, niebieskie kryształy, błyszczące złoto) do horroru, sci-fi ani gier taktycznych.
 - **Zero fioletowego AI-slopu i ścian tekstu:** Bez neonowego fioletu, tęczowych obramowań, gradientowych nagłówków, pulsujących pigułek ani *„paragraphs of purple text”* — podawaj krótkie, skanowalne wartości z czytelnym wyróżnieniem odstępstw (na kartach: krótki efekt na przodzie, notatka fabularna na rewersie!).
 - **„Draw the UI like a sprite”:** W pixel arcie i stylizowanym 2D dawaj ramkom UI tę samą skalę pikseli (wyłącznie całkowitą, np. `4×` w 1080p), obrys `1 art-pixel`, ścięte rogi i światło z lewego górnego rogu co sprite’y — menu nie może „wisieć” nad grą.
-- **Diegetyka z umiarem (bez tanich hintów):** Zamiast luźnych podpowiedzi (`"E / Space: next"`) używaj diegetycznych fiszek/malowanych keycapów osadzonych w świecie gry — bez zasłaniania danych.
+- **Diegetyka z umiarem (bez tanich hintów):** Zamiast luźnych podpowiedzi (`"E / Space: next"`) używaj diegetycznych fiszek/malowanych keycapów osadzonych w świecie gry — i **przełączaj glify dynamicznie (klawiatura ↔ pad)**.
+- **Pierwsze wrażenie menu głównego:** Zawsze umieszczaj **czytelny tytuł/logo + subtelne ożywienie tła** (w koordynacji z `animation-and-rigging-artist`, respektując `prefers-reduced-motion`). Nie pokazuj waluty meta-progresji ani questów na głównym menu od pierwszej sekundy (fałszywy sygnał P2W).
 - **Zero kolizji tekstu:** Jawne prostokąty przy `1280×720` (`margin >= 16px`, `gap >= 8px`, `tabular-nums` dla liczb dynamicznych).
 
 ## 2. System 3-warstwowych tokenów i motywów

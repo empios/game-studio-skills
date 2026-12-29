@@ -3,8 +3,12 @@
 - **Wersja:** `0.1` · **Data:** `YYYY-MM-DD` · **Bramka:** `G1: Concept Gate`
 - **Status:** `DRAFT | APPROVED`
 
-## 1. Jedno zdanie (Pitch)
+## 1. Jedno zdanie (Pitch & Pozycjonowanie)
 > [Kto] robi [co] w [jakim świecie], żeby [cel], mimo że [główne napięcie].
+- Pozycjonowanie: *„To jak [X], ale lepsze dla [gracza], bo [konkretna korzyść].”*
+- `3` wydane *comps* (gry, które gracz już kupił):
+- Dla kogo ta gra **NIE jest**:
+- Osoba z prawem weta na bramkach / *runway* w miesiącach:
 
 ## 2. Fantazja i czasowniki gracza (max 3–5)
 - Fantazja:

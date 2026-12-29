@@ -18,18 +18,18 @@ description: Tworzy makiety 2D (greybox/whitebox), metryki zasięgu, pętle takt
 2. **Greybox przed dekoracją:** Makieta zawiera wyłącznie podłogę, ściany, drzwi, spawn, cel, osłony i zagrożenia — bez tekstur.
 3. **Gwarancja łączności (BFS):** W `procgen` każdy seed musi gwarantować ścieżkę `spawn → klucz/cel` oraz co najmniej 1 pętlę taktyczną (*flanking route*), żeby unikać frustrujących korytarzy jednokierunkowych.
 4. **Rytm napięcia:** Przeplataj strefy `bezpieczne/oddech → presja → kulminacja → nagroda`, używając *landmarks* do orientacji gracza bez minimapy.
-5. **Bezpieczne spawny:** Nigdy nie umieszczaj gracza w zasięgu natychmiastowego trafienia ani na polu zagrożenia (np. kwas/ogień).
+5. **Bezpieczne spawny i FTUE *kishōtenketsu* (pierwsze 5 min bez ścian tekstu):** Nigdy nie umieszczaj gracza w zasięgu natychmiastowego trafienia. Nowe mechaniki wprowadzaj w 4 krokach (wzór Nintendo): *Wprowadzenie* (bezpiecznie, bez porażki) → *Rozwinięcie* → *Twist* → *Rozwiązanie/Payoff*. Groźną pułapkę pokaż najpierw bezpiecznie albo **na NPC/wrogu**.
 
 ## Workflow
 
 1. Zdefiniuj tabelę metryk (`player_radius`, `move_speed`, `sight_range`, `min_corridor_tiles`, `room_sizes`).
-2. Rozrysuj schemat poziomów / reguł `procgen` (np. pokoje + korytarze L, testy kolizji prostokątów, bez nakładania).
+2. Rozrysuj schemat poziomów / reguł `procgen` (pokoje + korytarze L, testy kolizji prostokątów) oraz **pierwsze 5 minut (`kishōtenketsu`)** dla 1. kluczowej mechaniki.
 3. Zweryfikuj graf łączności (BFS od spawnu do każdego pokoju/celu) i rozstaw `landmarks` + punkty zasobów.
 4. Zapisz `design/level-metrics.md` i przekaż do bramki **G2** (oraz dalej do `gameplay-engineer`, `game-ai-engineer`, `vfx-and-shader-artist`).
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Wszystkie szerokości i odległości wywiedzione z metryk kolidera gracza.
-- [ ] Potwierdzona łączność `spawn → cel` na wieloseedowym teście (zero wysp).
-- [ ] Zdefiniowano strefę bezpieczeństwa przy spawnie i min. 1 pętlę taktyczną.
+- [ ] Potwierdzona łączność `spawn → cel` na wieloseedowym teście (zero wysp) + bezpieczny spawn i min. 1 pętla taktyczna.
+- [ ] Zaplanowano pierwsze 5 minut (*kishōtenketsu*, zero 3–4 zdaniowych ścian tekstu w tutorialu).
 - [ ] Brak dekoracji przed akceptacją greyboxa na bramce G2.

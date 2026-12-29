@@ -17,7 +17,7 @@ description: Projektuje obowiązkowe makiety UI (wireframe, architektura ekranó
 1. **Reguła 4 mockupów (zero CSS/Canvas bez wyboru człowieka):** Żaden layout nie trafia do implementacji, dopóki człowiek nie zobaczy **4 wariantów makiety** i nie wybierze jednego (*agent dobrze buduje styl, źle wybiera*). Najpierw rozrysuj prostokąty stref, hierarchię uwagi i przepływ (Menu → Gra → Pauza → Wynik → Retry).
 2. **Bezpieczne marginesy, zwięzłość i niezerowe przerwy:** Projektuj jawnie pod `1280×720` oraz `1280×800` (Steam Deck) z marginesem `>= 16px`, odstępem `>= 8px` i `tabular-nums`. Ograniczaj słowa na HUD (unikaj ścian tekstu — skanowalne wartości + wyraźne odstępstwa zamiast „398 słów w trakcie walki”).
 3. **Zapas `+35%` pod język polski:** Każdy slot na tekst (przycisk, etykieta karty, tooltip) projektuj z zapasem długości względem angielskiego szkicu — bez ucinania polskich końcówek.
-4. **Wszystkie 8 stanów:** Zanotuj zachowanie dla stanów: *default, hover, focus-visible, active, disabled, selected, error, empty/loading*.
+4. **Wszystkie 8 stanów i 1. wrażenie menu:** Zanotuj stany (*default, hover, focus-visible, active, disabled, selected, error, empty/loading*). Na **menu głównym** zawsze zaplanuj **widoczny tytuł/logo + subtelny ruch w tle** (statyczne bez tytułu wygląda jak niedokończone), **dynamiczne ikony klawiatura↔pad** i **ukryj walutę meta-progresji / questy na 1. ekranie** (nie wywołuj fałszywego wrażenia P2W!).
 5. **Wyraźny podział zakresu UI:** Dla każdego ekranu oznacz w makiecie właściciela implementacji: `CHROME -> anti-ai-slop-design` albo `DIEGETIC IN-GAME -> game-ui-designer`.
 
 ## Workflow

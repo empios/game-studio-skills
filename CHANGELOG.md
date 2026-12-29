@@ -2,6 +2,22 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.4.0] - 2026-12-29
+
+### Dodane
+- **Nowy pracownik #38 — `skills/animation-and-rigging-artist/` (Dział 4 — Dział 3D i Animacja):** rigging 3D (`>= 3` pętle krawędzi na stawach, rozdział `RIG_DEF` vs `RIG_CTRL`), *weight painting*, retargeting, IK/foot-lock (`foot slide < 3 mm`), wykresy prędkości / łuki, grafy przejść (`anim-state-machine.json`), `anim-events.json` (`footstep`/`impact`/`cancel`) i koordynacja mikro-ruchów UI/menu.
+- **`skills/playtest-visual-reviewer/references/blind-playtest-protocol.md`:** protokół ślepego playtestu z ludźmi (*„zamknij się i patrz”*, macierz `Częstotliwość × Wpływ`, podział QA vs playtest vs oficjalne demo).
+
+### Poprawione (klasyczny i współczesny game dev poza AI)
+- **`release-and-trailer-producer/references/store-specs-2026.md`:** korekta `Coming Soon` z `T-12 tyg.` na **`6–12 mies.`** przed premierą; progi wishlist `06.2026` (`5k/8k/50k/90k`), mediana konwersji GameDiscoverCo **`10,5%`** (`0,5×/1×/2×`), Next Fest `02.2026` (mediana **`806`**), krótsze demo targowe vs domowe.
+- **`game-director-brief` & `templates/game-brief.md`:** zdanie pozycjonujące (*„jak X, ale lepsze dla Y, bo Z”*), `3` wydane *comps*, *„dla kogo NIE jest”*, *runway* i osoba z prawem weta.
+- **`scope-and-change-controller`:** *Vertical Slice* jako kontrakt zakresu, *„iteracja zastępuje, creep dokłada”*, lista cięć „6 mies. wcześniej” i odświeżanie konkurencji gatunku na bramkach.
+- **`level-designer`:** FTUE / *kishōtenketsu* (4 kroki bez ścian tekstu, bezpieczna prezentacja zagrożeń / na NPC).
+- **`art-director`:** gradient jasności Valve Dota 2 (ciemniej u stóp → jaśniej na głowie/torsie), *areas of rest vs detail* i *hue shifting* w rampach.
+- **`game-feel-and-juice`:** *hit-stop* `40–160 ms`, mechaniki *forgiveness* (*coyote time* `80–150 ms`, *input buffer* `100–120 ms`, *early fall*, *anti-gravity apex*, *corner clip*), zasada izolacji efektów (*wyłącz wszystkie i dodawaj po jednym*).
+- **`ui-wireframe-mockup`, `game-ui-designer`, `game-accessibility-auditor`:** animowane menu główne + widoczne logo, dynamiczne ikony klawiatura↔pad, niepokazywanie waluty meta na menu od 1. sekundy, wskaźnik częstości daltonizmu (`~1/12` mężczyzn, `~1/200` kobiet).
+- Aktualizacja `ORG_CHART.md` (38 ról w 11 działach), `PIPELINE.md` (G3–G5), `routing-table.md`, `README.md`, `plugin.json`, `marketplace.json`.
+
 ## [1.3.0] - 2026-12-29
 
 ### Dodane (automatyczne skrypty QA warstwy graficznej)
