@@ -19,6 +19,7 @@ description: Audytuje gry i UI pod kątem dostępności (Xbox Accessibility Guid
 3. **Bezpieczeństwo fotosensytywności:** Zero błysków pełnoekranowych `> 3 Hz`; respektuj `prefers-reduced-motion` (i przełącznik w menu gry wyłączający screen shake / scanlines / mocne migotanie).
 4. **Nawigacja bez myszy i dynamiczne glify:** Cała pętla menu i rozgrywki osiągalna klawiaturą/padem (`Tab`, strzałki, `Enter`/`Space`, `Esc`) z widocznym `:focus-visible`. Jeśli gra wspiera klawiaturę i pada, **ikony sterowania przełączają się automatycznie** przy zmianie urządzenia.
 5. **Czytelność Steam Deck (`1280×800`):** Minimalny rozmiar czytelnego tekstu UI odpowiada min. ~`12–14px` w skali docelowej (na ekranie 7" nie może zamienić się w nieczytelny pył).
+6. **European Accessibility Act (`EAA`, Dyrektywa `(UE) 2019/882`, od `28.06.2025`):** Nowe serwisy internetowe, sklepy e-commerce, koszyk/płatności, aplikacje mobilne i usługi online kierowane do konsumentów w UE muszą spełniać wymogi dostępności od startu (starsze usługi mają okres przejściowy do `28.06.2030`). Dla gier *via WWW* i sklepów bezpośrednich audytuj **cały *web chrome* (logowanie, nawigację, checkout, ustawienia, czytnik ekranu/ARIA)** i oznacz sporny zakres samej rozgrywki do weryfikacji z `compliance-and-rating-officer`.
 
 ## Workflow
 

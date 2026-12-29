@@ -1,7 +1,7 @@
 # game-studio-skills
 
 [![Validate Skills](https://github.com/empios/game-studio-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/empios/game-studio-skills/actions/workflows/validate-skills.yml)
-[![Version](https://img.shields.io/badge/version-1.9.0-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.10.0-2563eb)](CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-70%20(47%20core%20%2B%2023%20packs)-059669)](#english)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 

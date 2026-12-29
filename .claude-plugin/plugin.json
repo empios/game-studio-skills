@@ -1,6 +1,6 @@
 {
   "name": "game-studio-skills",
-  "version": "1.9.0",
+  "version": "1.10.0",
   "description": "Modułowe studio gier (70 skilli, 2 wejścia: G0 przejęcie / G1 nowa gra): Moduł 1 Indie (47), AA (7), AAA (7), Multiplayer (4), Gry via WWW / sfgame-like (2) i 3 pakiety silnika/gatunku.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",

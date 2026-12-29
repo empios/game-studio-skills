@@ -2,6 +2,16 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.10.0] - 2026-12-29
+
+### Dodane i zaktualizowane (Fala 1 — prawo UE/PL 2025–2027 + CI Node 24)
+- **`compliance-and-rating-officer` (`SKILL.md` + `references/pegi-2026-and-steam-ai.md`):**
+  - **EU CPC — waluty wirtualne (`21.03.2025` → działania od `30.09.2026`):** jawne ceny w PLN/EUR, brak presji czasowej, pułapka 14-dniowego odstąpienia przy zakupie waluty wirtualnej oraz status projektu DFA.
+  - **EU AI Act Art. 50 (od `02.08.2026`):** znakowanie maszynowe dostawców, ujawnianie *deepfake*, łagodniejsza forma dla fikcji (Art. 50(4), nie zwolnienie) i progi kar Art. 99.
+  - **Polska: `KSeF` (`01.01.2027`) + `VAT OSS`:** koniec zwolnień przejściowych (`<= 10 000 PLN`/mies. i faktur z kas) `31.12.2026` + sprzedaż B2C *via WWW* (`VAT OSS` vs *Merchant of Record*).
+- **`game-accessibility-auditor`:** dodano regułę **EAA (Dyrektywa `(UE) 2019/882`, od `28.06.2025`)** dla sklepów, logowania, checkoutu, aplikacji mobilnych i nowych usług online w UE.
+- **CI (`.github/workflows/validate-skills.yml`):** podbicie `actions/checkout@v4` → **`@v6`** i `actions/setup-python@v5` → **`@v6`** (Node 24 — usunięcie ostrzeżeń deprecacji Node 20).
+
 ## [1.9.0] - 2026-12-29
 
 ### Dodane (pakiet gier *via WWW* w stylu `sfgame` — `packs/web-games/`)

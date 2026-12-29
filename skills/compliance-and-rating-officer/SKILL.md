@@ -16,16 +16,17 @@ description: Przygotowuje szkic Steamworks AI Disclosure (01.2026: pre-gen vs li
 
 1. **Steamworks AI Disclosure (aktualizacja styczeń 2026):** Narzędzia zwiększające wydajność dev (asystenci kodowania) są **poza** obowiązkiem ujawnienia. **Obowiązkowe ujawnienie** dotyczy treści dostarczanych graczowi (*pre-generated*: obrazy Nano Banana/ComfyUI, modele 3D, audio, narracja, lokalizacja) oraz *live-generated* (LLM w runtime + guardrails i zgłaszanie nadużyć).
 2. **PEGI 2026 (reforma ogłoszona 12.03.2026, od 06–07.2026, wstecznie od 10.2026):** Zawsze sprawdzaj progi wiekowe w [`references/pegi-2026-and-steam-ai.md`](references/pegi-2026-and-steam-ai.md) — zwłaszcza płatne losowe pakiety kart/loot-boxy (`16+`), FOMO (`12+`) i dzienne zadania z karą (`12+`).
-3. **RODO/GDPR i cookies:** Jeśli gra zbiera telemetrię, logi crashy albo używa identyfikatorów użytkowników — wskaż podstawę prawną, minimalizację danych i mechanizm zgody/politykę prywatności.
-4. **Higiena licencji OSS i assetów:** Zablokuj obecność w dystrybuowanym bundlu niezweryfikowanych skryptów, assetów bez licencji komercyjnej oraz kopyleftu `AGPL-3.0` w kodzie zamkniętym.
-5. **Uczciwy disclaimer:** Raport zawsze oznacza, że nie jest wiążącą poradą prawną, i podaje datę weryfikacji przepisów.
+3. **EU AI Act Art. 50 (od `02.08.2026`):** Oddzielaj Steamworks AI Disclosure od unijnych wymogów transparentności (znakowanie maszynowe, ujawnianie *deepfake* — dla fikcji łagodniejsza forma *non-hampering notice*, ale **nie** brak informacji!).
+4. **EU CPC (`30.09.2026`), `KSeF` (`01.01.2027`), `VAT OSS` i RODO:** Przy walutach wirtualnych i bezpośrednim sklepie *via WWW* sprawdzaj: ceny w realnej walucie (PLN/EUR), pułapkę 14-dniowego odstąpienia przy zakupie waluty wirtualnej, `VAT OSS` vs *Merchant of Record*, przejście na `KSeF` (PL od `01.01.2027`), minimalizację RODO oraz usuwanie konta (*Right to Erasure*).
+5. **Higiena licencji OSS i assetów:** Zablokuj obecność w dystrybuowanym bundlu niezweryfikowanych skryptów, assetów bez licencji komercyjnej oraz kopyleftu `AGPL-3.0` w kodzie zamkniętym.
+6. **Uczciwy disclaimer:** Raport zawsze oznacza, że nie jest wiążącą poradą prawną, i podaje datę weryfikacji przepisów.
 
 ## Workflow
 
 1. Przeanalizuj `assets/provenance-ledger.json` (wymagaj `audit_provenance.py` == `0`) i wypisz wszystkie pozycje `aiCategory != "none"`.
-2. Ułóż konkretny szkic **Steam AI Generated Content Disclosure** (wymień narzędzia, kategorie assetów oraz zakres ludzkiej obróbki `humanWork`).
-3. Oceń mechaniki z `design/gdd-systems.md` pod kątem progów **PEGI 2026**.
-4. Sprawdź telemetrię/zapisy (RODO) oraz licencje fontów, bibliotek i modeli ComfyUI.
+2. Ułóż konkretny szkic **Steam AI Generated Content Disclosure** oraz sprawdź wymóg **EU AI Act Art. 50** (szczególnie syntetyczny głos/realistyczne wideo).
+3. Oceń mechaniki z `design/gdd-systems.md` pod kątem progów **PEGI 2026** oraz **EU CPC** (waluty wirtualne / odstąpienie / FOMO).
+4. Sprawdź telemetrię/zapisy (RODO), bezpośrednie płatności (`KSeF` / `VAT OSS` / MoR) oraz licencje fontów, bibliotek i modeli ComfyUI.
 5. Zapisz `release/compliance-dossier.md` przed bramką **G6**.
 
 ## Check-lista odbioru (DoD)
