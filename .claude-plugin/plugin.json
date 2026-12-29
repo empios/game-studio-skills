@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "1.5.1",
-  "description": "40 wyspecjalizowanych skilli studia gier w 11 działach (Dział 2D i 2.5D, Dział 3D i Animacji, Dział Klimatu, humanizer-polish i blader/humanizer EN) z bramkami G1-G6, makietami 2D/Blender 3D i flow Nano Banana -> lokalne ComfyUI.",
+  "version": "1.6.0",
+  "description": "45 skilli studia gier w 11 działach (zamknięty moduł indie-core: 2D/2.5D, 3D/animacja, klimat, Nano Banana -> ComfyUI, humanizer PL/EN, CI/CD, muzyka, kapsuły Steam, społeczność, telemetria RODO) + 6 pakietów w tym multiplayer-games, aa-production i aaa-global-and-bizdev.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"

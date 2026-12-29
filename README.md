@@ -1,12 +1,12 @@
 # game-studio-skills
 
-Kompletny system **40 wyspecjalizowanych skilli** działających jak pracownicy prawdziwego studia gier (11 działów) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
+Kompletny system **45 wyspecjalizowanych skilli** (zamknięty moduł rdzenia **`indie-core`** w **11 działach**) oraz **6 opcjonalnych pakietów kontekstowych** (w tym **`multiplayer-games`**, **`aa-production`** i **`aaa-global-and-bizdev`**) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
 ## Najważniejsze zasady studia
 
-1. **Jedna czynność = jeden pracownik (skill):** 40 niezależnych ról w 11 działach zamiast jednego przeładowanego promptu. `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
+1. **Jedna czynność = jeden pracownik (skill):** 45 niezależnych ról w 11 działach (`indie-core`) + modularne pakiety `packs/` ładowane tylko wtedy, gdy wymaga ich projekt (`multiplayer`, `aa`, `aaa`). `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
 2. **Najpierw klimat do gatunku, bez klisz (*Mood Dossier*):** `genre-mood-director`, `color-script-and-lighting-mood` i `audio-and-pacing-mood-curator` dobierają świeży klimat, paletę i profil dźwiękowy do gatunku przed jakimikolwiek makietami i artem.
 3. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
    - Design → 1-stronicowy `game-brief.md` i symulacja matematyczna przed kodem.
@@ -18,7 +18,7 @@ Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla 
    - **Etap 1 (subskrypcja, np. Nano Banana / Pro / 2 / 3):** eksploracja kierunku, *moodboard*, *key art*, *turnaroundy* i zatwierdzona klatka wzorcowa (*anchor frame*).
    - **Etap 2 (lokalne ComfyUI):** masowa produkcja wariantów, *inpainting*, ControlNet/IP-Adapter, LoRA stylu, tekstury *tileable* i *upscale* przez API `workflow_api.json` z blokadą seeda.
 5. **Dopracowane UI bez AI-slopu:** `anti-ai-slop-design` odpowiada za czystą warstwę *chrome* (launchery, portale, ustawienia, strony), a `game-ui-designer` za diegetyczne wnętrze gry (HUD, karty, 9-slice, motywy). Obie role podlegają bramce wizualnej i `game-accessibility-auditor`.
-6. **Każdy polski tekst przechodzi przez `humanizer-polish`:** obowiązkowa bramka `polish-editor-humanizer` (integrująca zasady [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)) dla UI, kart, dialogów, tutoriali, stron Steam/itch i devlogów — przy 100% ochronie liczb i terminów mechaniki.
+6. **Obowiązkowa redakcja PL i EN bez AI-slopu:** każdy polski tekst przechodzi przez `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)), a każdy angielski przez `english-editor-humanizer` ([`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2) — dla UI, kart, dialogów, tutoriali, stron Steam/itch i devlogów, przy `100%` ochronie liczb, placeholderów i terminów mechaniki.
 7. **Pełna rozliczalność (Provenance & Compliance 2026):** rejestr pochodzenia każdego assetu (`provenance-ledger.json`), szkic Steamworks AI Disclosure (01.2026), self-check PEGI 2026 (karty/loot-boxy `16+`, FOMO `12+`, daily quests z karą `12+`) i RODO/GDPR.
 
 ## Jak działa przepływ pracy
@@ -38,21 +38,23 @@ Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla 
 2. Art & Pipeline 2-etap. art-director -> concept-gen-subscription (Nano Banana)
                           -> comfyui-local-pipeline (ComfyUI lokalne)
                           -> Dział 2D/2.5D (tilemap + animacja + sprite_tools + sprite-25d) / blender-3d-production + animation-and-rigging-artist
-                          -> asset-provenance-archivist
+                          -> marketing-and-capsule-artist (Coming Soon!) + asset-provenance-archivist
          │
          ▼  [G3: Anchor Art Gate]
 3. Implementacja & UI     engine-architect + gameplay-engineer + game-ai-engineer
-                          save-input-and-perf-engineer
+                          save-input-and-perf-engineer + build-and-devops-engineer (CI/CD)
                           game-ui-designer (HUD) + anti-ai-slop-design (chrome)
+                          telemetry-and-postlaunch-analyst (RODO schema)
          │
          ▼  [G4: Vertical Slice Gate]
-4. Feel, Audio, PL/EN     game-feel-and-juice + procedural-audio-and-sfx + vfx-and-shader-artist
+4. Feel, Audio, PL/EN     game-feel-and-juice + procedural-audio-and-sfx + music-composer-and-middleware + vfx-and-shader-artist
                           narrative-writer + localization-manager -> polish-editor-humanizer / english-editor-humanizer
          │
-         ▼  [G5: Content & PL-Edit Lock Gate]
+         ▼  [G5: Content & PL/EN-Edit Lock Gate]
 5. QA, Release & Legal    qa-formal-and-soak-tester + playtest-visual-reviewer
                           game-accessibility-auditor + compliance-and-rating-officer
-                          release-and-trailer-producer
+                          release-and-trailer-producer + community-pr-and-creator-manager
+                          telemetry-and-postlaunch-analyst (Day-1/Week-1 hotfix)
          │
          ▼  [G6: Gold / Ship Gate]
 ```
@@ -63,17 +65,19 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 40 pracowników w 11 działach (Handoff IN/OUT)
+├── ORG_CHART.md                         # 45 pracowników w 11 działach (indie-core) + 6 pakietów
 ├── PIPELINE.md                          # 7 faz produkcji i 6 twardych bramek Stage Gate
+├── profiles.json                        # profile modułów: indie-core, indie-blood, multiplayer, aa, aaa
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
-│   └── sync_to_project.py               # syndykacja skilli/pakietów do repozytoriów gier + SHA-256
+│   └── sync_to_project.py               # syndykacja profili/skilli/pakietów do gier + SHA-256
 ├── templates/                           # gotowe szablony artefaktów studia (brief, GDD, gate, bug)
-├── skills/                              # 40 skilli bazowych (każdy <= 500 linii!)
+├── skills/                              # 45 skilli rdzenia indie-core (każdy <= 500 linii!)
 └── packs/                               # ładowane WYŁĄCZNIE per projekt (bez Context Storm!)
     ├── engines/blood-engine/
-    └── genres/{deckbuilder-roguelite,topdown-survival-horror}/
+    ├── genres/{deckbuilder-roguelite,topdown-survival-horror}/
+    └── scopes/{multiplayer-games,aa-production,aaa-global-and-bizdev}/
 ```
 
 ## Szybki start i walidacja
@@ -82,14 +86,24 @@ game-studio-skills/
 # 1. Walidacja wszystkich skilli, pakietów, linków i składni skryptów Python
 python3 scripts/validate_skills.py
 
-# 2. Podgląd syndykacji do projektu gry (np. blood-engine) — tryb dry-run
+# 2. Podgląd syndykacji zamkniętego modułu indie-core (45 skilli)
+python3 scripts/sync_to_project.py \
+  --target ../my-indie-game/skills \
+  --profile indie-core \
+  --dry-run
+
+# 3. Moduły rozszerzone: multiplayer / aa / aaa / indie-blood
+python3 scripts/sync_to_project.py --target ../my-coop-game/skills --profile multiplayer --dry-run
+python3 scripts/sync_to_project.py --target ../my-aa-game/skills   --profile aa --dry-run
+python3 scripts/sync_to_project.py --target ../my-aaa-game/skills  --profile aaa --dry-run
+
+# 4. Wybrane role (np. blood-engine) i weryfikacja dryfu SHA-256
 python3 scripts/sync_to_project.py \
   --target ../blood-engine/skills \
   --skills studio-producer,game-ui-designer,anti-ai-slop-design,engine-architect,qa-formal-and-soak-tester \
   --packs engines/blood-engine \
   --dry-run
 
-# 3. Uruchomienie bez --dry-run (zapisuje też manifest SHA-256 wykrywający dryf)
 python3 scripts/sync_to_project.py \
   --target ../blood-engine/skills \
   --skills game-ui-designer,anti-ai-slop-design \

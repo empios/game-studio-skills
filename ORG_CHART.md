@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**40 ról (skilli)** w **11 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
+**45 ról (skilli)** w **11 działach** (zamknięty moduł `indie-core`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
 
 ## Dział 0 — Kierownictwo i Produkcja (2)
 
@@ -44,7 +44,7 @@
 | `blender-3d-production` | 3D Production Artist | Zaakceptowany blockout z G2 | Retopo, UV, bake map, LOD0–2, `*.glb` + test *round-trip* i manifest | Nie zmienia proporcji bez zgody `art-director` / G2 |
 | `animation-and-rigging-artist` | Technical Animator & Rigger | Model `LOW` (`>= 3` pętle na stawach), referencje `0°/90°` | Rig (`RIG_DEF`/`RIG_CTRL`), klipy `*.glb`/`.fbx`, `anim-state-machine.json`, `anim-events.json`, mikro-ruch UI | Nie rysuje sprite-sheetów 2D (`character-and-animation-2d-artist`) ani nie robi *hit-stop* (`game-feel-and-juice`) |
 
-## Dział 5 — Kierownictwo Artystyczne i Hybrydowy Pipeline Graficzny (4)
+## Dział 5 — Kierownictwo Artystyczne, Key Art i Hybrydowy Pipeline Graficzny (5)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
@@ -52,6 +52,7 @@
 | `concept-gen-subscription` | Concept Artist (Etap 1: Nano Banana) | `art/art-bible.md`, `mood-dossier.md`, brief assetu | Moodboard, turnaroundy, zatwierdzony *anchor frame* + metadane promptu | Nie robi batchowej produkcji wariantów (to ComfyUI) |
 | `comfyui-local-pipeline` | ComfyUI Production Artist (Etap 2: lokalnie) | *Anchor frame* z Nano Banana (G3) | `workflow_api.json`, batchowe serie wariacji/inpaint/upscale/tekstur + seedy | Nie wymyśla kierunku stylu od zera |
 | `asset-provenance-archivist` | Archiwista Licencji i Provenance AI | Każdy nowy asset (obraz/font/3D/audio) | Zweryfikowany `assets/provenance-ledger.json` (0 anonimowych plików) | Nie udziela porady prawnej (`compliance-and-rating-officer`) |
+| `marketing-and-capsule-artist` | Marketing & Steam Capsule Artist | `art-bible.md`, `3` *comps*, `art/anchors/` | Kapsuły Steam, okładka `itch.io` (`630×500`), warianty `A/B`, raport *Shelf Test* | Nie generuje *anchor frames* do gry (`concept-gen-subscription`) ani nie pisze copy (`narrative-writer`) |
 
 ## Dział 6 — UI, UX i Dostępność (4)
 
@@ -62,7 +63,7 @@
 | `anti-ai-slop-design` | UI Craft & Chrome Auditor | Makieta / kod portalu, launchera, menu, strony | Dopracowany *chrome* + wynik bramki 7 osi (`>= 4/5`) | Nie usuwa świadomej diegetyki wewnątrz HUD-u gry |
 | `game-accessibility-auditor` | Accessibility Specialist (XAG/GAG) | Makiety lub działający build UI | Raport kontrastu (`check_contrast.py`), nawigacji, błysków, Steam Deck | Nie przeprojektowuje całej estetyki gry |
 
-## Dział 7 — Inżynieria Gry (4)
+## Dział 7 — Inżynieria Gry (5)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
@@ -70,13 +71,15 @@
 | `gameplay-engineer` | Programista Gameplayu | Zatwierdzone specy i makiety z G2 | Czysty kod logiki gry z zachowaniem niezmienników i obsługą błędów | Nie zmienia balansu ani mechanik „po drodze” |
 | `game-ai-engineer` | AI & Encounter Programmer | `gdd-systems.md`, blueprint poziomu | FSM/BT/Utility AI, pathfinding, *telegraphing*, separacja roju | Nie generuje grafik/modeli wrogów |
 | `save-input-and-perf-engineer` | Save / Input / Perf Engineer | Kontrakt stanu, budżety FPS/bundla | Format zapisu z checksumem + migracje, `ReplayTape`, `InputMap`, raport budżetów | Nie zmienia zasad rozgrywki |
+| `build-and-devops-engineer` | Build, DevOps & Release Engineer | Działający build + platformy docelowe | CI/CD gry (`build-game.yml`), skrypty SteamPipe/`butler`, *crash reporter* RODO, kanał `beta`/rollback | Nie zmienia zasad gry (`gameplay-engineer`) ani nie klika „Publish” bez zgody człowieka |
 
-## Dział 8 — Audio, VFX i Game Feel (3)
+## Dział 8 — Audio, VFX, Muzyka i Game Feel (4)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
 | `game-feel-and-juice` | Game Feel & Juice Specialist | Działający Vertical Slice | Raport *scan* + wdrożony *apply*: hit-stop, trauma shake, squash/stretch | Nie rusza hitboxów ani balansu liczbowego |
 | `procedural-audio-and-sfx` | Sound Designer (Procedural / Foley) | `audio/sound-direction.md`, lista `AudioEvent` | Kod syntezy Web Audio/PCM lub WAV, panorama 2D, raport `analyze_audio.py` | Nie pisze dialogów ani muzyki z płatnych API |
+| `music-composer-and-middleware` | Composer & Adaptive Audio Specialist | `audio/sound-direction.md`, fazy z `gdd-systems.md` | `audio/music-map.md`, *stems* / RTPC (`Wwise`/`FMOD`/lokalne `ACE-Step`), licencje | Nie tworzy foley/UI SFX (`procedural-audio-and-sfx`), **zakaz Suno/AIVA free tier** |
 | `vfx-and-shader-artist` | Technical VFX & Shader Artist | `art-bible.md`, `color-script.md`, limity FPS | Cząsteczki, raycast cienie, mgła, shadery (`<= 3 Hz` fotosensytywność) | Nie generuje ilustracji tła |
 
 ## Dział 9 — Narracja, Lokalizacja i Obowiązkowa Redakcja PL/EN (4)
@@ -88,17 +91,31 @@
 | `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani tekstu EN |
 | `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN zredagowany wg `blader/humanizer` v5.0.2 (`0` zmienionych liczb/placeholderów, `humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
 
-## Dział 10 — QA, Weryfikacja, Wydanie i Compliance (4)
+## Dział 10 — QA, Weryfikacja, Wydanie, Społeczność i Compliance (6)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
 | `qa-formal-and-soak-tester` | QA Formal & Soak Engineer | Build + kod reguł + `ReplayTape` | Testy unit/property/model check/soak + raporty bugów z seedem | Nie naprawia kodu produktu bez zgłoszenia |
 | `playtest-visual-reviewer` | Playtester & Visual QA | Działający build (`1280×720` / `800`) | Zrzuty klatek kluczowych, 0 błędów konsoli, raport dowodowy UI/UX | Nie podmienia ręcznie assetów |
-| `release-and-trailer-producer` | Release, Marketing & Trailer | Zatwierdzony build z G5 + teksty PL po redakcji | Checklist Steam/itch, tagi, kapsuły, GIF `< 10 MB`, trailer `1080p` | Nie publikuje na żywo bez decyzji człowieka |
+| `release-and-trailer-producer` | Release, Marketing & Trailer | Zatwierdzony build z G5 + teksty PL/EN po redakcji | Checklist Steam/itch, tagi, GIF `< 10 MB`, trailer `1080p` | Nie publikuje na żywo bez decyzji człowieka |
+| `community-pr-and-creator-manager` | Community, PR & Creator Manager | `3` *comps*, Coming Soon, press-kit, demo | `creator-list.csv` (`200–400`), *press pitch* `< 120` słów (PL/EN po humanizerze), Discord, pętla bugów | Nie montuje trailera, nie rysuje kapsuł, **zero wysyłki bez zgody człowieka** |
+| `telemetry-and-postlaunch-analyst` | Telemetry & Post-Launch Analyst | `gdd-systems.md`, cele FTUE, wymogi RODO | `analytics/event-schema.json` (`<= 20` zdarzeń, brak PII), lejek FTUE, runbook *Day-1/Week-1* | Nie buduje F2P *LiveOps* ani nie zastępuje oceny prawnej |
 | `compliance-and-rating-officer` | Compliance & Rating Officer | `provenance-ledger.json`, GDD, telemetria | Szkic Steam AI Disclosure, self-check PEGI 2026, RODO, audyt licencji OSS | Nie zastępuje licencjonowanego radcy prawnego |
 
-## Pakiety kontekstowe (`packs/` — ładowane tylko per projekt)
+## Pakiety kontekstowe (`packs/` — 6 pakietów ładowanych tylko per projekt)
 
 - `packs/engines/blood-engine` — `anomalyco/blood 0.0.26` (`caps: []`, `std.SoA`, `std.hot`, ABI WASM↔JS).
 - `packs/genres/deckbuilder-roguelite` — niezmienniki talii, ekonomia usuwania kart, pacing bossów.
 - `packs/genres/topdown-survival-horror` — napięcie, zasoby światła/amunicji, pętle korytarzy.
+- `packs/scopes/multiplayer-games` — specjalista od gier sieciowych, co-op i PvP (`P2P+Relay` vs `Authoritative` vs `Rollback` vs `Lockstep`, prediction/reconciliation/lag comp, `ReplayTape` *desync hash*, Docker, anti-cheat, moderacja i `PEGI 18+`).
+- `packs/scopes/aa-production` — skala AA (`ArtOps`/Tools, in-engine lighting, 3D biome/hero prop, questy i dialogi rozgałęzione, combat/encounter, kamera/cutscenki, UXR).
+- `packs/scopes/aaa-global-and-bizdev` — skala AAA i globalne wydawnictwo (`TRC`/`TCR`/`Lotcheck`, *interruption/compatibility QA*, LQA `CJK`/`RTL`, VO + zgody głosowe, LiveOps bez *dark patterns*, Trust & Safety, BizDev/IP/umowy, fizyka/mocap/*facial rigging*).
+
+## Profile modułów (`profiles.json`)
+
+Wybieraj jednym parametrem w `scripts/sync_to_project.py --profile <nazwa>`:
+- `indie-core` — zamknięty rdzeń **45** ról w 11 działach (bez pakietów dodatkowych).
+- `indie-blood` — `indie-core` + `engines/blood-engine`.
+- `multiplayer` — `indie-core` + `scopes/multiplayer-games`.
+- `aa` — `indie-core` + `scopes/aa-production`.
+- `aaa` — `indie-core` + `scopes/multiplayer-games` + `scopes/aa-production` + `scopes/aaa-global-and-bizdev`.

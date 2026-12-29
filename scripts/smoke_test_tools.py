@@ -308,6 +308,27 @@ def main() -> int:
         ])
         assert "EN+PL humanized gates PASS" in out.stdout, out.stdout
 
+        # 16. sync_to_project.py --profile (indie-core, multiplayer, aaa)
+        out_ic = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "prof_indie"), "--profile", "indie-core", "--dry-run",
+        ])
+        ic_lines = [ln for ln in out_ic.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
+        assert len(ic_lines) == 45, (len(ic_lines), out_ic.stdout[:400])
+
+        out_mp = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "prof_mp"), "--profile", "multiplayer", "--dry-run",
+        ])
+        assert "packs/scopes/multiplayer-games" in out_mp.stdout, out_mp.stdout
+
+        out_aaa = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "prof_aaa"), "--profile", "aaa", "--dry-run",
+        ])
+        aaa_lines = [ln for ln in out_aaa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
+        assert len(aaa_lines) == 48 and "packs/scopes/aaa-global-and-bizdev" in out_aaa.stdout, len(aaa_lines)
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

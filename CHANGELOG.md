@@ -2,6 +2,22 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.6.0] - 2026-12-29
+
+### Dodane (zamknięcie modułu `indie-core` — 45 ról + pakiety `scopes/`)
+- **5 nowych pracowników P0 zamykających rdzeń `indie-core` (45 skilli w 11 działach):**
+  - `#41` **`skills/build-and-devops-engineer/`** (Dział 7): CI/CD samej gry, SteamPipe/`butler`, kanał `beta`/rollback, minimalny *crash reporting* zgodny z RODO.
+  - `#42` **`skills/music-composer-and-middleware/`** (Dział 8): adaptacyjna muzyka (*stems*, RTPC, `Wwise`/`FMOD`/lokalne `ACE-Step` Apache/MIT), bezwzględny zakaz darmowych planów Suno/AIVA.
+  - `#43` **`skills/marketing-and-capsule-artist/`** (Dział 5): kapsuły Steam, okładka `itch.io` (`630×500`), wektorowe logo na osobnej warstwie i *Shelf Test* obok `3` *comps*.
+  - `#44` **`skills/community-pr-and-creator-manager/`** (Dział 10): Discord, devlogi, lista `200–400` twórców, *press pitch* `< 120` słów (redakcja PL/EN przez humanizery) i pętla bugów z recenzji.
+  - `#45` **`skills/telemetry-and-postlaunch-analyst/`** (Dział 10): minimalna telemetria RODO (`<= 20` zdarzeń, brak PII), lejek FTUE i runbook hotfixu *Day-1/Week-1*.
+- **3 nowe opcjonalne pakiety modułowe w `packs/scopes/` (łącznie `6` pakietów):**
+  - **`packs/scopes/multiplayer-games/`**: specjalista od gier sieciowych / co-op / PvP (`P2P+Relay` vs `Authoritative` vs `Rollback` vs `Lockstep`, prediction/reconciliation/lag comp, `ReplayTape` hash-check *desyncu*, testy straty pakietów/reconnect, Docker, anti-cheat, moderacja i `PEGI 18+` dla otwartego czatu).
+  - **`packs/scopes/aa-production/`**: Tech Art/Tools (`ArtOps`), Graphics/Lighting, 3D Environment/Biome/Hero Prop, Quest/Dialogue Branching, Combat/Encounter, Camera/Cinematics, UXR.
+  - **`packs/scopes/aaa-global-and-bizdev/`**: Console Cert (`TRC`/`TCR`/`Lotcheck`, *interruption/compatibility QA*), LQA (`CJK`/`RTL`), VO/dubbing + zgody na głos, LiveOps bez *dark patterns*, Trust & Safety, BizDev/IP/umowy wydawnicze, fizyka/mocap/*facial rigging*.
+- **Profile modułów (`profiles.json`) + flaga `--profile` w `scripts/sync_to_project.py`:** `indie-core`, `indie-blood`, `multiplayer`, `aa`, `aaa` oraz testy dry-run profili w `scripts/smoke_test_tools.py`.
+- Aktualizacja `ORG_CHART.md`, `PIPELINE.md`, `skills/studio-producer/references/routing-table.md`, `README.md`, `plugin.json` i `marketplace.json`.
+
 ## [1.5.1] - 2026-12-29
 
 ### Ulepszone

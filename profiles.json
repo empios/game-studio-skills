@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "1.0.0",
+  "profiles": {
+    "indie-core": {
+      "description": "Zamknięty moduł rdzenia Indie (45 ról w 11 działach, single-player, 2D/2.5D/3D, Nano Banana -> ComfyUI, redakcja PL/EN, CI/CD, muzyka, kapsuły Steam, społeczność i telemetria RODO).",
+      "skills": ["ALL"],
+      "packs": []
+    },
+    "indie-blood": {
+      "description": "Moduł indie-core + pakiet silnika empios/blood-engine.",
+      "skills": ["ALL"],
+      "packs": ["engines/blood-engine"]
+    },
+    "multiplayer": {
+      "description": "Moduł indie-core + specjalista od gier sieciowych / co-op / PvP (multiplayer-games).",
+      "skills": ["ALL"],
+      "packs": ["scopes/multiplayer-games"]
+    },
+    "aa": {
+      "description": "Moduł indie-core + pakiet AA (Tech Art/Tools, Graphics/Lighting, 3D Env, Quest/Dialogue, Combat, Camera/Cinematics, UXR).",
+      "skills": ["ALL"],
+      "packs": ["scopes/aa-production"]
+    },
+    "aaa": {
+      "description": "Pełny zestaw od indie po AAA: indie-core + multiplayer-games + aa-production + aaa-global-and-bizdev.",
+      "skills": ["ALL"],
+      "packs": [
+        "scopes/multiplayer-games",
+        "scopes/aa-production",
+        "scopes/aaa-global-and-bizdev"
+      ]
+    }
+  }
+}

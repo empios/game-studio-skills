@@ -8,7 +8,7 @@
     {
       "name": "game-studio-skills",
       "source": "./",
-      "description": "Kompletny zestaw 40 skilli studia gier w 11 działach (z Działem 2D/2.5D, Działem 3D/Animacji, Działem Klimatu i redakcją PL/EN), bramkami G1-G6 i opcjonalnymi pakietami."
+      "description": "Zamknięty moduł indie-core (45 skilli w 11 działach, bramki G1-G6, redakcja PL/EN) + 6 opcjonalnych pakietów, w tym multiplayer-games, aa-production i aaa-global-and-bizdev."
     }
   ]
 }

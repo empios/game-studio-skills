@@ -49,16 +49,31 @@ def resolve_items(skills_csv: str, packs_csv: str) -> list[tuple[str, Path]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync game-studio-skills into a target project.")
     parser.add_argument("--target", required=True, help="Target skills directory in the game repo")
+    parser.add_argument("--profile", default="", help="Named module profile from profiles.json (indie-core, indie-blood, multiplayer, aa, aaa)")
     parser.add_argument("--skills", default="", help="Comma-separated skill slugs (or ALL)")
     parser.add_argument("--packs", default="", help="Comma-separated pack paths, e.g. engines/blood-engine")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying files")
     parser.add_argument("--check", action="store_true", help="Fail if target drifts from SSOT")
     args = parser.parse_args()
 
+    skills_csv = args.skills
+    packs_csv = args.packs
+    if args.profile:
+        profiles_path = ROOT / "profiles.json"
+        profiles_data = json.loads(profiles_path.read_text(encoding="utf-8")).get("profiles", {})
+        if args.profile not in profiles_data:
+            print(f"ERROR: unknown profile '{args.profile}' (available: {', '.join(sorted(profiles_data))})", file=sys.stderr)
+            return 2
+        prof = profiles_data[args.profile]
+        prof_skills = ",".join(prof.get("skills", []))
+        prof_packs = ",".join(prof.get("packs", []))
+        skills_csv = ",".join(x for x in (prof_skills, skills_csv) if x)
+        packs_csv = ",".join(x for x in (prof_packs, packs_csv) if x)
+
     target_root = Path(args.target).resolve()
-    items = resolve_items(args.skills, args.packs)
+    items = resolve_items(skills_csv, packs_csv)
     if not items:
-        print("ERROR: pass --skills and/or --packs", file=sys.stderr)
+        print("ERROR: pass --profile, --skills and/or --packs", file=sys.stderr)
         return 2
 
     drifted: list[str] = []

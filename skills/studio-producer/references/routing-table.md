@@ -22,6 +22,7 @@
 | Koncept, *moodboard*, *anchor frame* (subskrypcja) | `concept-gen-subscription` *(np. Nano Banana)* |
 | Batch wariantów, inpaint, upscale, tekstury lokalnie | `comfyui-local-pipeline` *(po G3!)* |
 | Rejestr AI / licencji fontów / obrazów / audio | `asset-provenance-archivist` |
+| **Kapsuły Steam, okładka `itch.io` (`630×500`), *Shelf Test*, miniatura A/B** | `marketing-and-capsule-artist` *(po G3!)* |
 | Szkic/wireframe ekranu, układ HUD przed kodem | `ui-wireframe-mockup` |
 | Diegetyczne HUD, karty, 9-slice, motywy w grze | `game-ui-designer` *(po G2!)* |
 | Portal, launcher (`hub.html`), strona gry, panel dev | `anti-ai-slop-design` |
@@ -30,8 +31,10 @@
 | Kodowanie zatwierdzonych mechanik i reguł | `gameplay-engineer` *(po G2!)* |
 | Zachowanie wrogów, FSM/BT, pathfinding, *telegraphing* | `game-ai-engineer` |
 | Save/load, migracje, `ReplayTape`, `InputMap`, FPS/WASM | `save-input-and-perf-engineer` |
+| **CI/CD gry, SteamPipe/`butler`, crash reporting, kanał `beta`/rollback** | `build-and-devops-engineer` *(G4/G6)* |
 | Hit-stop, screen shake, squash & stretch, odczucie gry | `game-feel-and-juice` |
 | Web Audio synteza, SFX, ambient loop, głośność | `procedural-audio-and-sfx` |
+| **Muzyka adaptacyjna, warstwy (*stems*), RTPC, `Wwise`/`FMOD`/`ACE-Step`** | `music-composer-and-middleware` *(po G1, przed G5)* |
 | Cząsteczki, światła, cienie, shadery, mgła | `vfx-and-shader-artist` |
 | Lore, dialogi, opisy kart, tekst strony sklepowej | `narrative-writer` → `polish-editor-humanizer` / `english-editor-humanizer` |
 | Klucze JSON/CSV, PL/EN, liczebniki, glosariusz | `localization-manager` → `polish-editor-humanizer` / `english-editor-humanizer` |
@@ -39,5 +42,10 @@
 | Dowolna redakcja angielskiego tekstu bez zmiany sensu | `english-editor-humanizer` |
 | Testy unit, `std.Tape`, `pkg/verify`, soak test, bugi | `qa-formal-and-soak-tester` |
 | Przejazd w przeglądarce, zrzuty ekranu, błędy konsoli | `playtest-visual-reviewer` |
-| Steam/itch checklist, tagi, kapsuły, GIF, trailer | `release-and-trailer-producer` |
+| Steam/itch checklist, tagi, GIF, trailer | `release-and-trailer-producer` |
+| **Discord, devlogi, lista `200–400` twórców, press pitch, recenzje** | `community-pr-and-creator-manager` *(PL/EN humanizer!)* |
+| **Telemetria RODO (`<= 20` zdarzeń), lejek FTUE, hotfix *Day-1/Week-1*** | `telemetry-and-postlaunch-analyst` *(G4–postlaunch)* |
 | PEGI 2026, Steam AI Disclosure, RODO, licencje OSS | `compliance-and-rating-officer` |
+| **Multiplayer, co-op, PvP, netcode, rollback, anti-cheat, serwery** | `packs/scopes/multiplayer-games` *(`--profile multiplayer`)* |
+| **Skala AA: ArtOps, lighting, 3D biome, questy, combat, kamera, UXR** | `packs/scopes/aa-production` *(`--profile aa`)* |
+| **Skala AAA: cert konsol, LQA CJK/RTL, VO, LiveOps, BizDev/IP, mocap** | `packs/scopes/aaa-global-and-bizdev` *(`--profile aaa`)* |
