@@ -337,6 +337,13 @@ def main() -> int:
         aaa_lines = [ln for ln in out_aaa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
         assert len(aaa_lines) == 65 and "packs/aaa/console-porting-and-cert-qa" in out_aaa.stdout, len(aaa_lines)
 
+        out_web = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "prof_web"), "--profile", "web-rpg", "--dry-run",
+        ])
+        web_lines = [ln for ln in out_web.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
+        assert len(web_lines) == 49 and "packs/web-games/via-www-game-architect" in out_web.stdout, len(web_lines)
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

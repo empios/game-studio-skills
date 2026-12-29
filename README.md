@@ -1,6 +1,6 @@
 # game-studio-skills
 
-Kompletny system **47 wyspecjalizowanych skilli** (zamknięty **Moduł 1: `indie`** w **11 działach**, **2 wejścia startowe: `G0` przejęcie gry / `G1` nowa gra**) oraz **21 skilli pakietowych** podzielonych na **Moduł 2: `AA` (7)**, **Moduł 3: `AAA` (7)**, **`multiplayer` (4)** oraz pakiety silników/gatunków (3) — z twardymi bramkami (*Stage Gates*), kontraktami (*Handoff IN/OUT*), walidacją CI i skryptami.
+Kompletny system **47 wyspecjalizowanych skilli** (zamknięty **Moduł 1: `indie`** w **11 działach**, **2 wejścia startowe: `G0` przejęcie gry / `G1` nowa gra**) oraz **23 skille pakietowe** podzielone na **Moduł 2: `AA` (7)**, **Moduł 3: `AAA` (7)**, **`multiplayer` (4)**, **`web-games` / *via WWW* (2)** oraz pakiety silników/gatunków (3) — z twardymi bramkami (*Stage Gates*), kontraktami (*Handoff IN/OUT*), walidacją CI i skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
@@ -74,9 +74,9 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 47 ról Indie (11 działów) + 21 ról pakietowych
+├── ORG_CHART.md                         # 47 ról Indie (11 działów) + 23 role pakietowe
 ├── PIPELINE.md                          # 2 wejścia (G0 / G1) i bramki Stage Gate G0-G6
-├── profiles.json                        # indie, indie-core, indie-blood, multiplayer, aa, aa-multiplayer, aaa
+├── profiles.json                        # indie, indie-blood, web-rpg, multiplayer, aa, aa-multiplayer, aaa
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
@@ -86,6 +86,7 @@ game-studio-skills/
 └── packs/                               # ładowane per skala/projekt (bez Context Storm!)
     ├── engines/blood-engine/            # 1 pakiet silnika
     ├── genres/{deckbuilder-roguelite,topdown-survival-horror}/  # 2 pakiety gatunkowe
+    ├── web-games/                       # 2 role gier via WWW / sfgame-like
     ├── multiplayer/                     # 4 osobne role sieciowe (netcode, backend, anti-cheat, net-QA)
     ├── aa/                              # Moduł 2 — AA (7 osobnych ról)
     └── aaa/                             # Moduł 3 — AAA (7 osobnych ról)
@@ -97,8 +98,9 @@ game-studio-skills/
 # 1. Walidacja wszystkich skilli, pakietów, linków i składni skryptów Python
 python3 scripts/validate_skills.py
 
-# 2. Podgląd syndykacji 3 głównych paczek (Indie / AA / AAA) + Multiplayer
+# 2. Podgląd syndykacji paczek (Indie / Via WWW / Multiplayer / AA / AAA)
 python3 scripts/sync_to_project.py --target ../my-indie-game/skills --profile indie --dry-run         # 47
+python3 scripts/sync_to_project.py --target ../my-sfgame/skills     --profile web-rpg --dry-run       # 49
 python3 scripts/sync_to_project.py --target ../my-coop-game/skills  --profile multiplayer --dry-run   # 51
 python3 scripts/sync_to_project.py --target ../my-aa-game/skills    --profile aa --dry-run            # 54
 python3 scripts/sync_to_project.py --target ../my-aaa-game/skills   --profile aaa --dry-run           # 65

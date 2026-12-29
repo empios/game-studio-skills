@@ -20,7 +20,7 @@ description: Klasyfikuje wejście do studia (Wejście 1: przejęcie gry w trakci
 2. **Zero *Context Storm*:** W jednym kroku ładuj maksymalnie **1–3 skille** z tabeli [`references/routing-table.md`](references/routing-table.md).
 3. **Blokada implementacji przed makietą:** Nie deleguj `gameplay-engineer`, `blender-3d-production` ani `comfyui-local-pipeline` dla **nowej** funkcji/assetu, jeśli brakuje podpisanego `PASS` dla odpowiedniej bramki (**G1** brief, **G2** makieta/greybox/Blender, **G3** *anchor frame* z Nano Banana) lub jawnego `WAIVED_LEGACY` z **G0**.
 4. **Przepływ PL/EN zawsze przez redakcję:** Każdy tekst gracza kończ przekazaniem do `polish-editor-humanizer` (PL) lub `english-editor-humanizer` (EN, lokalny `blader/humanizer` v5.0.2).
-5. **Higiena licencji i pakietów:** Daty festiwali, limity Steamworks i warunki planów weryfikuj na źródłach. Wybieraj profil z `profiles.json` (`indie`, `indie-blood`, `multiplayer`, `aa`, `aa-multiplayer`, `aaa`) tylko zgodnie ze skalą projektu.
+5. **Higiena licencji i pakietów:** Daty festiwali, limity Steamworks i warunki planów weryfikuj na źródłach. Wybieraj profil z `profiles.json` (`indie`, `indie-blood`, `web-rpg`, `multiplayer`, `aa`, `aa-multiplayer`, `aaa`) tylko zgodnie ze skalą projektu.
 
 ## Workflow
 

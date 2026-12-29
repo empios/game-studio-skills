@@ -79,6 +79,14 @@
         "aaa/bizdev-publishing-and-ip-manager",
         "aaa/physics-mocap-and-facial-artist"
       ]
+    },
+    "web-rpg": {
+      "description": "Gry via WWW (styl sfgame): indie (47) + 2 role z packs/web-games/ (49 skilli).",
+      "skills": ["ALL"],
+      "packs": [
+        "web-games/via-www-game-architect",
+        "web-games/async-rpg-loop-and-guilds-designer"
+      ]
     }
   }
 }

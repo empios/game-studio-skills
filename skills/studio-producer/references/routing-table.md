@@ -66,3 +66,5 @@
 | **AAA: Trust & Safety, moderacja, odwołania, SLA supportu** | `packs/aaa/trust-safety-and-player-support` |
 | **AAA: pitch deck, P&L, umowy wydawnicze, IP/sequel, outsourcing** | `packs/aaa/bizdev-publishing-and-ip-manager` |
 | **AAA: fizyka/ragdoll/destrukcja, mocap cleanup, facial blendshapes** | `packs/aaa/physics-mocap-and-facial-artist` |
+| **Gry via WWW (`sfgame`-like): backend ACID, `ends_at` UTC, `Idempotency`, CSRF/IDOR, PWA** | `packs/web-games/via-www-game-architect` *(`--profile web-rpg`)* |
+| **Gry via WWW (`sfgame`-like): pętla `2–5 min`, karczma, lochy, arena, gildie async** | `packs/web-games/async-rpg-loop-and-guilds-designer` |

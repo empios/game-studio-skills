@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.9.0] - 2026-12-29
+
+### Dodane (pakiet gier *via WWW* w stylu `sfgame` — `packs/web-games/`)
+- **`packs/web-games/via-www-game-architect/`:** architektura *server-authoritative* HTTP/REST + `PostgreSQL` ACID, leniwe timery UTC (`ends_at`), transakcje `SELECT ... FOR UPDATE` + `Idempotency-Key` (test `10` równoległych żądań przeciw *dupe*), serwerowy *battle replay* (`BattleLog` + `Skip`), bezpieczeństwo web (`HttpOnly`, `CSRF`, `CSP`, `IDOR`, *append-only ledger*, *rate limit*, usuwanie konta RODO), responsywne PWA (`390×844` + `1280×720`) i `visibilitychange`.
+- **`packs/web-games/async-rpg-loop-and-guilds-designer/`:** pętla sesji `2–5 min`, `FTUE < 120 s`, misje (`złoto vs XP vs czas/item`), warta, arena/Elo, lochy, krzywa `D1/D7/D30/D90` (`F2P` vs `paying`), asynchroniczne gildie/wojny, eventy weekendowe bez *dark patterns* i przegląd **PEGI 2026**.
+- Nowy profil **`web-rpg`** w `profiles.json` (`indie 47 + 2 = 49` skilli), aktualizacja `ORG_CHART.md`, `README.md`, `PIPELINE.md`, `routing-table.md`, `plugin.json`, `marketplace.json` i `smoke_test_tools.py`.
+
 ## [1.8.0] - 2026-12-29
 
 ### Dodane (dwa wejścia do studia: przejęcie gry `G0` vs nowa gra `G1`)
