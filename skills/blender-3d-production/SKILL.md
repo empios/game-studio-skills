@@ -6,7 +6,7 @@ description: Zamienia zatwierdzoną makietę z blender-3d-mockup w gotowy asset 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 2. Makiety i Produkcja 3D — Production 3D Artist |
+| **Dział / Rola** | 4. Dział 3D — Production 3D Artist |
 | **Handoff IN** | Zatwierdzony `*.blend` z `blender-3d-mockup` (bramka **G2 `PASS`**) + budżety z `art/art-bible.md` |
 | **Handoff OUT** | `*.glb` / `*.fbx`, mapy PBR, manifest assetu, wyniki testu *round-trip* i zrzuty siatki/turntable |
 | **Bramka / DoD** | Round-trip import bez błędów, liczba trójkątów <= budżet, nic z `REF`/`HIGH` w eksporcie |

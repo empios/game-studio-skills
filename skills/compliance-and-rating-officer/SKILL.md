@@ -6,7 +6,7 @@ description: Przygotowuje szkic Steamworks AI Disclosure (01.2026: pre-gen vs li
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 8. QA, Weryfikacja, Wydanie i Compliance — Compliance & Rating Officer |
+| **Dział / Rola** | 10. QA, Weryfikacja, Wydanie i Compliance — Compliance & Rating Officer |
 | **Handoff IN** | `assets/provenance-ledger.json`, `design/gdd-systems.md`, telemetria/backend, lista zależności OSS |
 | **Handoff OUT** | `release/compliance-dossier.md` (szkic Steam AI Disclosure, prognoza PEGI 2026, check RODO, audyt licencji) |
 | **Bramka / DoD** | Bramka **G6**: 0 niewyjaśnionych ryzyk `AGPL`/bez licencji, gotowy tekst AI Disclosure, ocenione progi PEGI 2026 |

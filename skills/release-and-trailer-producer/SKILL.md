@@ -6,7 +6,7 @@ description: Przygotowuje pakiet wydawniczy Steam i itch.io: harmonogram launchu
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 8. QA, Weryfikacja, Wydanie i Compliance — Release & Marketing Producer |
+| **Dział / Rola** | 10. QA, Weryfikacja, Wydanie i Compliance — Release & Marketing Producer |
 | **Handoff IN** | Build z bramki **G5/G6**, zrzuty z `playtest-visual-reviewer`, compliance z `compliance-and-rating-officer` |
 | **Handoff OUT** | `release/launch-checklist.md`, `release/store-copy.md` *(PL po `polish-editor-humanizer`!)*, specyfikacja kapsuł/GIF/trailera |
 | **Bramka / DoD** | Zweryfikowane wymagania sklepu na oficjalnych źródłach, realny gameplay na screenach, zero błędnych dat |

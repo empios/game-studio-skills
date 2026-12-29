@@ -6,7 +6,7 @@ description: Realizuje Etap 2 hybrydowego pipeline'u graficznego w lokalnym Comf
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 3. Kierownictwo Artystyczne — ComfyUI Production Artist (Lokalnie) |
+| **Dział / Rola** | 5. Kierownictwo Artystyczne — ComfyUI Production Artist (Lokalnie) |
 | **Handoff IN** | Zatwierdzone *anchor frames* z `concept-gen-subscription` (bramka **G3 `PASS`**) + `art/art-bible.md` |
 | **Handoff OUT** | Wersjonowane `art/comfyui/<nazwa>_api.json`, wygenerowane obrazy/warianty, log seedów/modeli dla `asset-provenance-archivist` |
 | **Bramka / DoD** | Powtarzalny wynik (ten sam `workflow_api.json` + `seed` + checkpoint), spójność z *anchor frame* |

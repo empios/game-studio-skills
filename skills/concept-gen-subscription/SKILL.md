@@ -6,7 +6,7 @@ description: Realizuje Etap 1 hybrydowego pipeline'u graficznego w narzędziach 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 3. Kierownictwo Artystyczne — Concept Artist (Chmura / Subskrypcja) |
+| **Dział / Rola** | 5. Kierownictwo Artystyczne — Concept Artist (Chmura / Subskrypcja) |
 | **Handoff IN** | `art/art-bible.md`, lista potrzebnych rodzin assetów / brief postaci |
 | **Handoff OUT** | `art/anchors/*.png` (1 zatwierdzony *anchor frame* na rodzinę), `art/prompts/*.md`, wpis dla `asset-provenance-archivist` |
 | **Bramka / DoD** | Bramka **G3**: wysoka spójność stylu, czyste tło pod wycinanie, zapisany prompt i model |

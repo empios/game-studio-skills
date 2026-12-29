@@ -6,7 +6,7 @@ description: Ekstrahuje teksty z gry do kluczy i18n (JSON/CSV), prowadzi glosari
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 7. Narracja, Lokalizacja i Redakcja PL — Localization Manager |
+| **Dział / Rola** | 9. Narracja, Lokalizacja i Redakcja PL — Localization Manager |
 | **Handoff IN** | Szkice `narrative-writer`, zhardkodowane stringi z UI/kodu, glosariusz |
 | **Handoff OUT** | Pliki `locales/pl.json`, `locales/en.json`, glosariusz, raport `scripts/check_i18n.py` |
 | **Bramka / DoD** | Bramka **G5**: `0` brakujących kluczy, identyczne placeholdery, `maxLen` PASS, **100% wpisów PL ma `humanized: true`** |

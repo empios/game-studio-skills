@@ -6,7 +6,7 @@ description: Buduje obowiązkowe makiety 3D (greybox/blockout) w Blenderze 4.2+/
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 2. Makiety i Produkcja 3D — Blender Blockout Artist |
+| **Dział / Rola** | 4. Dział 3D — Blender Blockout Artist |
 | **Handoff IN** | `design/game-brief.md`, wymiary w metrach, opcjonalne referencje 2D / Nano Banana |
 | **Handoff OUT** | Plik `*.blend`, odtwarzalny skrypt `build/01_blockout.py`, rendery `clay`, `silhouette`, `turntable` |
 | **Bramka / DoD** | Bramka **G2**: sylwetka czytelna z kamery gry bez tekstur, skala potwierdzona linijką 2 m |

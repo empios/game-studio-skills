@@ -6,7 +6,7 @@ description: Uruchamia prawdziwy build gry w headless browserze lub środowisku 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 8. QA, Weryfikacja, Wydanie i Compliance — Playtester & Visual QA |
+| **Dział / Rola** | 10. QA, Weryfikacja, Wydanie i Compliance — Playtester & Visual QA |
 | **Handoff IN** | Działający build (HTML/WASM/lokalny serwer), scenariusz głównych ekranów i akcji |
 | **Handoff OUT** | Zrzuty ekranu kluczowych klatek, raport dowodowy `qa/playtest-report.md` (`PASS / BROKEN / NOT ASSESSED`) |
 | **Bramka / DoD** | Bramki **G4 / G6**: `0` błędów konsoli, `0` zepsutych obrazów/SVG, brak uciętego/nakładającego się tekstu, obejrzane zrzuty |

@@ -6,8 +6,8 @@ description: Tworzy art/art-bible.md definiującą paletę, gramatykę materiał
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 3. Kierownictwo Artystyczne — Art Director |
-| **Handoff IN** | `design/game-brief.md`, makiety G2 (Blender / greybox / UI), propozycje z `concept-gen-subscription` |
+| **Dział / Rola** | 5. Kierownictwo Artystyczne — Art Director |
+| **Handoff IN** | `design/game-brief.md`, `design/mood-dossier.md`, `art/color-script.md`, makiety G2 (2D/Blender/UI), propozycje z `concept-gen-subscription` |
 | **Handoff OUT** | `art/art-bible.md` (szablon: `templates/art-bible.md`) + pisemny werdykt spójności stylu (`PASS/REVISE`) |
 | **Bramka / DoD** | Jedna spójna gramatyka materiałów, zasada `70/20/10` palety, zakaz klisz, zatwierdzony *anchor frame* (G3) |
 | **Nie robi** | Nie generuje assetów masowo (`comfyui-local-pipeline`), nie tnie sprite'ów (`sprite-and-atlas-engineer`) |

@@ -6,7 +6,7 @@ description: Obowiązkowa bramka redakcyjna każdego polskiego tekstu gracza (UI
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 7. Narracja, Lokalizacja i Redakcja PL — Redaktor PL |
+| **Dział / Rola** | 9. Narracja, Lokalizacja i Redakcja PL — Redaktor PL |
 | **Handoff IN** | Dowolny szkic tekstu PL z `narrative-writer`, `localization-manager` lub `release-and-trailer-producer` |
 | **Handoff OUT** | Zredagowany tekst PL + lista zmienionych wzorców AI + potwierdzenie identycznych liczb/zmiennych (`humanized: true`) |
 | **Bramka / DoD** | Bramka **G5**: zero zmian w liczbach/efektach/placeholderach, zero głównych wzorców AI z `humanizer-polish` |

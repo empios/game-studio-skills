@@ -6,7 +6,7 @@ description: Projektuje obowiązkowe makiety UI (wireframe, architektura ekranó
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 4. UI, UX i Dostępność — UX / Wireframe Designer |
+| **Dział / Rola** | 6. UI, UX i Dostępność — UX / Wireframe Designer |
 | **Handoff IN** | `design/game-brief.md`, `design/gdd-systems.md` |
 | **Handoff OUT** | Makiety ekranów (`design/ui-mockups/*.md` lub lekki statyczny HTML wireframe), mapa przepływów, limity znaków PL |
 | **Bramka / DoD** | Bramka **G2**: zero nakładania się stref na `1280×720` i `1280×800`, 1 główny punkt skupienia, zatwierdzenie przed kodem |

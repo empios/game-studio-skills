@@ -6,7 +6,7 @@ description: Audytuje gry i UI pod kątem dostępności (Xbox Accessibility Guid
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 4. UI, UX i Dostępność — Accessibility Specialist |
+| **Dział / Rola** | 6. UI, UX i Dostępność — Accessibility Specialist |
 | **Handoff IN** | Paleta, makiety `ui-wireframe-mockup` lub działający build (`1280×720` i `1280×800`) |
 | **Handoff OUT** | Raport z `scripts/check_contrast.py`, lista naruszeń (`plik:linia`) i priorytety poprawek |
 | **Bramka / DoD** | Bramka **G6**: kontrast tekstu `>= 4.5:1`, UI `>= 3.0:1`, brak informacji *tylko kolorem*, `<= 3 Hz` błysków |

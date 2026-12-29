@@ -6,8 +6,8 @@ description: Projektuje i implementuje proceduralne audio (Web Audio API / PCM b
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 6. Audio, VFX i Game Feel — Sound Designer |
-| **Handoff IN** | Tabela `AudioEvent` z silnika, klimat z `design/game-brief.md` |
+| **Dział / Rola** | 8. Audio, VFX i Game Feel — Sound Designer |
+| **Handoff IN** | `audio/sound-direction.md` (z `audio-and-pacing-mood-curator`), tabela `AudioEvent` z silnika, `design/game-brief.md` |
 | **Handoff OUT** | Moduł syntezy (np. `web/audio.js`) lub WAV-y, tabela miksu/głośności, raport `scripts/analyze_audio.py` |
 | **Bramka / DoD** | Bramka **G5**: `0` clippingu, spójne poziomy RMS, pętla ambientu bez trzasku, przycisk `Mute` i bezpieczny `AudioContext.resume()` |
 | **Nie robi** | Nie tworzy dialogów ani tekstów (`narrative-writer`), nie dodaje anonimowych sampli spoza `provenance-ledger.json` |

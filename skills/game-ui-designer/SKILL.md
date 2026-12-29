@@ -6,7 +6,7 @@ description: Projektuje i buduje dopracowane, diegetyczne UI wewnątrz gry (HUD,
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 4. UI, UX i Dostępność — Diegetic Game UI Designer |
+| **Dział / Rola** | 6. UI, UX i Dostępność — Diegetic Game UI Designer |
 | **Handoff IN** | Zatwierdzone makiety z `ui-wireframe-mockup` (G2 `PASS`), `art/art-bible.md` |
 | **Handoff OUT** | Tokeny 3-warstwowe, tekstury 9-slice WebP + `manifest.json`, `engine_ui` / `blood-ui.css` + `ui-kit.html` |
 | **Bramka / DoD** | `0` nakładającego się tekstu na `1280×720`, kontrast `>= 4.5:1`, `0` błędów konsoli, testy układu zielone |

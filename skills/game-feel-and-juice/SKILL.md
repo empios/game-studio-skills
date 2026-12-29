@@ -6,7 +6,7 @@ description: Audytuje (tryb scan) i wzmacnia odczucie gry (tryb apply): hit-stop
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 6. Audio, VFX i Game Feel — Game Feel Specialist |
+| **Dział / Rola** | 8. Audio, VFX i Game Feel — Game Feel Specialist |
 | **Handoff IN** | Działający build z bramki **G4** (Vertical Slice) |
 | **Handoff OUT** | Raport `qa/juice-audit.md` (*scan*) + konkretne poprawki timingu/feedbacku (*apply*) |
 | **Bramka / DoD** | Każda kluczowa akcja (trafienie, blok, karta, odrzucenie, śmierć) ma natychmiastową odpowiedź audio-wizualną bez psucia kolizji |

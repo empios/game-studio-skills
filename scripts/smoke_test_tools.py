@@ -144,6 +144,27 @@ def main() -> int:
         ])
         assert "DRY-RUN" in out.stdout, out.stdout
 
+        # 10. check_tile_seam.py (pass on uniform tile, fail on split edge)
+        try:
+            from PIL import Image
+            good_tile = tmp / "tile_good.png"
+            Image.new("RGB", (32, 32), (60, 64, 68)).save(good_tile)
+            out = run([sys.executable, "skills/environment-and-tilemap-2d-artist/scripts/check_tile_seam.py", str(good_tile)])
+            assert "PASS" in out.stdout, out.stdout
+
+            bad_tile = tmp / "tile_bad.png"
+            bt = Image.new("RGB", (32, 32), (10, 10, 10))
+            for y in range(32):
+                bt.putpixel((31, y), (240, 240, 240))
+            bt.save(bad_tile)
+            proc = subprocess.run(
+                [sys.executable, "skills/environment-and-tilemap-2d-artist/scripts/check_tile_seam.py", str(bad_tile)],
+                cwd=ROOT, text=True, capture_output=True,
+            )
+            assert proc.returncode == 1 and "FAIL" in proc.stdout, (proc.returncode, proc.stdout)
+        except ImportError:
+            print("SKIP: Pillow not installed, skipped check_tile_seam smoke test")
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

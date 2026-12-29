@@ -6,7 +6,7 @@ description: Projektuje czystą architekturę silnika z oddzieleniem symulacji (
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 5. Inżynieria Gry — Architekt Silnika i ABI |
+| **Dział / Rola** | 7. Inżynieria Gry — Architekt Silnika i ABI |
 | **Handoff IN** | `design/gdd-systems.md`, wymagania platformowe (WASM / native / desktop) |
 | **Handoff OUT** | ADR w `docs/adr/`, interfejs `GameApp`/`RenderBackend`, schemat ABI + test `scripts/check_abi_sync.py` |
 | **Bramka / DoD** | Zero zależności OS/DOM/FS w rdzeniu symulacji, 100% zgodności offsetów ABI między rdzeniem i hostem |

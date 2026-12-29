@@ -6,7 +6,7 @@ description: Prowadzi rejestr pochodzenia i licencji każdego assetu (assets/pro
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 3. Kierownictwo Artystyczne — Asset Provenance Archivist |
+| **Dział / Rola** | 5. Kierownictwo Artystyczne — Asset Provenance Archivist |
 | **Handoff IN** | Każdy nowy obraz, font, model 3D, plik audio lub skrypt proceduralny |
 | **Handoff OUT** | Zaktualizowany `assets/provenance-ledger.json` + wynik `scripts/audit_provenance.py` (`0` nieznanych plików) |
 | **Bramka / DoD** | Bramka **G3 / G6**: 100% plików w folderach assetów ma wpisane źródło, licencję i kategorię AI |

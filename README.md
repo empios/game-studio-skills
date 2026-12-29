@@ -1,39 +1,43 @@
 # game-studio-skills
 
-Kompletny system **31 wyspecjalizowanych skilli** działających jak pracownicy prawdziwego studia gier — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
+Kompletny system **37 wyspecjalizowanych skilli** działających jak pracownicy prawdziwego studia gier (11 działów) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
 ## Najważniejsze zasady studia
 
-1. **Jedna czynność = jeden pracownik (skill):** 31 niezależnych ról w 9 działach zamiast jednego przeładowanego promptu. `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
-2. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
+1. **Jedna czynność = jeden pracownik (skill):** 37 niezależnych ról w 11 działach zamiast jednego przeładowanego promptu. `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
+2. **Najpierw klimat do gatunku, bez klisz (*Mood Dossier*):** `genre-mood-director`, `color-script-and-lighting-mood` i `audio-and-pacing-mood-curator` dobierają świeży klimat, paletę i profil dźwiękowy do gatunku przed jakimikolwiek makietami i artem.
+3. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
    - Design → 1-stronicowy `game-brief.md` i symulacja matematyczna przed kodem.
    - Poziomy → greybox/whitebox z metrykami i testem łączności BFS przed dekoracją.
+   - **2D → obowiązkowe makiety kadru `1280×720`, *scale lineup* i sylwetki** (`mockup-2d-artist`) przed generacją/tilesetem/animacją.
    - UI → wireframe/makieta klikalna (`1280×720` i `1280×800`) przed CSS/Canvas.
    - **3D → obowiązkowa makieta w Blenderze** (`clay` + sylwetka + `turntable` w metrach przez skrypty `bpy`) przed retopo, UV i wypalaniem map.
-3. **Hybrydowy pipeline graficzny:**
+4. **Hybrydowy pipeline graficzny:**
    - **Etap 1 (subskrypcja, np. Nano Banana / Pro / 2 / 3):** eksploracja kierunku, *moodboard*, *key art*, *turnaroundy* i zatwierdzona klatka wzorcowa (*anchor frame*).
    - **Etap 2 (lokalne ComfyUI):** masowa produkcja wariantów, *inpainting*, ControlNet/IP-Adapter, LoRA stylu, tekstury *tileable* i *upscale* przez API `workflow_api.json` z blokadą seeda.
-4. **Dopracowane UI bez AI-slopu:** `anti-ai-slop-design` odpowiada za czystą warstwę *chrome* (launchery, portale, ustawienia, strony), a `game-ui-designer` za diegetyczne wnętrze gry (HUD, karty, 9-slice, motywy). Obie role podlegają bramce wizualnej i `game-accessibility-auditor`.
-5. **Każdy polski tekst przechodzi przez `humanizer-polish`:** obowiązkowa bramka `polish-editor-humanizer` (integrująca zasady [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)) dla UI, kart, dialogów, tutoriali, stron Steam/itch i devlogów — przy 100% ochronie liczb i terminów mechaniki.
-6. **Pełna rozliczalność (Provenance & Compliance 2026):** rejestr pochodzenia każdego assetu (`provenance-ledger.json`), szkic Steamworks AI Disclosure (01.2026), self-check PEGI 2026 (karty/loot-boxy `16+`, FOMO `12+`, daily quests z karą `12+`) i RODO/GDPR.
+5. **Dopracowane UI bez AI-slopu:** `anti-ai-slop-design` odpowiada za czystą warstwę *chrome* (launchery, portale, ustawienia, strony), a `game-ui-designer` za diegetyczne wnętrze gry (HUD, karty, 9-slice, motywy). Obie role podlegają bramce wizualnej i `game-accessibility-auditor`.
+6. **Każdy polski tekst przechodzi przez `humanizer-polish`:** obowiązkowa bramka `polish-editor-humanizer` (integrująca zasady [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)) dla UI, kart, dialogów, tutoriali, stron Steam/itch i devlogów — przy 100% ochronie liczb i terminów mechaniki.
+7. **Pełna rozliczalność (Provenance & Compliance 2026):** rejestr pochodzenia każdego assetu (`provenance-ledger.json`), szkic Steamworks AI Disclosure (01.2026), self-check PEGI 2026 (karty/loot-boxy `16+`, FOMO `12+`, daily quests z karą `12+`) i RODO/GDPR.
 
 ## Jak działa przepływ pracy
 
 ```text
-0. Brief & Zakres         game-director-brief -> scope-and-change-controller
+0. Brief & Klimat         game-director-brief -> genre-mood-director
+                          -> color-script-and-lighting-mood + audio-and-pacing-mood-curator
+                          -> scope-and-change-controller
          │
-         ▼  [G1: Concept Gate]
-1. Specy & Makiety        systems-designer + economy-balancer
-                          level-designer (greybox 2D)
+         ▼  [G1: Concept & Mood Gate]
+1. Specy & Makiety        systems-designer + economy-balancer + level-designer (greybox 2D)
+                          mockup-2d-artist (kadry 2D/sylwetki)
                           blender-3d-mockup (greybox 3D w Blenderze)
                           ui-wireframe-mockup (makiety UI)
          │
          ▼  [G2: Mockup / Blockout Gate — bez zgody brak implementacji!]
 2. Art & Pipeline 2-etap. art-director -> concept-gen-subscription (Nano Banana)
                           -> comfyui-local-pipeline (ComfyUI lokalne)
-                          -> sprite-and-atlas-engineer / blender-3d-production
+                          -> Dział 2D (tilemap + animacja + sprite_tools) / blender-3d-production
                           -> asset-provenance-archivist
          │
          ▼  [G3: Anchor Art Gate]
@@ -59,14 +63,14 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 31 pracowników w 9 działach (Handoff IN/OUT)
+├── ORG_CHART.md                         # 37 pracowników w 11 działach (Handoff IN/OUT)
 ├── PIPELINE.md                          # 7 faz produkcji i 6 twardych bramek Stage Gate
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
 │   └── sync_to_project.py               # syndykacja skilli/pakietów do repozytoriów gier + SHA-256
 ├── templates/                           # gotowe szablony artefaktów studia (brief, GDD, gate, bug)
-├── skills/                              # 31 skilli bazowych (każdy <= 500 linii!)
+├── skills/                              # 37 skilli bazowych (każdy <= 500 linii!)
 └── packs/                               # ładowane WYŁĄCZNIE per projekt (bez Context Storm!)
     ├── engines/blood-engine/
     └── genres/{deckbuilder-roguelite,topdown-survival-horror}/

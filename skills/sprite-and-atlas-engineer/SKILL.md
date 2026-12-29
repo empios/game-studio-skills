@@ -6,8 +6,8 @@ description: Przetwarza surowe arkusze 2D z ComfyUI lub ręczne w gotowe zasoby 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 3. Kierownictwo Artystyczne — 2D Sprite & Atlas Tech Artist |
-| **Handoff IN** | Surowe paski/arkusze PNG z `comfyui-local-pipeline` lub `concept-gen-subscription` |
+| **Dział / Rola** | 3. Dział 2D — 2D Sprite & Atlas Tech Artist |
+| **Handoff IN** | Surowe paski/arkusze PNG z `comfyui-local-pipeline`, `character-and-animation-2d-artist` lub `concept-gen-subscription` |
 | **Handoff OUT** | Klatki PNG z kanałem alfa, `atlas.png`/`atlas.webp`, `atlas.json` (wymiary/pivoty/indeksy), `contact_sheet.png` |
 | **Bramka / DoD** | Brak kolorowej obwódki chroma-key, brak skoków stóp między klatkami, waga WebP w budżecie |
 | **Nie robi** | Nie generuje grafik (`concept-gen-subscription` / `comfyui-local-pipeline`), nie robi 9-slice UI (`game-ui-designer`) |

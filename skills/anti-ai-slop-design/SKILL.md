@@ -6,7 +6,7 @@ description: Eliminuje generyczny AI-slop w interfejsach webowych i warstwie chr
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 4. UI, UX i Dostępność — UI Craft & Chrome Auditor |
+| **Dział / Rola** | 6. UI, UX i Dostępność — UI Craft & Chrome Auditor |
 | **Handoff IN** | Zatwierdzone makiety lub istniejący kod portalu, launchera, strony marketingowej, ustawień |
 | **Handoff OUT** | Dopracowany interfejs *chrome* + ocena **7 osi** (cel `>= 4/5` na każdej) ze zrzutów `1280×720` |
 | **Bramka / DoD** | Zero 12 antywzorców AI-slop, `>= 4/5` w każdej z 7 osi, `>= 4.5:1` kontrast, 0 błędów konsoli |

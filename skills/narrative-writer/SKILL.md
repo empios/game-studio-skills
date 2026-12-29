@@ -6,8 +6,8 @@ description: Tworzy lore-bible.md, dialogi, barks, nazwy i opisy kart (mechanika
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 7. Narracja, Lokalizacja i Redakcja PL — Narrative Writer |
-| **Handoff IN** | `design/game-brief.md`, `design/gdd-systems.md`, limity `maxLen` z `ui-wireframe-mockup` |
+| **Dział / Rola** | 9. Narracja, Lokalizacja i Redakcja PL — Narrative Writer |
+| **Handoff IN** | `design/game-brief.md`, `design/mood-dossier.md`, `design/gdd-systems.md`, limity `maxLen` z `ui-wireframe-mockup` |
 | **Handoff OUT** | Szkic `narrative/lore-bible.md`, dialogi, teksty kart, opisy Steam/itch (oznaczone `status: DRAFT -> NEEDS_HUMANIZER_PL`) |
 | **Bramka / DoD** | Zrozumiała mechanika w 1 sekundę, spełniony `maxLen`, **przekazane do `polish-editor-humanizer`!** |
 | **Nie robi** | **Nie zamyka żadnego polskiego tekstu bez `polish-editor-humanizer`**, nie zarządza JSON i18n (`localization-manager`) |

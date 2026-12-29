@@ -3,16 +3,22 @@
 | Typ zadania / sygnał w prośbie | Wywołaj skill (max 1–3 naraz) |
 |---|---|
 | Nowy pomysł, pitch, zakres pierwszej wersji | `game-director-brief` → `scope-and-change-controller` |
+| **Dobór klimatu do gatunku**, ton, referencje, anty-klisze | `genre-mood-director` |
+| **Paleta nastroju, *color script*, światło, kontrast wartości** | `color-script-and-lighting-mood` |
+| **Kierunek dźwiękowy, cisza, krzywa napięcia audio** | `audio-and-pacing-mood-curator` |
 | Zmiana kosztu/zasady po G2, cięcie zakresu | `scope-and-change-controller` |
 | Mechaniki, maszyna faz, przypadki brzegowe | `systems-designer` |
 | Balans kart, HP, obrażeń, ekonomii, drop rate | `economy-balancer` |
 | Układ mapy, pokoje, pacing, `procgen`, BFS | `level-designer` |
+| **Makieta 2D**, kompozycja `1280×720`, *scale lineup*, sylwetki | `mockup-2d-artist` |
+| **Tileset 2D**, autotiling 16/47, *parallax*, szwy kafelków | `environment-and-tilemap-2d-artist` |
+| **Animacja postaci 2D**, klatki kluczowe, *cutout*, `timing-sheet` | `character-and-animation-2d-artist` |
+| Cięcie sprite-sheetów, chroma-key, atlas WebP | `sprite-and-atlas-engineer` |
 | **Makieta 3D**, greybox 3D, proporcje, kamera | `blender-3d-mockup` |
 | Finalny model 3D, retopo, UV, bake, LOD, GLB | `blender-3d-production` *(po G2!)* |
-| Paleta, styl, *art bible*, odbiór spójności | `art-director` |
+| Spójność stylu, *art bible*, odbiór makiet i kotwicy | `art-director` |
 | Koncept, *moodboard*, *anchor frame* (subskrypcja) | `concept-gen-subscription` *(np. Nano Banana)* |
 | Batch wariantów, inpaint, upscale, tekstury lokalnie | `comfyui-local-pipeline` *(po G3!)* |
-| Cięcie sprite-sheetów, chroma-key, atlas WebP | `sprite-and-atlas-engineer` |
 | Rejestr AI / licencji fontów / obrazów / audio | `asset-provenance-archivist` |
 | Szkic/wireframe ekranu, układ HUD przed kodem | `ui-wireframe-mockup` |
 | Diegetyczne HUD, karty, 9-slice, motywy w grze | `game-ui-designer` *(po G2!)* |

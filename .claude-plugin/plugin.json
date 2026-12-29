@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "1.0.0",
-  "description": "31 wyspecjalizowanych skilli studia gier (1 czynność = 1 pracownik) z bramkami Stage Gate, makietami Blender 3D, flow Nano Banana -> lokalne ComfyUI i obowiązkową redakcją humanizer-polish.",
+  "version": "1.1.0",
+  "description": "37 wyspecjalizowanych skilli studia gier w 11 działach (w tym Dział 2D i Dział Klimatu Gatunkowego) z bramkami G1-G6, makietami 2D/Blender 3D, flow Nano Banana -> lokalne ComfyUI i obowiązkową redakcją humanizer-polish.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"

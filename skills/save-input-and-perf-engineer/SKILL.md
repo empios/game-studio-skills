@@ -6,7 +6,7 @@ description: Wdraża bezpieczny, wersjonowany system zapisu z sumą kontrolną i
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 5. Inżynieria Gry — Save / Input / Performance Engineer |
+| **Dział / Rola** | 7. Inżynieria Gry — Save / Input / Performance Engineer |
 | **Handoff IN** | Kontrakt stanu z `engine-architect`, budżety z `art/art-bible.md` i `game-brief.md` |
 | **Handoff OUT** | Wersjonowany zapis z checksumem + test korupcji, `ReplayTape`, `InputMap`, raport budżetów (`wasm` raw/gzip, WebP, FPS) |
 | **Bramka / DoD** | Uszkodzony zapis odrzucony czysto bez crasha, 0 alokacji per klatka w gorącej pętli, budżety zielone |

@@ -6,7 +6,7 @@ description: Implementuje wyłącznie zatwierdzone mechaniki, reguły i makiety 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 5. Inżynieria Gry — Programista Gameplayu |
+| **Dział / Rola** | 7. Inżynieria Gry — Programista Gameplayu |
 | **Handoff IN** | Zatwierdzone `design/gdd-systems.md`, makiety G2, ADR od `engine-architect`, tabele `economy-balancer` |
 | **Handoff OUT** | Czysty kod rozgrywki + testy jednostkowe ścieżek głównych i błędów |
 | **Bramka / DoD** | `check`/`lint`/`build` = 0 błędów, każda reguła GDD ma implementację i zero niezapowiedzianych zmian zakresu |

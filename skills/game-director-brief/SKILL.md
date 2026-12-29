@@ -26,7 +26,7 @@ description: Prowadzi jedną krótką rundę pytań kreatywnych i tworzy jednost
 2. Jeśli trzeba, przeprowadź jedną rundę pytań z użytkownikiem.
 3. Wypełnij `design/game-brief.md` na bazie `templates/game-brief.md`.
 4. Dopisz co najmniej 3 konkretne pozycje do sekcji `NON-GOALS` oraz 2 największe ryzyka do sprawdzenia w makietach G2.
-5. Przekaż do bramki **G1** (`studio-producer`) i po akceptacji rozdziel do `systems-designer`, `art-director`, `ui-wireframe-mockup`, a w 3D do `blender-3d-mockup`.
+5. Przekaż do `genre-mood-director` (bramka **G1: Concept & Mood Gate**), a po akceptacji rozdziel do `systems-designer`, `art-director`, `ui-wireframe-mockup`, `mockup-2d-artist` (2D) oraz `blender-3d-mockup` (3D).
 
 ## Check-lista odbioru (DoD)
 

@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.1.0] - 2026-12-29
+
+### Dodane
+- **Dział 2 — Klimat i Tożsamość Gatunkowa (3 nowe role):** `genre-mood-director` (+ `references/genre-mood-matrix.md` z anty-kliszami dla 8 gatunków), `color-script-and-lighting-mood`, `audio-and-pacing-mood-curator`.
+- **Dział 3 — Dział 2D (3 nowe role + przeniesiony `sprite-and-atlas-engineer`):** `mockup-2d-artist` (obowiązkowe makiety 2D / *scale lineup* / sylwetki przed G2), `environment-and-tilemap-2d-artist` (+ `scripts/check_tile_seam.py`), `character-and-animation-2d-artist`.
+- Rozszerzenie `ORG_CHART.md` (37 pracowników w 11 działach), `PIPELINE.md` (bramki G1–G4), `routing-table.md` oraz `smoke_test_tools.py`.
+
 ## [1.0.0] - 2026-12-29
 
 ### Dodane

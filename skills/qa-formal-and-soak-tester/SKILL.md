@@ -6,7 +6,7 @@ description: Buduje i uruchamia piramidę testów gry: jednostkowe, property-bas
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 8. QA, Weryfikacja, Wydanie i Compliance — QA Formal & Soak Engineer |
+| **Dział / Rola** | 10. QA, Weryfikacja, Wydanie i Compliance — QA Formal & Soak Engineer |
 | **Handoff IN** | Zbudowany rdzeń gry, niezmienniki z `design/gdd-systems.md`, `ReplayTape` |
 | **Handoff OUT** | Wyniki testów (unit + property + formal + soak) i zgłoszenia `qa/bugs/BUG-*.md` (`templates/bug-report.md`) |
 | **Bramka / DoD** | Bramka **G6**: 0 błędów w unit/property (`>= 24` seedy), 0 deadlocków w modelu formalnym, 0 rozbieżności `ReplayTape` |

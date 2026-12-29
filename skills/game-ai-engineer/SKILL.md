@@ -6,7 +6,7 @@ description: Projektuje i implementuje deterministyczne AI przeciwników, NPC i 
 
 | Pole | Wartość |
 |---|---|
-| **Dział / Rola** | 5. Inżynieria Gry — AI & Encounter Programmer |
+| **Dział / Rola** | 7. Inżynieria Gry — AI & Encounter Programmer |
 | **Handoff IN** | `design/gdd-systems.md`, greybox `level-designer`, `TileMap2D` / graf nawigacji |
 | **Handoff OUT** | Moduł AI w czystym rdzeniu + deterministyczny wybór akcji (z seedem) + testy krawędziowe |
 | **Bramka / DoD** | Zero zawieszeń/pętli wroga, czytelne sygnalizowanie kolejnego ruchu (*telegraphing*), separacja roju |
