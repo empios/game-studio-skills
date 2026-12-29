@@ -1,6 +1,6 @@
 ---
 name: qa-formal-and-soak-tester
-description: Buduje i uruchamia piramidę testów gry: jednostkowe, property-based (std.Tape >= 24 seedy ze shrinkingiem), model checking maszyny faz (pkg/verify), wielotysięczny soak test, regresję ReplayTape oraz raporty błędów (templates/bug-report.md) z dokładnym seedem. Użyj po zmianach logiki i przed bramką G6. Nie naprawia kodu gry bez diagnozy i nie zastępuje testów wizualnych w przeglądarce (playtest-visual-reviewer).
+description: Buduje i uruchamia piramidę testów gry: jednostkowe (np. GUT/GdUnit4 dla Godot 4, Unreal Automation/Functional Tests dla UE5), property-based (>= 24 seedy ze shrinkingiem), model checking maszyny faz, wielotysięczny soak test, regresję ReplayTape oraz raporty błędów (templates/bug-report.md) z dokładnym seedem. Użyj po zmianach logiki i przed bramką G6. Nie naprawia kodu gry bez diagnozy i nie zastępuje testów wizualnych (playtest-visual-reviewer).
 ---
 # QA Formal & Soak Tester
 
@@ -23,7 +23,7 @@ description: Buduje i uruchamia piramidę testów gry: jednostkowe, property-bas
 ## Workflow
 
 1. Przeczytaj niezmienniki z `design/gdd-systems.md` i sprawdź, które nie mają jeszcze testu.
-2. Uruchom zestaw testów (np. `blood test --seeds 24`, smoke testy hosta Node.js).
+2. Uruchom zestaw testów (np. `GUT`/`GdUnit4` w Godot 4, `Unreal Automation` w UE5, `pytest`/Node w grach webowych lub `blood test --seeds 24` dla `indie-blood`).
 3. Wykonaj wielogierkowy *soak test* i zweryfikuj determinizm: powtórzenie `ReplayTape` daje identyczny `checksum`.
 4. Każdy znaleziony błąd opisz według `templates/bug-report.md` i przekaż do `gameplay-engineer` lub `engine-architect`.
 

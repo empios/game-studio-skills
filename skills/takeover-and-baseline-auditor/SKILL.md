@@ -31,7 +31,7 @@ description: "Wejście 1 studia (przejęcie gry w trakcie tworzenia / Brownfield
 3. **Wypełnij [`templates/takeover-audit.md`](../../templates/takeover-audit.md):**
    - oceń każdą bramkę `G1–G6`,
    - sklasyfikuj główne moduły jako `KEEP` / `REFACTOR` / `REPLACE` / `CUT`,
-   - dobierz właściwy profil z `profiles.json` (`indie`, `indie-blood`, `multiplayer`, `aa`, `aa-multiplayer`, `aaa`).
+   - dobierz właściwy profil z `profiles.json` (`indie` = Godot 4, `aa`/`aaa` = UE5, `web-rpg`, `web-rpg-mobile`, `mobile`, `multiplayer`, `aa-multiplayer`, `indie-core`, opcjonalnie `indie-blood`).
 4. **Wyznacz 1. sprint stabilizacyjny (max 1–3 skille na krok!)** — najpierw blokery `P0`, dopiero potem brakujące artefakty bramki wejścia.
 5. Poproś człowieka o zatwierdzenie `G0` (`PASS` / `WAIVED_LEGACY`) i oddaj prowadzenie z powrotem do `studio-producer`.
 

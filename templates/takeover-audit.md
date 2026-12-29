@@ -2,7 +2,7 @@
 
 - **Data:** `YYYY-MM-DD` · **Repo / Branch / SHA:** `<repo>@<branch> (<sha>)`
 - **Punkt powrotu (tag/backup):** `baseline-takeover-YYYY-MM-DD`
-- **Rekomendowany profil (`profiles.json`):** `indie | indie-blood | multiplayer | aa | aa-multiplayer | aaa`
+- **Rekomendowany profil (`profiles.json`):** `indie (Godot 4) | indie-core | web-rpg | web-rpg-mobile | mobile | multiplayer | aa (UE5) | aa-multiplayer | aaa (UE5) | indie-blood`
 - **Werdykt G0:** `PASS | PASS WITH WAIVERS | BLOCKED`
 
 ## 1. Co działa dzisiaj (*As-Is Snapshot*)

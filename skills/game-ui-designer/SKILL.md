@@ -2,17 +2,17 @@
 name: game-ui-designer
 description: Projektuje i buduje dopracowane, diegetyczne UI wewnątrz gry (HUD, karty/dossier, minimapy, zasoby 9-slice WebP, motywy i czysty moduł układu engine_ui) po akceptacji makiety G2. Stosowany wyłącznie do warstwy wewnątrz gry — dla portali, launcherów, ustawień systemowych i stron marketingowych używaj anti-ai-slop-design. Nie tworzy wireframe'ów wstępnych (ui-wireframe-mockup).
 ---
-# Diegetic Game UI Designer (`blood-engine` & gry 2D/web)
+# Diegetic Game UI Designer (`Godot 4`, `UE5`, 2D/Web)
 
 | Pole | Wartość |
 |---|---|
 | **Dział / Rola** | 6. UI, UX i Dostępność — Diegetic Game UI Designer |
 | **Handoff IN** | Zatwierdzone makiety z `ui-wireframe-mockup` (G2 `PASS`), `art/art-bible.md` |
-| **Handoff OUT** | Tokeny 3-warstwowe, tekstury 9-slice WebP + `manifest.json`, `engine_ui` / `blood-ui.css` + `ui-kit.html` |
+| **Handoff OUT** | Tokeny 3-warstwowe, tekstury 9-slice WebP + `manifest.json`, motywy UI (`Godot Theme` / `UE5 CommonUI` / CSS + `ui-kit.html`) |
 | **Bramka / DoD** | `0` nakładającego się tekstu na `1280×720`, kontrast `>= 4.5:1`, `0` błędów konsoli, testy układu zielone |
 | **Nie robi** | Nie projektuje portali/stron/SaaS chrome (`anti-ai-slop-design`) ani makiet od zera (`ui-wireframe-mockup`) |
 
-> **Kontrakt arbitrażowy z `anti-ai-slop-design`:** Ten skill rządzi wyłącznie **diegetyczną warstwą w grze** (HUD, karty/dossier, panele sprzętowe, minimapy, `BloodCanvasUI`). Warstwa *chrome* (launchery jak `hub.html`, strony gier, ustawienia systemowe, narzędzia dev) należy do `anti-ai-slop-design`. Nawet w diegetyce zachowuj powściągliwość: max 1 akcent ostrzegawczy naraz, czytelny kontrast `>= 4.5:1`, brak zbędnego szumu na liczbach (`tabular-nums`).
+> **Kontrakt arbitrażowy z `anti-ai-slop-design`:** Ten skill rządzi wyłącznie **diegetyczną warstwą w grze** (HUD, karty/dossier, panele sprzętowe, minimapy, `Godot Control`, `UE5 CommonUI`, Canvas). Warstwa *chrome* (launchery, strony gier, ustawienia systemowe, narzędzia dev) należy do `anti-ai-slop-design`. Nawet w diegetyce zachowuj powściągliwość: max 1 akcent ostrzegawczy naraz, czytelny kontrast `>= 4.5:1`, brak zbędnego szumu na liczbach (`tabular-nums`).
 
 ## 1. Doktryna anty-kliszowa
 
@@ -29,24 +29,25 @@ description: Projektuje i buduje dopracowane, diegetyczne UI wewnątrz gry (HUD,
 2. **Tier 2 (Semantic Roles):** `--ui-bg-void`, `--ui-bg-panel`, `--ui-bg-elevated`, `--ui-border-edge`, `--ui-border-accent`, `--ui-text-primary`, `--ui-text-muted`, `--ui-accent-primary`, `--ui-accent-danger`, `--ui-accent-warn`, `--ui-accent-ok`.
 3. **Tier 3 (Component Tokens):** `--btn-bg`, `--btn-border`, `--bar-track`, `--slot-bg`, `--panel-frame-slice`, `--density-pad`, `--density-gap`.
 
-Wbudowane motywy bazowe (dla `blood-engine`): `bsl4`, `amber`, `sepia`, `crt`.
+*(Opcjonalne gotowe zestawy mrocznego UI: `amber`, `sepia`, `crt`, `bsl4`.)*
 
 ## 3. Pipeline assetów 9-slice i tekstur materiałowych
 
 Przez deterministyczny generator (np. `scripts/generate-ui-assets.py`, Pillow) lub hybrydę **Nano Banana → ComfyUI**:
 - **Nigdy nie wpalaj tekstu ani liczb w ramki i przyciski.** Środek musi być spokojny i ciemny (`>= 4.5:1`).
-- **Jedna gramatyka materiału na zestaw:** szczotkowana anodowana stal, subtelne rysy, matowe ziarno, ścięte narożniki 45°, dyskretne matowe nity — zero neonowego poświaty.
-- **Zestaw modułowy:** `ui_panel_frame.webp` (symetryczny 9-slice), `ui_surface_steel.webp` (tileable), `ui_button_plate.webp`, `ui_card_dossier.webp` (`3:4`), `ui_slot_bezel.webp`, `ui_crest_blood.webp`, `ui_hazard_tape.webp` *(opt-in tylko w ostrzeżeniach in-game!)*, `ui_scanline_overlay.webp` *(ultra-subtelne szkło)*.
-- Zapisuj jako lean **WebP** (`quality=84–90`), wpisuj wymiary i marginesy 9-slice do `manifest.json`, i łącz z wektorowymi ikonami SVG/Canvas (`BloodIcons`).
+- **Jedna gramatyka materiału na zestaw:** szczotkowana anodowana stal, subtelne rysy, matowe ziarno, ścięte narożniki 45°, dyskretne matowe nity — zero neonowej poświaty.
+- **Zestaw modułowy:** `ui_panel_frame.webp` (symetryczny 9-slice), `ui_surface_steel.webp` (tileable), `ui_button_plate.webp`, `ui_card_dossier.webp` (`3:4`), `ui_slot_bezel.webp`, `ui_hazard_tape.webp` *(opt-in tylko w ostrzeżeniach in-game!)*, `ui_scanline_overlay.webp` *(ultra-subtelne szkło)*.
+- Zapisuj jako lean **WebP** (`quality=84–90`), wpisuj wymiary i marginesy 9-slice do `manifest.json` i łącz z ikonami wektorowymi SVG/Canvas.
 
-## 4. Dwuwarstwowa architektura silnika (`blood-engine`)
+## 4. Implementacja per silnik
 
-1. **Czysty pakiet Blood (`ui/`, `engine_ui`, `caps: []`):** `theme.blood`, `layout.blood` (`Rect`, `AnchorPreset`, `hbox`/`vbox`/`grid`, `clamp_rect_inside`), `widgets.blood` (płaskie `UiTree`, `hit_test`, fokus, `UiDrawCmd` → `SnapshotBuf`). Testy + `std.Tape`: zero nakładania się rodzeństwa, zawieranie w granicach, skończone współrzędne, wyłączone widgety nigdy nie reagują.
-2. **Cienki renderer Web (`web/ui/`):** `@layer reset, tokens, themes, surfaces, components, overlays, utilities;`, `:not(:disabled)`, `tabular-nums`, natywny `<dialog>`, `overscroll-behavior: contain`, `prefers-reduced-motion: no-preference`, brak błysków `> 3 Hz`, nieprzycinany `:focus-visible`.
+1. **Godot 4.x (domyślny Indie):** węzły **`Control` + `Container` + `Theme` + `NinePatchRect`**, `focus_neighbor_*` pod pada i `TranslationServer` (`.po`/CSV).
+2. **Unreal Engine 5.x (domyślny AA/AAA):** **`CommonUI` + `UMG`** (warstwy aktywacji *modal stack*, automatyczne przełączanie glifów klawiatura↔pad przez `Enhanced Input`).
+3. **Web / HTML5 (*via WWW* i prototypy):** `@layer reset, tokens, themes, surfaces, components, overlays, utilities;`, `:not(:disabled)`, `tabular-nums`, natywny `<dialog>`, `overscroll-behavior: contain`, `prefers-reduced-motion: no-preference`, brak błysków `> 3 Hz`, nieprzycinany `:focus-visible`. *(Dla projektów na eksperymentalnym `blood-engine` patrz `packs/engines/blood-engine`.)*
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Makieta `ui-wireframe-mockup` miała wcześniej `PASS` (G2).
-- [ ] Interaktywny showcase (`ui-kit.html`) działa na wszystkich motywach, gęstościach, `<dialog>` i Canvas 2D.
-- [ ] Testy układu/silnika zielone (`blood check`, `blood lint` = 0, `blood test`).
-- [ ] Przejazd `playtest-visual-reviewer` na `1280×720`: `0` błędów konsoli, `0` zepsutych SVG/obrazów, `Esc` zamyka modal, zrzuty sprawdzone wizualnie.
+- [ ] Układ i motywy zweryfikowane na `1280×720` (oraz `390×844` dla gier *via WWW* / `1280×800` dla Steam Decka).
+- [ ] Testy układu/silnika zielone (np. `GUT`/`GdUnit4`, `Unreal Automation` lub testy UI Playwright).
+- [ ] Przejazd `playtest-visual-reviewer`: `0` błędów konsoli/silnika, `0` zepsutych SVG/obrazów, `Esc`/B zamyka modal, zrzuty sprawdzone wizualnie.

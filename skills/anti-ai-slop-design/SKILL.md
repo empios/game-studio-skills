@@ -12,7 +12,7 @@ description: Eliminuje generyczny AI-slop w interfejsach webowych i warstwie chr
 | **Bramka / DoD** | Zero 12 antywzorców AI-slop, `>= 4/5` w każdej z 7 osi, `>= 4.5:1` kontrast, 0 błędów konsoli |
 | **Nie robi** | Nie usuwa celowej, oszczędnej diegetyki wewnątrz HUD-u gry (`game-ui-designer`) |
 
-> **Kontrakt arbitrażowy z `game-ui-designer`:** Ten skill rządzi warstwą **chrome** (portale, launchery, landing page, press-kit, menu systemowe, narzędzia dev). Wewnątrz rozgrywki (HUD, karty, minimapa, `BloodCanvasUI`) pierwszeństwo ma `game-ui-designer` — zasady kontrastu, hierarchii, ruchu i braku badge vomit nadal obowiązują.
+> **Kontrakt arbitrażowy z `game-ui-designer`:** Ten skill rządzi warstwą **chrome** (portale, launchery, landing page, press-kit, menu systemowe, narzędzia dev). Wewnątrz rozgrywki (HUD, karty, minimapa, `Godot Control`, `UE5 CommonUI`, Canvas) pierwszeństwo ma `game-ui-designer` — zasady kontrastu, hierarchii, ruchu i braku badge vomit nadal obowiązują.
 
 ## 1. Dwanaście twardych odrzuceń (AI-Slop Tells)
 

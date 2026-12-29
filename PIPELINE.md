@@ -50,4 +50,4 @@ Każda zmiana po G2 (np. zmiana kosztu karty, kształtu poziomu, nazwy zasobu) p
 
 ### D. Kontrakt arbitrażowy UI (`anti-ai-slop-design` vs `game-ui-designer`)
 - **`anti-ai-slop-design`** rządzi warstwą **chrome** (launchery, portale typu `hub.html`, strony gier, press-kit, panele dev, ustawienia systemowe).
-- **`game-ui-designer`** rządzi **diegetyczną warstwą w grze** (HUD, karty/dossier, minimapy, `BloodCanvasUI`, ramki 9-slice) — przy zachowaniu kontrastu `>= 4.5:1`, hierarchii 1-do-3 i umiaru ozdobników.
+- **`game-ui-designer`** rządzi **diegetyczną warstwą w grze** (HUD, karty/dossier, minimapy, `Godot Control/Theme`, `UE5 CommonUI/UMG`, Canvas, ramki 9-slice) — przy zachowaniu kontrastu `>= 4.5:1`, hierarchii 1-do-3 i umiaru ozdobników.

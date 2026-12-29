@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [2.1.0] - 2026-12-29
+
+### Zmienione (główne silniki: `Godot 4.x` dla Indie · `Unreal Engine 5.x` dla AA/AAA)
+- **Nowy domyślny pakiet silnika Indie — `packs/engines/godot-4/`:** linia `4.6–4.8+` (MIT, **Jolt Physics** od `4.6`, HDR/`wasm64` od `4.7`), kompozycja `Node`/`Resource`, typowany GDScript, `TileMapLayer`, `Forward+`/`Mobile`/`Compatibility`, `Control`/`Theme`/`NinePatchRect`, `GUT`/`GdUnit4`, CI `--headless --export-release`.
+- **Nowy domyślny pakiet silnika AA/AAA — `packs/engines/unreal-engine-5/`:** linia `5.8` (`06.2026`: `Mesh Terrain`, produkcyjne `MegaLights`, `Lumen Lite`, `Substrate`, `Dataflow`, `Chaos Cloth/Destruction`), podział C++/`GAS` vs Blueprinty, `Enhanced Input` + `CommonUI`, `World Partition`/`OFPA`/`HLOD`, `PSO Precaching`, `Unreal Insights`, lockowanie binarnych `.uasset` (Perforce/LFS) i `RunUAT BuildCookRun`.
+- **Przesunięcie domyślnych profili (`profiles.json`):** `indie` (alias `indie-godot`) → `47 + godot-4 = 48`; `aa` → `47 + UE5 + 7 AA = 55`; `aa-multiplayer` → `59`; `aaa` → `47 + UE5 + 7 AA + 4 MP + 7 AAA = 66`; `indie-core` → `47` (bez silnika).
+- **Odsunięcie `blood-engine` do roli opcjonalnego pakietu (`--profile indie-blood`):** uogólniono `game-ui-designer`, `anti-ai-slop-design`, `qa-formal-and-soak-tester`, `systems-designer`, `engine-architect`, `PIPELINE.md`, `ORG_CHART.md`, `routing-table.md`, `templates/game-brief.md`, `templates/takeover-audit.md` i dwujęzyczne `README.md`. Dodano eval `engine-defaults-godot-indie-ue5-aa-aaa` (`13` przypadków w `evals/studio-eval-cases.json`).
+
 ## [2.0.0] - 2026-12-29
 
 ### Dodane (Fala 3 — testy kontraktowe `evals/`, skaner `G0`, szablony i higiena repo)

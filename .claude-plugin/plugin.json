@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "2.0.0",
-  "description": "Modułowe studio gier v2.0 (71 skilli, 21 skryptów Python, evals/, 2 wejścia G0/G1): Indie (47), AA (7), AAA (7), Multiplayer (4), Via WWW / sfgame-like (2), Mobile (1) i 3 pakiety silnika/gatunku + prawo UE/PL 2026-2027.",
+  "version": "2.1.0",
+  "description": "Modułowe studio gier v2.1 (73 skille, 21 skryptów, evals/): Indie -> Godot 4.x (48), AA -> Unreal Engine 5.x (55), AAA -> UE5 (66), Via WWW / sfgame-like (49), Mobile (48), Multiplayer (51) + 2 wejścia G0/G1.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"

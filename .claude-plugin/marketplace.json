@@ -8,7 +8,7 @@
     {
       "name": "game-studio-skills",
       "source": "./",
-      "description": "Studio gier v2.0 (71 skilli, 21 skryptów Python, contract evals, 2 wejścia G0/G1): Indie (47 + lokalny blader/humanizer v5.0.2), AA (7), AAA (7), Multiplayer (4), Via WWW / sfgame-like (2), Mobile (1) i 3 pakiety silnika/gatunku."
+      "description": "Studio gier v2.1 (73 skille, evals/, 2 wejścia G0/G1): Indie -> Godot 4.x, AA/AAA -> Unreal Engine 5.x, Via WWW (sfgame-like), Mobile, Multiplayer i redakcja PL/EN offline."
     }
   ]
 }

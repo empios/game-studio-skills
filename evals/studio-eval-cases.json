@@ -113,6 +113,16 @@
         "profiles.json": ["packs/scopes", "scopes/"],
         "skills/studio-producer/references/routing-table.md": ["packs/scopes"]
       }
+    },
+    {
+      "id": "engine-defaults-godot-indie-ue5-aa-aaa",
+      "prompt": "Jaki silnik jest domyślny dla Indie, a jaki dla AA i AAA?",
+      "expectedSkills": ["godot-4", "unreal-engine-5", "studio-producer"],
+      "mustContain": {
+        "profiles.json": ["engines/godot-4", "engines/unreal-engine-5"],
+        "packs/engines/godot-4/SKILL.md": ["TileMapLayer", "Jolt", "GUT"],
+        "packs/engines/unreal-engine-5/SKILL.md": ["PSO Precaching", "Unreal Insights", "CommonUI", "BuildCookRun"]
+      }
     }
   ]
 }

@@ -42,7 +42,9 @@
 | Klucze JSON/CSV, PL/EN, liczebniki, glosariusz | `localization-manager` → `polish-editor-humanizer` / `english-editor-humanizer` |
 | Dowolna redakcja polskiego tekstu bez zmiany sensu | `polish-editor-humanizer` |
 | Dowolna redakcja angielskiego tekstu bez zmiany sensu | `english-editor-humanizer` *(lokalny `blader/humanizer` v5.0.2)* |
-| Testy unit, `std.Tape`, `pkg/verify`, soak test, bugi | `qa-formal-and-soak-tester` |
+| Testy unit (`GUT`/`GdUnit4`, `Unreal Automation`), property-based, soak, bugi | `qa-formal-and-soak-tester` |
+| **Silnik Indie (domyślny): Godot 4.x (`TileMapLayer`, `Jolt`, `Control`, CI)** | `packs/engines/godot-4` *(`--profile indie`)* |
+| **Silnik AA/AAA (domyślny): Unreal Engine 5.x (`GAS`, `CommonUI`, `PSO`, `RunUAT`)** | `packs/engines/unreal-engine-5` *(`--profile aa` / `aaa`)* |
 | Przejazd w przeglądarce, zrzuty ekranu, błędy konsoli | `playtest-visual-reviewer` |
 | Steam/itch checklist, tagi, GIF, trailer | `release-and-trailer-producer` |
 | **Discord, devlogi, lista `200–400` twórców, press pitch, recenzje** | `community-pr-and-creator-manager` *(PL/EN humanizer!)* |

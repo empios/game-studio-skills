@@ -25,7 +25,7 @@ description: Zamienia zatwierdzony game-brief.md w mierzalną specyfikację mech
 1. Przeczytaj `design/game-brief.md` i wypisz wszystkie zasoby, encje, stany i akcje gracza/AI.
 2. Narysuj tabelę lub diagram Mermaid maszyny faz z warunkiem wyjścia z każdego stanu.
 3. Dla każdej akcji opisz: `Input`, `Preconditions`, `State transition`, `Emitted Audio/FxEvent`, `Rejection reason`.
-4. Zdefiniuj min. 5 niezmienników pod testy *property-based* (`std.Tape` / fuzz) i model checking (`pkg/verify`).
+4. Zdefiniuj min. 5 niezmienników pod testy *property-based* / fuzz (`GUT`/`GdUnit4` w Godot 4, `Unreal Automation` w UE5) i weryfikację maszyny faz.
 5. Zapisz `design/gdd-systems.md` i przekaż równolegle do `economy-balancer`, `engine-architect`, `ui-wireframe-mockup`.
 
 ## Check-lista odbioru (DoD)

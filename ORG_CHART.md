@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**47 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **24 skille pakietowe** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `packs/web-games`, `packs/mobile`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
+**47 ról (skilli)** w **11 działach** (rdzeń `indie-core`) + **26 skilli pakietowych** (`engines`: domyślnie `godot-4` dla Indie i `unreal-engine-5` dla AA/AAA, plus `packs/aa`, `packs/aaa`, `packs/multiplayer`, `packs/web-games`, `packs/mobile`, `genres`).
 
 ## Dział 0 — Kierownictwo i Produkcja (3)
 
@@ -104,10 +104,12 @@
 | `telemetry-and-postlaunch-analyst` | Telemetry & Post-Launch Analyst | `gdd-systems.md`, cele FTUE, wymogi RODO | `analytics/event-schema.json` (`<= 20` zdarzeń, brak PII), lejek FTUE, runbook *Day-1/Week-1* | Nie buduje F2P *LiveOps* ani nie zastępuje oceny prawnej |
 | `compliance-and-rating-officer` | Compliance & Rating Officer | `provenance-ledger.json`, GDD, telemetria | Szkic Steam AI Disclosure, self-check PEGI 2026, RODO, audyt licencji OSS | Nie zastępuje licencjonowanego radcy prawnego |
 
-## Pakiety modułowe (`packs/` — 24 skille ładowane per skala/projekt)
+## Pakiety modułowe (`packs/` — 26 skilli ładowanych per skala/projekt)
 
-### Silniki i gatunki (3 — dodatki do Modułu 1: Indie)
-- `packs/engines/blood-engine` — `anomalyco/blood 0.0.26` (`caps: []`, `std.SoA`, `std.hot`, ABI WASM↔JS).
+### Silniki (3) i gatunki (2)
+- `packs/engines/godot-4` — **domyślny silnik Indie** (`Godot 4.x`, `4.6–4.8+`, MIT, Jolt, `TileMapLayer`, HDR/`wasm64`, `Control`/`Theme`, `GUT`/`GdUnit4`).
+- `packs/engines/unreal-engine-5` — **domyślny silnik AA/AAA** (`UE 5.x`, linia `5.8`: `Substrate`, `MegaLights`, `Lumen Lite`, `GAS`, `CommonUI`, `World Partition`, `PSO Precaching`, `Unreal Insights`, `RunUAT`).
+- `packs/engines/blood-engine` — opcjonalny pakiet eksperymentalny (`anomalyco/blood 0.0.26`).
 - `packs/genres/deckbuilder-roguelite` — niezmienniki talii, ekonomia usuwania kart, pacing bossów.
 - `packs/genres/topdown-survival-horror` — napięcie, zasoby światła/amunicji, pętle korytarzy.
 
@@ -142,15 +144,16 @@
 - `bizdev-publishing-and-ip-manager` (*pitch deck*, `P&L`, ryzyka umów wydawniczych / *recoupment* / **IP**, *outsourcing*).
 - `physics-mocap-and-facial-artist` (fizyka/ragdoll/destrukcja, budżet CPU, *mocap cleanup*, fotogrametria, *facial blendshapes*).
 
-## Profile modułów (`profiles.json`)
+## Profile modułów (`profiles.json` — 11 profili)
 
 Wybieraj jednym parametrem w `scripts/sync_to_project.py --profile <nazwa>`:
-- `indie` (alias: `indie-core`) — **Moduł 1: Indie** (**47** ról w 11 działach).
-- `indie-blood` — `indie` + `engines/blood-engine` (**48**).
-- `mobile` — `indie` + `packs/mobile/*` (**48**).
-- `web-rpg` — gry *via WWW* (`sfgame`-like): `indie` + `packs/web-games/*` (**49**).
+- `indie` (alias: `indie-godot`) — **Moduł 1: Indie z `Godot 4.x`** (**48**).
+- `indie-core` — czysty rdzeń Indie bez silnika (**47**).
+- `aa` — **Moduł 2: AA z `Unreal Engine 5.x`** (**55**).
+- `aa-multiplayer` — `aa` (`UE5`) + `packs/multiplayer/*` (**59**).
+- `aaa` — **Moduł 3: AAA z `Unreal Engine 5.x`** (**66**).
+- `web-rpg` — gry *via WWW* (`sfgame`-like): `indie-core` + `packs/web-games/*` (**49**).
 - `web-rpg-mobile` — `web-rpg` + `packs/mobile/*` (**50**).
-- `multiplayer` — `indie` + `packs/multiplayer/*` (**51**).
-- `aa` — **Moduł 2: AA** (`indie` + `packs/aa/*` = **54**).
-- `aa-multiplayer` — `aa` + `packs/multiplayer/*` (**58**).
-- `aaa` — **Moduł 3: AAA** (`indie` + `packs/aa/*` + `packs/multiplayer/*` + `packs/aaa/*` = **65**).
+- `mobile` — `indie-core` + `packs/mobile/*` (**48**).
+- `multiplayer` — `indie-core` + `packs/multiplayer/*` (**51**).
+- `indie-blood` — opcjonalny pakiet eksperymentalny `engines/blood-engine` (**48**).

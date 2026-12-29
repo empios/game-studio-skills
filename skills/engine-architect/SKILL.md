@@ -18,7 +18,7 @@ description: Projektuje czystą architekturę silnika z oddzieleniem symulacji (
 2. **Komunikacja wyłącznie zdarzeniami numerycznymi:** Rdzeń emituje ID (`AudioEvent`, `FxEvent`, `DrawCmd`) — brak nazw/CSS konkretnego hosta w silniku.
 3. **Determinizm bitowy:** Fixed timestep (`60 Hz` z ochroną przed spiralą śmierci i `NaN`/`Inf`), seedowany PRNG (SplitMix64), własna arytmetyka trygonometryczna bez nieprzewidywalnych różnic `libm`.
 4. **Zero ręcznego dryfu offsetów ABI:** Każda stała i offset bufora (`SnapshotBuf`, `BSL4`, `RUN4`) musi być zadeklarowana w schemacie JSON i sprawdzana automatycznie przez `scripts/check_abi_sync.py` w CI.
-5. **Bez `unsafe` na granicy hosta:** Jeśli język/target na to pozwala (np. `std.hot` + `mut dst: [u32]` w Blood), utrzymuj bezpieczną granicę bez surowych wskaźników.
+5. **Bezpieczna granica rdzenia i hosta:** Oddziel logikę gry od warstwy I/O/UI (np. `RefCounted` w Godot 4, czyste klasy C++/DataAssets w UE5, albo granica bez surowych wskaźników w silnikach WASM).
 
 ## Workflow
 

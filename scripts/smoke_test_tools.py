@@ -139,10 +139,10 @@ def main() -> int:
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "proj_skills"),
             "--skills", "studio-producer,game-ui-designer",
-            "--packs", "engines/blood-engine",
+            "--packs", "engines/godot-4",
             "--dry-run"
         ])
-        assert "DRY-RUN" in out.stdout, out.stdout
+        assert "DRY-RUN" in out.stdout and "engines/godot-4" in out.stdout, out.stdout
 
         # 10. check_tile_seam.py (pass on uniform tile, fail on split edge)
         try:
@@ -308,13 +308,20 @@ def main() -> int:
         ])
         assert "EN+PL humanized gates PASS" in out.stdout, out.stdout
 
-        # 16. sync_to_project.py --profile (indie, indie-core, multiplayer, aa, aaa)
+        # 16. sync_to_project.py --profile (indie=Godot4, indie-core, multiplayer, aa=UE5, aaa=UE5, web-rpg)
         out_ic = run([
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "prof_indie"), "--profile", "indie", "--dry-run",
         ])
         ic_lines = [ln for ln in out_ic.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(ic_lines) == 47, (len(ic_lines), out_ic.stdout[:400])
+        assert len(ic_lines) == 48 and "packs/engines/godot-4" in out_ic.stdout, (len(ic_lines), out_ic.stdout[:400])
+
+        out_core = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "prof_core"), "--profile", "indie-core", "--dry-run",
+        ])
+        core_lines = [ln for ln in out_core.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
+        assert len(core_lines) == 47, len(core_lines)
 
         out_mp = run([
             sys.executable, "scripts/sync_to_project.py",
@@ -328,14 +335,14 @@ def main() -> int:
             "--target", str(tmp / "prof_aa"), "--profile", "aa", "--dry-run",
         ])
         aa_lines = [ln for ln in out_aa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(aa_lines) == 54 and "packs/aa/technical-artist-tools" in out_aa.stdout, len(aa_lines)
+        assert len(aa_lines) == 55 and "packs/engines/unreal-engine-5" in out_aa.stdout, len(aa_lines)
 
         out_aaa = run([
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "prof_aaa"), "--profile", "aaa", "--dry-run",
         ])
         aaa_lines = [ln for ln in out_aaa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(aaa_lines) == 65 and "packs/aaa/console-porting-and-cert-qa" in out_aaa.stdout, len(aaa_lines)
+        assert len(aaa_lines) == 66 and "packs/engines/unreal-engine-5" in out_aaa.stdout and "packs/aaa/console-porting-and-cert-qa" in out_aaa.stdout, len(aaa_lines)
 
         out_web = run([
             sys.executable, "scripts/sync_to_project.py",

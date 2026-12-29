@@ -21,7 +21,7 @@
 - Długość typowej sesji:
 
 ## 4. Platformy, silnik i ograniczenia
-- Silnik / backend: (np. `blood-engine` WASM, Godot 4.x, Three.js)
+- Silnik / backend: **Godot 4.x** (Indie) / **Unreal Engine 5.x** (AA/AAA) / Web (*via WWW* HTTP+PostgreSQL) *(opcjonalnie inny)*
 - Rozdzielczości docelowe: `1280×720` (+ opcjonalnie `1280×800` Steam Deck)
 - Sterowanie: klawiatura / mysz / pad
 - Języki: `PL` (obowiązkowo przez `humanizer-polish`), `EN`
