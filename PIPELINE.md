@@ -1,0 +1,36 @@
+# Pipeline Produkcyjny i Bramki Jakości (`PIPELINE.md`)
+
+Każda gra powstaje w 7 fazach oddzielonych **6 twardymi bramkami (*Stage Gates*)**. Żaden pracownik nie przechodzi do produkcji docelowej, dopóki poprzednia bramka nie ma statusu `PASS` w `studio/gates/gate-GN.md` (szablon: [`templates/gate-review.md`](templates/gate-review.md)).
+
+## Tabela bramek międzyfazowych
+
+| Bramka | Moment przejścia | Wymagane dowody (Go / No-Go) | Odpowiedzialni |
+|---|---|---|---|
+| **G1: Concept Gate** | Faza 0 → 1 | 1-stronicowy `design/game-brief.md` podpisany przez użytkownika: *core loop*, czasowniki gracza, estetyka, platformy, **lista `non-goals`**, ryzyka. | `game-director-brief`, `scope-and-change-controller`, `studio-producer` |
+| **G2: Mockup / Blockout Gate** | Faza 1 → 2/3 | **Zero kodu produkcyjnego bez makiet!** (1) `gdd-systems.md` + symulacja `sim_balance.py`; (2) greybox poziomu 2D z testem łączności BFS; (3) makieta UI (`1280×720` i `1280×800`); (4) jeśli gra ma elementy 3D — **rendery *clay*, sylwetka i *turntable* z Blendera** (`blender-3d-mockup`). | `systems-designer`, `economy-balancer`, `level-designer`, `ui-wireframe-mockup`, `blender-3d-mockup`, `art-director` |
+| **G3: Anchor Art Gate** | Etap 1 art → Etap 2 art | `art/art-bible.md` + zatwierdzony *anchor frame* z subskrypcji (**Nano Banana**), zapisany prompt i metadane w `provenance-ledger.json`. Dopiero po G3 wolno odpalić masowe batche w **lokalnym ComfyUI** i `blender-3d-production`. | `art-director`, `concept-gen-subscription`, `asset-provenance-archivist` |
+| **G4: Vertical Slice Gate** | Faza 3 → 4 | Jedna pełna, grywalna pętla w docelowej jakości: czysta symulacja + ABI sprawdzone `check_abi_sync.py`, zintegrowane UI (`game-ui-designer` + `anti-ai-slop-design` `>= 4/5`), assety z `comfyui-local-pipeline` / `sprite-and-atlas-engineer` / `blender-3d-production`, pierwszy przejazd `playtest-visual-reviewer`. | `engine-architect`, `gameplay-engineer`, `game-ui-designer`, `anti-ai-slop-design`, `playtest-visual-reviewer` |
+| **G5: Content & PL-Edit Lock** | Faza 4 → 5 | Freeze mechanik i treści. Wdrożony `game-feel-and-juice`, `procedural-audio-and-sfx` (`analyze_audio.py` 0 clipów), `vfx-and-shader-artist` (`<= 3 Hz`). **100% polskich tekstów** ma `humanized: true` po `polish-editor-humanizer` (`check_i18n.py` PASS). | `game-feel-and-juice`, `procedural-audio-and-sfx`, `narrative-writer`, `localization-manager`, `polish-editor-humanizer` |
+| **G6: Gold / Ship Gate** | Faza 5 → Launch | Testy `qa-formal-and-soak-tester` (unit + property >= 24 seedy + formal model + soak), `playtest-visual-reviewer` (`0` błędów konsoli, zrzuty zweryfikowane), `game-accessibility-auditor` (`>= 4.5:1`), `save-input-and-perf-engineer` (budżety PASS), `compliance-and-rating-officer` (PEGI 2026 + Steam AI Disclosure + RODO + `audit_provenance.py` 0 nieznanych plików), pakiet `release-and-trailer-producer`. | `studio-producer` + cały Dział 8 |
+
+## Obowiązkowe pętle rewizji (nie pomijać!)
+
+### A. Hybrydowy przepływ graficzny (2-etapowy)
+1. `art-director` definiuje `art/art-bible.md` i budżet techniczny (wymiary, paleta, styl, zakazy).
+2. `concept-gen-subscription` (np. **Nano Banana / Pro / 2 / 3**) generuje 3–5 propozycji kierunku → wybór 1 **klatki wzorcowej (*anchor frame*)** → bramka **G3**.
+3. `comfyui-local-pipeline` bierze *anchor frame* i przez lokalny `workflow_api.json` produkuje warianty, spójne pozy, tła, tekstury *tileable* i *upscale* (z blokadą seeda i cache'em).
+4. `sprite-and-atlas-engineer` lub `blender-3d-production` przygotowuje wersję silnikową (WebP / atlas JSON / GLB).
+5. `asset-provenance-archivist` dopisuje pełny wpis do `assets/provenance-ledger.json`.
+
+### B. Pętla redakcji polskiej (zero AI-slopu tekstowego)
+1. `narrative-writer` lub `localization-manager` tworzy szkic PL (z zachowaniem limitu znaków slotu UI i jasnej mechaniki przed klimatem).
+2. **Obowiązkowe przekazanie do `polish-editor-humanizer`** (zasady i skrypty `empios/humanizer-polish`).
+3. Weryfikacja `check_i18n.py`: identyczne liczby/zmienne `{hp}`, `{dmg}`, formy liczebników PL i pole `humanized: true`.
+4. Dopiero potem tekst trafia do gry, strony Steam/itch, trailera lub patch notes.
+
+### C. Propagacja zmian designu (Zero cichych rozjazdów)
+Każda zmiana po G2 (np. zmiana kosztu karty, kształtu poziomu, nazwy zasobu) przechodzi przez `scope-and-change-controller`, który aktualizuje listę dotkniętych plików: GDD → balans (`sim_balance.py`) → kod/ABI → testy (`ReplayTape`!) → UI → teksty PL (`polish-editor-humanizer`) → store page.
+
+### D. Kontrakt arbitrażowy UI (`anti-ai-slop-design` vs `game-ui-designer`)
+- **`anti-ai-slop-design`** rządzi warstwą **chrome** (launchery, portale typu `hub.html`, strony gier, press-kit, panele dev, ustawienia systemowe).
+- **`game-ui-designer`** rządzi **diegetyczną warstwą w grze** (HUD, karty/dossier, minimapy, `BloodCanvasUI`, ramki 9-slice) — przy zachowaniu kontrastu `>= 4.5:1`, hierarchii 1-do-3 i umiaru ozdobników.

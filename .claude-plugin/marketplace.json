@@ -1,0 +1,14 @@
+{
+  "name": "game-studio-skills",
+  "owner": {
+    "name": "empios",
+    "url": "https://github.com/empios"
+  },
+  "plugins": [
+    {
+      "name": "game-studio-skills",
+      "source": "./",
+      "description": "Kompletny zestaw 31 skilli studia gier z bramkami G1-G6 i opcjonalnymi pakietami silników/gatunków."
+    }
+  ]
+}

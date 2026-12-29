@@ -1,0 +1,21 @@
+{
+  "name": "game-studio-skills",
+  "version": "1.0.0",
+  "description": "31 wyspecjalizowanych skilli studia gier (1 czynność = 1 pracownik) z bramkami Stage Gate, makietami Blender 3D, flow Nano Banana -> lokalne ComfyUI i obowiązkową redakcją humanizer-polish.",
+  "author": {
+    "name": "Paweł Włodarczyk (empios)",
+    "url": "https://github.com/empios"
+  },
+  "repository": "https://github.com/empios/game-studio-skills",
+  "license": "MIT",
+  "keywords": [
+    "gamedev",
+    "game-studio",
+    "blender",
+    "comfyui",
+    "nano-banana",
+    "humanizer-polish",
+    "blood-engine",
+    "agent-skills"
+  ]
+}

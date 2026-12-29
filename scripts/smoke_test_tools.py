@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Run deterministic smoke tests against helper scripts in skills/*/scripts/."""
+
+from __future__ import annotations
+
+import json
+import math
+import struct
+import subprocess
+import sys
+import tempfile
+import wave
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def run(cmd: list[str]) -> subprocess.CompletedProcess[str]:
+    proc = subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True)
+    if proc.returncode != 0:
+        raise RuntimeError(f"Command failed ({proc.returncode}): {' '.join(cmd)}\nSTDOUT:\n{proc.stdout}\nSTDERR:\n{proc.stderr}")
+    return proc
+
+
+def main() -> int:
+    with tempfile.TemporaryDirectory() as td:
+        tmp = Path(td)
+
+        # 1. check_contrast.py
+        palette = tmp / "palette.json"
+        palette.write_text(json.dumps({
+            "pairs": [
+                {"name": "primary_text", "fg": "#f4f4f5", "bg": "#111113", "min": 4.5},
+                {"name": "ui_accent", "fg": "#e5484d", "bg": "#111113", "min": 3.0},
+            ]
+        }), encoding="utf-8")
+        out = run([sys.executable, "skills/game-accessibility-auditor/scripts/check_contrast.py", str(palette)])
+        assert "PASS" in out.stdout, out.stdout
+
+        # 2. analyze_audio.py
+        wav_path = tmp / "tone.wav"
+        sr = 22050
+        frames = bytearray()
+        for i in range(sr // 2):
+            s = int(0.4 * 32767 * math.sin(2.0 * math.pi * 440.0 * i / sr))
+            frames.extend(struct.pack("<h", s))
+        with wave.open(str(wav_path), "wb") as wf:
+            wf.setnchannels(1)
+            wf.setsampwidth(2)
+            wf.setframerate(sr)
+            wf.writeframes(bytes(frames))
+        out = run([sys.executable, "skills/procedural-audio-and-sfx/scripts/analyze_audio.py", str(wav_path)])
+        assert "OK" in out.stdout, out.stdout
+
+        # 3. sim_balance.py
+        out = run([sys.executable, "skills/economy-balancer/scripts/sim_balance.py", "--runs", "200", "--seed", "42"])
+        assert "winrate" in out.stdout.lower(), out.stdout
+
+        # 4. check_i18n.py
+        pl_json = tmp / "pl.json"
+        en_json = tmp / "en.json"
+        pl_json.write_text(json.dumps({
+            "card.shotgun.desc": {"text": "Zadaj {dmg} obr.", "maxLen": 30, "humanized": True}
+        }), encoding="utf-8")
+        en_json.write_text(json.dumps({
+            "card.shotgun.desc": {"text": "Deal {dmg} dmg.", "maxLen": 30}
+        }), encoding="utf-8")
+        out = run([sys.executable, "skills/localization-manager/scripts/check_i18n.py", str(en_json), str(pl_json)])
+        assert "OK" in out.stdout, out.stdout
+
+        # 5. audit_provenance.py
+        assets_dir = tmp / "assets"
+        assets_dir.mkdir()
+        (assets_dir / "hero.png").write_bytes(b"fake")
+        ledger = tmp / "ledger.json"
+        ledger.write_text(json.dumps({
+            "schemaVersion": "1.0.0",
+            "assets": [{
+                "path": "hero.png",
+                "tool": "Nano Banana 3",
+                "aiCategory": "pre-generated",
+                "humanWork": "curated",
+                "license": "subscription-commercial"
+            }]
+        }), encoding="utf-8")
+        out = run([sys.executable, "skills/asset-provenance-archivist/scripts/audit_provenance.py", str(assets_dir), str(ledger)])
+        assert "OK" in out.stdout, out.stdout
+
+        # 6. check_abi_sync.py
+        spec = tmp / "abi.json"
+        f_a = tmp / "render.blood"
+        f_b = tmp / "host.js"
+        f_a.write_text("pub const OFF_HP: u32 = 4\npub const OFF_AMMO: u32 = 8\n", encoding="utf-8")
+        f_b.write_text("const OFF_HP = 4;\nconst OFF_AMMO = 8;\n", encoding="utf-8")
+        spec.write_text(json.dumps({
+            "files": [str(f_a), str(f_b)],
+            "constants": {"OFF_HP": 4, "OFF_AMMO": 8}
+        }), encoding="utf-8")
+        out = run([sys.executable, "skills/engine-architect/scripts/check_abi_sync.py", str(spec)])
+        assert "OK" in out.stdout, out.stdout
+
+        # 7. comfyui_batch.py --dry-run
+        wf_json = tmp / "workflow_api.json"
+        wf_json.write_text(json.dumps({
+            "3": {"class_type": "KSampler", "inputs": {"seed": 1, "steps": 20}},
+            "6": {"class_type": "CLIPTextEncode", "inputs": {"text": "placeholder"}}
+        }), encoding="utf-8")
+        out = run([
+            sys.executable, "skills/comfyui-local-pipeline/scripts/comfyui_batch.py",
+            "--workflow", str(wf_json), "--prompt", "biohazard corridor",
+            "--seed", "100", "--count", "2", "--dry-run"
+        ])
+        assert "DRY-RUN" in out.stdout, out.stdout
+
+        # 8. sprite_tools.py (requires Pillow)
+        try:
+            from PIL import Image
+            sheet = tmp / "sheet.png"
+            img = Image.new("RGBA", (64, 32), (255, 0, 255, 255))
+            for x in range(8, 24):
+                for y in range(8, 24):
+                    img.putpixel((x, y), (40, 200, 120, 255))
+            for x in range(40, 56):
+                for y in range(8, 24):
+                    img.putpixel((x, y), (200, 60, 60, 255))
+            img.save(sheet)
+            out_dir = tmp / "sprites_out"
+            out = run([
+                sys.executable, "skills/sprite-and-atlas-engineer/scripts/sprite_tools.py",
+                "slice-and-peel", str(sheet), "--cols", "2", "--rows", "1",
+                "--key", "magenta", "--out", str(out_dir)
+            ])
+            assert "OK" in out.stdout and (out_dir / "atlas.json").exists(), out.stdout
+        except ImportError:
+            print("SKIP: Pillow not installed, skipped sprite_tools smoke test")
+
+        # 9. sync_to_project.py dry-run
+        out = run([
+            sys.executable, "scripts/sync_to_project.py",
+            "--target", str(tmp / "proj_skills"),
+            "--skills", "studio-producer,game-ui-designer",
+            "--packs", "engines/blood-engine",
+            "--dry-run"
+        ])
+        assert "DRY-RUN" in out.stdout, out.stdout
+
+    print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

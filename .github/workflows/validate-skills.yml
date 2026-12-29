@@ -1,0 +1,33 @@
+name: Validate Skills
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for sprite_tools smoke test
+        run: pip install --quiet pillow
+
+      - name: Validate all SKILL.md manifests, links, and line budgets
+        run: python3 scripts/validate_skills.py
+
+      - name: Compile-check all Python scripts
+        run: python3 -m py_compile scripts/*.py skills/*/scripts/*.py
+
+      - name: Smoke-test deterministic helper scripts
+        run: python3 scripts/smoke_test_tools.py

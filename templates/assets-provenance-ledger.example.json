@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "1.0.0",
+  "project": "example-game",
+  "updatedAt": "2026-12-29",
+  "assets": [
+    {
+      "path": "art/anchors/hero_anchor.png",
+      "kind": "image",
+      "stage": "concept-subscription",
+      "tool": "Google Nano Banana 3",
+      "aiCategory": "pre-generated",
+      "humanWork": "Wybrana kompozycja, korekta sylwetki i palety pod art-bible",
+      "license": "Google AI subscription commercial terms (verify plan)",
+      "promptRef": "art/prompts/hero_anchor.md",
+      "steamDisclosureRequired": true
+    },
+    {
+      "path": "web/assets/enemy_spore.webp",
+      "kind": "image",
+      "stage": "production-local",
+      "tool": "ComfyUI local (workflow_api.json)",
+      "model": "sdxl-or-flux-checkpoint-name",
+      "seed": 4201337,
+      "aiCategory": "pre-generated",
+      "humanWork": "Inpainting tła, chroma-peel, normalizacja rozmiaru, kompresja WebP q86",
+      "license": "Model license verified locally",
+      "steamDisclosureRequired": true
+    },
+    {
+      "path": "web/assets/ui/ui_panel_frame.webp",
+      "kind": "ui-texture",
+      "stage": "procedural-script",
+      "tool": "scripts/generate-ui-assets.py (Pillow)",
+      "aiCategory": "none",
+      "humanWork": "Autorski skrypt proceduralny 9-slice",
+      "license": "MIT (first-party)",
+      "steamDisclosureRequired": false
+    }
+  ]
+}

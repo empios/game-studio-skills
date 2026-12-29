@@ -1,0 +1,85 @@
+# Schemat organizacyjny studia (`ORG_CHART.md`)
+
+**31 ról (skilli)** w **9 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
+
+## Dział 0 — Kierownictwo i Produkcja
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `studio-producer` | Producent / Router | Prośba użytkownika, `studio/board.md` | Plan sprintu, wybrane 1–3 skille, status bramek G1–G6 | Nie pisze kodu, nie rysuje, nie projektuje mechanik |
+| `scope-and-change-controller` | Kontroler Zakresu i Zmian | Nowy pomysł, wniosek o zmianę, `game-brief.md` | Decyzja keep/cut (`/cut`), mapa propagacji zmian w GDD/UI/testach/L10n | Nie decyduje o stylu artu ani implementacji |
+
+## Dział 1 — Game Design i Balans
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `game-director-brief` | Creative Director | Pomysł / wywiad z użytkownikiem | `design/game-brief.md` (1 strona + *non-goals*) | Nie pisze kodu ani szczegółowych tabel liczb |
+| `systems-designer` | Systems Designer | Zatwierdzony `game-brief.md` | `design/gdd-systems.md` (maszyny faz, niezmienniki, przypadki brzegowe) | Nie robi makiet UI, nie balansuje Monte Carlo |
+| `economy-balancer` | Economy & Balance Designer | `design/gdd-systems.md` | Tabele kosztów/obrażeń + raport symulatora `sim_balance.py` | Nie pisze fabuły ani kodu silnika |
+| `level-designer` | Level & Procgen Designer | `game-brief.md`, metryki postaci | Greybox 2D / spec `procgen` + test łączności BFS i pacingu | Nie robi 3D (Blender), nie ustawia oświetlenia |
+
+## Dział 2 — Makiety i Produkcja 3D (Blender)
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `blender-3d-mockup` | Blender Blockout / Greybox Artist | Brief wymiarowy, referencje 2D / Nano Banana | `*.blend` + skrypty `bpy`, rendery *clay*, sylwetka, *turntable* (bramka G2!) | Nie robi retopo, UV ani eksportu końcowego GLB |
+| `blender-3d-production` | 3D Production Artist | Zaakceptowany blockout z G2 | Retopo, UV, bake map, LOD0–2, `*.glb` + test *round-trip* i manifest | Nie zmienia proporcji bez zgody `art-director` / G2 |
+
+## Dział 3 — Kierownictwo Artystyczne i Hybrydowy Pipeline Graficzny
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `art-director` | Art Director | `game-brief.md` | `art/art-bible.md` + werdykt odbioru makiet i *anchor frame* | Nie uruchamia ComfyUI ani nie tnie sprite'ów |
+| `concept-gen-subscription` | Concept Artist (Etap 1: Nano Banana) | `art/art-bible.md`, brief assetu | Moodboard, turnaroundy, zatwierdzony *anchor frame* + metadane promptu | Nie robi batchowej produkcji wariantów (to ComfyUI) |
+| `comfyui-local-pipeline` | ComfyUI Production Artist (Etap 2: lokalnie) | *Anchor frame* z Nano Banana | `workflow_api.json`, batchowe serie wariacji/inpaint/upscale/tekstur + seedy | Nie wymyśla kierunku stylu od zera |
+| `sprite-and-atlas-engineer` | 2D Sprite & Atlas Tech Artist | Surowe paski/arkusze z ComfyUI lub ręczne | Wycięte klatki (chroma-peel), atlas WebP + JSON, *contact sheet* | Nie projektuje ramek UI 9-slice (`game-ui-designer`) |
+| `asset-provenance-archivist` | Archiwista Licencji i Provenance AI | Każdy nowy asset (obraz/font/3D/audio) | Zweryfikowany `assets/provenance-ledger.json` (0 anonimowych plików) | Nie udziela porady prawnej (`compliance-and-rating-officer`) |
+
+## Dział 4 — UI, UX i Dostępność
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `ui-wireframe-mockup` | UX / Wireframe Designer | `game-brief.md`, `gdd-systems.md` | Makiety ekranów (`1280×720` / `1280×800`), przepływy, limity tekstu +35% PL | Nie pisze produkcyjnego CSS ani tekstur 9-slice |
+| `game-ui-designer` | Diegetic Game UI Designer | Zatwierdzone makiety UI + `art-bible.md` | Diegetyczne HUD, karty/dossier, 9-slice WebP, motywy, `ui-kit.html` | Nie projektuje portali/stron marketingowych |
+| `anti-ai-slop-design` | UI Craft & Chrome Auditor | Makieta / kod portalu, launchera, menu, strony | Dopracowany *chrome* + wynik bramki 7 osi (`>= 4/5`) | Nie usuwa świadomej diegetyki wewnątrz HUD-u gry |
+| `game-accessibility-auditor` | Accessibility Specialist (XAG/GAG) | Makiety lub działający build UI | Raport kontrastu (`check_contrast.py`), nawigacji, błysków, Steam Deck | Nie przeprojektowuje całej estetyki gry |
+
+## Dział 5 — Inżynieria Gry, AI i Narzędzia
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `engine-architect` | Architekt Silnika i ABI | `gdd-systems.md`, wymagania platform | ADR, granica `caps: []` / headless, kontrakt ABI + `check_abi_sync.py` | Nie implementuje dekoracji UI ani narracji |
+| `gameplay-engineer` | Programista Gameplayu | Zatwierdzone specy i makiety z G2 | Czysty kod logiki gry z zachowaniem niezmienników i obsługą błędów | Nie zmienia balansu ani mechanik „po drodze” |
+| `game-ai-engineer` | AI & Encounter Programmer | `gdd-systems.md`, blueprint poziomu | FSM/BT/Utility AI, pathfinding, *telegraphing*, separacja roju | Nie generuje grafik/modeli wrogów |
+| `save-input-and-perf-engineer` | Save / Input / Perf Engineer | Kontrakt stanu, budżety FPS/bundla | Format zapisu z checksumem + migracje, `ReplayTape`, `InputMap`, raport budżetów | Nie zmienia zasad rozgrywki |
+
+## Dział 6 — Audio, VFX i Game Feel
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `game-feel-and-juice` | Game Feel & Juice Specialist | Działający Vertical Slice | Raport *scan* + wdrożony *apply*: hit-stop, trauma shake, squash/stretch | Nie rusza hitboxów ani balansu liczbowego |
+| `procedural-audio-and-sfx` | Sound Designer (Procedural / Foley) | Lista `AudioEvent`, `game-brief.md` | Kod syntezy Web Audio/PCM lub WAV, panorama 2D, raport `analyze_audio.py` | Nie pisze dialogów ani muzyki z płatnych API |
+| `vfx-and-shader-artist` | Technical VFX & Shader Artist | `art-bible.md`, limity FPS | Cząsteczki, raycast cienie, mgła, shadery (`<= 3 Hz` fotosensytywność) | Nie generuje ilustracji tła |
+
+## Dział 7 — Narracja, Lokalizacja i Obowiązkowa Redakcja Polska
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `narrative-writer` | Narrative Designer & Copywriter | `game-brief.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe (szkic) | **Nie zamyka tekstu PL bez `polish-editor-humanizer`!** |
+| `localization-manager` | Localization Lead (PL/EN/i18n) | Szkice tekstów i stringi z kodu | Klucze JSON/CSV, glosariusz, liczebniki PL, raport `check_i18n.py` | Nie zatwierdza stylu PL bez `polish-editor-humanizer` |
+| `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani kluczy JSON |
+
+## Dział 8 — QA, Weryfikacja, Wydanie i Compliance
+
+| Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
+|---|---|---|---|---|
+| `qa-formal-and-soak-tester` | QA Formal & Soak Engineer | Build + kod reguł + `ReplayTape` | Testy unit/property/model check/soak + raporty bugów z seedem | Nie naprawia kodu produktu bez zgłoszenia |
+| `playtest-visual-reviewer` | Playtester & Visual QA | Działający build (`1280×720` / `800`) | Zrzuty klatek kluczowych, 0 błędów konsoli, raport dowodowy UI/UX | Nie podmienia ręcznie assetów |
+| `release-and-trailer-producer` | Release, Marketing & Trailer | Zatwierdzony build z G5 + teksty PL po redakcji | Checklist Steam/itch, tagi, kapsuły, GIF `< 10 MB`, trailer `1080p` | Nie publikuje na żywo bez decyzji człowieka |
+| `compliance-and-rating-officer` | Compliance & Rating Officer | `provenance-ledger.json`, GDD, telemetria | Szkic Steam AI Disclosure, self-check PEGI 2026, RODO, audyt licencji OSS | Nie zastępuje licencjonowanego radcy prawnego |
+
+## Pakiety kontekstowe (`packs/` — ładowane tylko per projekt)
+
+- `packs/engines/blood-engine` — `anomalyco/blood 0.0.26` (`caps: []`, `std.SoA`, `std.hot`, ABI WASM↔JS).
+- `packs/genres/deckbuilder-roguelite` — niezmienniki talii, ekonomia usuwania kart, pacing bossów.
+- `packs/genres/topdown-survival-horror` — napięcie, zasoby światła/amunicji, pętle korytarzy.
