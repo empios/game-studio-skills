@@ -14,7 +14,7 @@ Najczęstszy błąd AI: każda świeża sesja generuje czystszą, jaśniejszą i
 6. **Związane luźne końce (*tied loose ends*):** każda lina, kabel i pas musi kończyć się na obiekcie, który trzyma.
 7. **Paleta na strefę + JEDEN wspólny *color grade*:** podniesione cienie, lekko przygaszone nasycenie; barwy frakcji zawsze sprane, nigdy czyste. W briefie podaj fizyczne wymiary (`drzwi = 2 m`, `pistolet = 20 cm`).
 8. **Planowane vs wyrosłe (*planned vs grown*):** siatki i linie proste = projekt inżynieryjny; obozy/natura = krzywe kąty, **zakaz idealnych okręgów, pierścieni i lustrzanych rozbłysków**. Ziemia pokazuje ślady ludzi (koleiny, przetarcia, ścieżki, przyciemnienie wokół ognisk).
-9. **Testy liczbowe zamiast życzeń:** mierz **nasycenie już po oświetleniu w silniku (*as drawn*)**, nie w pliku źródłowym RGB (materiały potrafią wyjść na ekranie z `2×` nasyceniem i przepalone do bieli).
+9. **Testy liczbowe zamiast życzeń:** mierz **nasycenie już po oświetleniu w silniku (*as drawn*)**, nie w pliku źródłowym RGB (np. `skills/playtest-visual-reviewer/scripts/check_saturation_as_drawn.py`) — materiały potrafią wyjść na ekranie z `2×` nasyceniem i przepalone do bieli.
 10. **Jeden prop/moduł naraz (*one prop at a time*)** i **porównanie do zatwierdzonego konceptu** (nie do tego, co „wygląda fajnie” w bieżącej iteracji).
 
 ## 2. Audyt na jednakowych ujęciach (Contact Sheet z ID)

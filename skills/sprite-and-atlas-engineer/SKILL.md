@@ -28,13 +28,18 @@ description: Przetwarza surowe arkusze 2D z ComfyUI lub ręczne w gotowe zasoby 
    python3 scripts/sprite_tools.py slice-and-peel <sheet.png> \
      --cols 4 --rows 1 --key magenta --out <out_dir>
    ```
-3. Dla pixel artu przeprowadź *pixel-snap* → *powder/unfaker* → kwantyzację do rozłącznych ramp paletowych (i wypalenie *clipping alpha* dla warstw); opcjonalnie wygeneruj 2D `normal/roughness/emissive`.
+3. Dla pixel artu uruchom deterministyczny *pixel-snap*, czyszczenie sierotek i walidację rozłącznych ramp paletowych:
+   ```sh
+   python3 scripts/pixel_snap.py <sprite.png> --unfaker --palette palette.json --out <snapped.png>
+   python3 scripts/check_palette_ramps.py palette.json --image <snapped.png>
+   ```
+   (dla warstwowego ekwipunku wypal *clipping alpha* przed kwantyzacją; opcjonalnie wygeneruj 2D `normal/roughness/emissive`).
 4. Obejrzyj `contact_sheet.png` (zero *halo*, ucięć i mikseli); przy *spillu* zwiększ `--tolerance` / `--despill`.
 5. Przekaż `atlas.json` + WebP/PNG (z budżetem wagi) do `gameplay-engineer` / `asset-provenance-archivist`.
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Wszystkie klatki mają identyczne wymiary, stały pivot stóp i czysty kanał alfa (zero *halo* i mikseli).
-- [ ] Pixel art skalowany wyłącznie całkowitymi krotnościami `nearest` (zweryfikowana siatka `1×`).
-- [ ] Jeśli sprite jest oświetlany w 2D: neutralny WB, rozłączne rampy paletowe i 2D `normal/roughness/emissive`.
+- [ ] Pixel art przeszedł `pixel_snap.py` (siatka `1×`, skalowanie wyłącznie całkowitymi krotnościami `nearest`).
+- [ ] Jeśli sprite jest oświetlany w 2D: `check_palette_ramps.py` zwraca `PASS` (`0` kolizji i `0` pikseli spoza palety), neutralny WB i 2D `normal/roughness/emissive`.
 - [ ] Obejrzano `contact_sheet.png` na ciemnym tle; waga plików mieści się w budżecie `art-bible.md`.

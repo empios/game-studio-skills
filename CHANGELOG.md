@@ -2,6 +2,14 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.3.0] - 2026-12-29
+
+### Dodane (automatyczne skrypty QA warstwy graficznej)
+- **`skills/sprite-and-atlas-engineer/scripts/pixel_snap.py`:** auto-detekcja siatki `pixel-size` i przesunięcia fazy `(ox, oy)`, redukcja mikseli głosowaniem dominującego koloru do czystej siatki `1×`, opcjonalne czyszczenie sierotek (`--unfaker`), kwantyzacja **OKLab** (`--palette`) oraz ścisłe całkowite powiększanie `NEAREST` (`--upscale`).
+- **`skills/sprite-and-atlas-engineer/scripts/check_palette_ramps.py`:** walidator rozłącznych ramp materiałowych (wykrywa współdzielone kolory między materiałami i niemonotoniczną luminancję) oraz opcjonalny test zgodności sprite'a (`--image`, `0` pikseli spoza palety).
+- **`skills/playtest-visual-reviewer/scripts/check_saturation_as_drawn.py`:** audyt zrzutów ekranu z silnika po oświetleniu (*as drawn*): średnie i `p95` nasycenie HSV, udział przesyconych pikseli, przepalona biel (`clipped`), opcjonalny test żółtego zafarbu (`--max-warm-bias`) oraz mapa cieplna diagnostyczna (`--heatmap-out`).
+- Rozszerzenie `scripts/smoke_test_tools.py` (testy #11–#13: przypadki `PASS` i `FAIL`) oraz integracja w `sprite-and-atlas-engineer`, `playtest-visual-reviewer` i `anti-kitbash-rulings.md`.
+
 ## [1.2.0] - 2026-12-29
 
 ### Dodane i ulepszone (warstwa graficzna anty-slop z `r/aigamedev`)

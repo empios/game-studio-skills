@@ -24,7 +24,11 @@ description: Uruchamia prawdziwy build gry w headless browserze lub środowisku 
 
 1. Uruchom lokalny build i podepnij przeglądarkę headless (Playwright lub subagent browser) z zablokowaną kamerą i skalą UI.
 2. Zbieraj logi `console.error`, `pageerror`, błędy sieci (`>= 400`) i uszkodzone `img.naturalWidth === 0` / fonty.
-3. Wykonaj skryptowane kroki oraz ujęcia w wielu warunkach (poziomy, noc, pogoda, VFX `0.4×`, stany uszkodzeń/dystansu, *golden* diff).
+3. Wykonaj skryptowane kroki oraz ujęcia w wielu warunkach (poziomy, noc, pogoda, VFX `0.4×`, stany uszkodzeń/dystansu, *golden* diff) i uruchom audyt nasycenia *as drawn*:
+   ```sh
+   python3 scripts/check_saturation_as_drawn.py <shots/*.png> --max-warm-bias 0.08 --heatmap-out qa/sat_heatmap.png
+   ```
+   (flaga `--heatmap-out` przyjmuje pojedynczy obrazek do szybkiej diagnostyki przepaleń i neonów).
 4. Przejrzyj zrzuty (ranking po częstotliwości ekranowej), oceń spójność z `game-ui-designer` / `anti-ai-slop-design` i wypisz `BUG-*.md` (`templates/bug-report.md`).
 5. Zapisz `qa/playtest-report.md` pod bramkę **G4/G6**.
 
@@ -32,5 +36,6 @@ description: Uruchamia prawdziwy build gry w headless browserze lub środowisku 
 
 - [ ] `0` błędów konsoli, `0` wyjątków runtime i `0` zepsutych assetów/obrazów.
 - [ ] Brak nakładania się lub ucinania tekstu na `1280×720` i `1280×800` (ustawienia zablokowane).
+- [ ] `check_saturation_as_drawn.py` zwraca `PASS` (brak przepalonej bieli, przesycenia i nieuzasadnionego żółtego zafarbu).
 - [ ] Sprawdzono pełny przepływ start → akcja → modal/`Esc` → wynik → restart oraz warunki: noc / pogoda / `0.4×` VFX / stany.
 - [ ] Zrzuty zostały realnie obejrzane, porównane z *golden captures* i opisane w raporcie.

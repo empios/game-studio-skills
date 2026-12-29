@@ -165,6 +165,100 @@ def main() -> int:
         except ImportError:
             print("SKIP: Pillow not installed, skipped check_tile_seam smoke test")
 
+        # 11. pixel_snap.py (4x upscaled sprite + orphan + OKLab palette snap)
+        try:
+            from PIL import Image
+            pal_path = tmp / "ramps.json"
+            pal_path.write_text(json.dumps({
+                "outline": "#141016",
+                "ramps": {
+                    "skin": ["#6a3e2c", "#9c6248", "#cf9172"],
+                    "coat": ["#1c2a3a", "#314964", "#52749a"],
+                },
+            }), encoding="utf-8")
+
+            # Build crisp 8x8 logical sprite upscaled 4x (32x32) with one orphan pixel inside coat.
+            base = Image.new("RGBA", (8, 8), (0, 0, 0, 0))
+            for y in range(1, 7):
+                for x in range(1, 7):
+                    base.putpixel((x, y), (49, 73, 100, 255))  # #314964 coat mid
+            for x in range(2, 6):
+                base.putpixel((x, 2), (156, 98, 72, 255))  # #9c6248 skin mid
+            base.putpixel((3, 5), (207, 145, 114, 255))  # isolated orphan inside coat
+            upscaled = base.resize((32, 32), Image.NEAREST)
+            raw_sprite = tmp / "raw_4x.png"
+            upscaled.save(raw_sprite)
+            snapped = tmp / "snapped_1x.png"
+            rep = tmp / "snap_report.json"
+            out = run([
+                sys.executable, "skills/sprite-and-atlas-engineer/scripts/pixel_snap.py",
+                str(raw_sprite), "--unfaker", "--palette", str(pal_path),
+                "--out", str(snapped), "--report-out", str(rep),
+            ])
+            snap_data = json.loads(rep.read_text(encoding="utf-8"))
+            assert "OK" in out.stdout and snap_data["logicalSize"] == [8, 8], (out.stdout, snap_data)
+            assert snap_data["detectedScale"] == 4 and snap_data["orphansFixed"] == 1, snap_data
+
+            # 12. check_palette_ramps.py (PASS on clean sprite, FAIL on collision & off-palette pixel)
+            out = run([
+                sys.executable, "skills/sprite-and-atlas-engineer/scripts/check_palette_ramps.py",
+                str(pal_path), "--image", str(snapped),
+            ])
+            assert "PASS" in out.stdout, out.stdout
+
+            bad_pal = tmp / "bad_ramps.json"
+            bad_pal.write_text(json.dumps({
+                "ramps": {
+                    "skin": ["#314964", "#9c6248"],
+                    "coat": ["#314964", "#1c2a3a"],  # shared color + decreasing luma
+                },
+            }), encoding="utf-8")
+            proc = subprocess.run(
+                [sys.executable, "skills/sprite-and-atlas-engineer/scripts/check_palette_ramps.py", str(bad_pal)],
+                cwd=ROOT, text=True, capture_output=True,
+            )
+            assert proc.returncode == 1 and "FAIL" in proc.stdout, (proc.returncode, proc.stdout)
+
+            bad_sprite = tmp / "off_pal.png"
+            bs = Image.open(snapped).convert("RGBA")
+            bs.putpixel((4, 4), (255, 0, 255, 255))
+            bs.save(bad_sprite)
+            proc = subprocess.run(
+                [
+                    sys.executable, "skills/sprite-and-atlas-engineer/scripts/check_palette_ramps.py",
+                    str(pal_path), "--image", str(bad_sprite),
+                ],
+                cwd=ROOT, text=True, capture_output=True,
+            )
+            assert proc.returncode == 1 and "FAIL" in proc.stdout, (proc.returncode, proc.stdout)
+
+            # 13. check_saturation_as_drawn.py (PASS balanced, FAIL neon + amber cast + heatmap)
+            good_shot = tmp / "good_shot.png"
+            Image.new("RGB", (32, 32), (62, 68, 76)).save(good_shot)
+            hm = tmp / "heatmap.png"
+            out = run([
+                sys.executable, "skills/playtest-visual-reviewer/scripts/check_saturation_as_drawn.py",
+                str(good_shot), "--max-warm-bias", "0.08", "--heatmap-out", str(hm),
+            ])
+            assert "PASS" in out.stdout and hm.exists(), out.stdout
+
+            neon_shot = tmp / "neon_shot.png"
+            ns = Image.new("RGB", (32, 32), (255, 210, 40))  # ultra-saturated + heavy amber cast
+            for x in range(8):
+                for y in range(8):
+                    ns.putpixel((x, y), (255, 255, 255))  # 6.25% clipped white
+            ns.save(neon_shot)
+            proc = subprocess.run(
+                [
+                    sys.executable, "skills/playtest-visual-reviewer/scripts/check_saturation_as_drawn.py",
+                    str(neon_shot), "--max-warm-bias", "0.08",
+                ],
+                cwd=ROOT, text=True, capture_output=True,
+            )
+            assert proc.returncode == 1 and "FAIL" in proc.stdout, (proc.returncode, proc.stdout)
+        except ImportError:
+            print("SKIP: Pillow not installed, skipped pixel_snap / palette_ramps / saturation smoke tests")
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 
