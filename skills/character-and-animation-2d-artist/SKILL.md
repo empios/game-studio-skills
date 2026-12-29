@@ -14,17 +14,17 @@ description: Projektuje animacje 2D postaci i wrogów: arkusze kluczowych klatek
 
 ## Twarde reguły
 
-1. **Jedna kotwica + arkusze pod kątem prostym (`0°` / `90°`):** Nie generuj klatek niezależnie ani z widoków `3/4` (deformują długość kończyn!). Opracuj tabelę bitów (`frame, label, spacing, note, pose`) i arkusze **przód + dokładny bok `90°`**, oparte na *anchor frame* (`comfyui-local-pipeline` / `Wan 2.2`).
-2. **Zasada 4 faz i śladów ruchu:** W ataku zawrzyj *anticipation* → *active/contact* → *follow-through* → *recovery*. Weryfikuj płynność ze stop-klatek przez **ghost strips, tory łuków nadgarstka/głowy i wykres prędkości** (1 gładki dzwon; szpilki = *pop*).
-3. **Klatki zdarzeń i `foot slide < 3 mm`:** Oznacz dokładny numer klatki `footstep`, `impact` (pod `AudioEvent` / `FxEvent` / *hit-stop*) i `loop: true/false`. Stopy leżą na jednej linii bazowej, a ślizg stóp utrzymuj **`< 3 mm`**.
-4. **Skalowalny ekwipunek modularny:** Zamiast kombinatorycznego 2D wybieraj: (a) tabelę kolejności warstw per kierunek + override na klatkę, (b) broń jako osobny sprite na *hand socket* per klatka, albo (c) **pre-rendering 3D-to-2D** (ortograficzna kamera w Blenderze + Rigify/Mixamo, np. *PolySprite* / *SpriteCast*).
-5. **Kolejność przeglądu:** Oceniaj zawsze ***najgorszy kierunek najpierw, najniższy tier drugi, hero shot na końcu*** (wyłapuje np. brak płaszcza na ujęciu z tyłu!).
+1. **Jedna kotwica + *keyframes first* pod kątem `0°/90°`:** **Nigdy nie zamawiaj całego arkusza jednym promptem** (miecz zmienia długość, pas pływa!). Najpierw wygeneruj kluczowe klatki (*contact, passing, anticipation, impact*) na **przód + bok `90°`** (nie `3/4`!), dopiero potem *in-betweens* przez prowadnicę pozy / *latent cache* (`comfyui-local-pipeline` / `Wan 2.2`).
+2. **Hybryda *skeletal/cutout* vs *frame-by-frame*:** Wybieraj szkielet 2D (*Spine / Godot `Skeleton2D` / cutout*) do powtarzalnych ruchów (`idle`, `walk`), podmiany broni i *slow-mo*; klatki do dużych zmian kształtu i nowych kątów. **Uwaga pixel art:** obrót części szkieletu rozmywa krawędzie (*mixels*) — tam rysuj klatka po klatce lub pre-renderuj ze szkieletu do arkusza.
+3. **Timing ważniejszy od liczby klatek, *smear frames* i ruch wtórny:** Bazowe budżety: `idle 4–6`, `walk/run 6–8`, `attack 4–8` z **przytrzymaną klatką *anticipation*** (mocniejszy cios niż dokładanie klatek!). Dodawaj *smear frames* w szybkim zamachu oraz *overlapping action* na pelerynie, włosach i szaliku. Weryfikuj przez **ghost strips, tory łuków i wykres prędkości** (1 gładki dzwon).
+4. **Klatki zdarzeń i `foot slide < 3 mm`:** Oznacz numery klatek `footstep`, `impact` (`AudioEvent` / `FxEvent` / *hit-stop*) i `loop: true/false`. Stopy leżą na jednej linii bazowej (`foot slide < 3 mm`).
+5. **Skalowalny ekwipunek modularny i kolejność przeglądu:** Używaj (a) tabeli kolejności warstw per kierunek, (b) broni na *hand socket* per klatka, albo (c) pre-renderingu **3D→2D** (`sprite-25d-and-hd2d-artist`). Przeglądaj zawsze ***najgorszy kierunek najpierw, najniższy tier drugi, hero shot na końcu***.
 
 ## Workflow
 
-1. Zdefiniuj listę klipów z `design/gdd-systems.md` (`idle`, `walk`, `attack`, `hurt`, `death`) oraz tabelę bitów (`frame, label, spacing, note, pose`).
-2. Przygotuj prowadnicę pozy przód/bok `90°` i wygeneruj pasek w `comfyui-local-pipeline` (albo pre-render 3D-to-2D / warstwy *cutout*).
-3. Zapisz `timing-sheet.json` (indeksy klatek, czas trwania, markery `sfx`/`hit`, *hand sockets*) i przekaż surowe arkusze do `sprite-and-atlas-engineer`.
+1. Zdefiniuj listę klipów (`idle 4–6`, `walk/run 6–8`, `attack 4–8`, `hurt`, `death`), wybierz tryb (*frame-by-frame* / *skeletal* / *hybryda*) i spisz tabelę bitów (`frame, label, spacing, note, pose`).
+2. Zrób najpierw **kluczowe klatki** przód/bok `90°`, potem *in-betweens*, ruch wtórny i ewentualne *smear frames* w `comfyui-local-pipeline` (albo zleć pre-render do `sprite-25d-and-hd2d-artist`).
+3. Zapisz `timing-sheet.json` (indeksy klatek, czas trwania per klatka, markery `sfx`/`hit`, *hand sockets*) i przekaż surowe arkusze do `sprite-and-atlas-engineer`.
 4. Po otrzymaniu `contact_sheet.png` sprawdź kolejno: najgorszy kierunek, najniższy tier, łuki ruchu, ślizg stóp i płynność pętli.
 
 ## Check-lista odbioru (DoD)

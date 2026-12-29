@@ -259,6 +259,55 @@ def main() -> int:
         except ImportError:
             print("SKIP: Pillow not installed, skipped pixel_snap / palette_ramps / saturation smoke tests")
 
+        # 14. generate_2d_normals.py (2-cell sheet zero-bleed + OpenGL vs DirectX Y-flip)
+        try:
+            from PIL import Image
+            sheet2 = tmp / "norm_src.png"
+            ns = Image.new("RGBA", (32, 16), (0, 0, 0, 0))
+            for y in range(2, 14):
+                for x in range(2, 14):
+                    ns.putpixel((x, y), (180, 180, 180, 255))
+            # Touch cell-0 right edge (x=15) vs cell-1 left edge (x=16) empty to ensure isolation.
+            for y in range(4, 12):
+                ns.putpixel((15, y), (200, 200, 200, 255))
+            ns.save(sheet2)
+            out_gl = tmp / "norm_gl.png"
+            out_dx = tmp / "norm_dx.png"
+            out = run([
+                sys.executable, "skills/sprite-and-atlas-engineer/scripts/generate_2d_normals.py",
+                str(sheet2), "--cols", "2", "--rows", "1", "--convention", "opengl", "--out", str(out_gl),
+            ])
+            assert "OK" in out.stdout and out_gl.exists(), out.stdout
+            run([
+                sys.executable, "skills/sprite-and-atlas-engineer/scripts/generate_2d_normals.py",
+                str(sheet2), "--cols", "2", "--rows", "1", "--convention", "directx", "--out", str(out_dx),
+            ])
+            igl = Image.open(out_gl).convert("RGBA")
+            idx = Image.open(out_dx).convert("RGBA")
+            # Top edge of cell-0 dome: OpenGL +Y points up (G > 128), DirectX -Y flips it (G < 128).
+            assert igl.getpixel((7, 2))[1] > 128, igl.getpixel((7, 2))
+            assert idx.getpixel((7, 2))[1] < 128, idx.getpixel((7, 2))
+            # Cell-1 stays fully transparent neutral (no bleed from x=15 in cell-0).
+            assert igl.getpixel((16, 7)) == (128, 128, 255, 0), igl.getpixel((16, 7))
+        except ImportError:
+            print("SKIP: Pillow not installed, skipped generate_2d_normals smoke test")
+
+        # 15. check_i18n.py --require-en-humanized (FAIL on unhumanized EN, PASS when humanized: true)
+        proc = subprocess.run(
+            [sys.executable, "skills/localization-manager/scripts/check_i18n.py", str(en_json), str(pl_json), "--require-en-humanized"],
+            cwd=ROOT, text=True, capture_output=True,
+        )
+        assert proc.returncode == 1 and "UNHUMANIZED EN" in proc.stderr, (proc.returncode, proc.stderr)
+        en_hum = tmp / "en_hum.json"
+        en_hum.write_text(json.dumps({
+            "card.shotgun.desc": {"text": "Deal {dmg} dmg.", "maxLen": 30, "humanized": True}
+        }), encoding="utf-8")
+        out = run([
+            sys.executable, "skills/localization-manager/scripts/check_i18n.py",
+            str(en_hum), str(pl_json), "--require-en-humanized",
+        ])
+        assert "EN+PL humanized gates PASS" in out.stdout, out.stdout
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

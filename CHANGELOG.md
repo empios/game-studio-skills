@@ -2,6 +2,19 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.5.0] - 2026-12-29
+
+### Dodane
+- **Nowy pracownik #39 — `skills/sprite-25d-and-hd2d-artist/` (Dział 3 — Dział 2D i 2.5D):** pre-render 3D→2D (`5` kątów + mirror = `8` kierunków, kąty `26,57° / 35,26° / 53,13°`), 5 pułapek HD-2D billboardów (alpha-scissor, shaderowe skalowanie pod cienie, `depth / focus_distance`, wiatr w całych pikselach sztuki), *Y-sorting* / *Z-fighting* i *sprite stacking*.
+- **Nowy pracownik #40 — `skills/english-editor-humanizer/` (Dział 9 — Narracja, Lokalizacja i Redakcja PL/EN):** obowiązkowa bramka redakcyjna angielskiego copy (Steam, karty, dialogi, tutorial, patch notes) usuwająca wzorce AI-slopu EN przy `100%` ochronie liczb, placeholderów i glosariusza.
+- **`skills/sprite-and-atlas-engineer/scripts/generate_2d_normals.py`:** deterministyczny generator tangent-space normal map 2D działający **per komórka** (2-przebiegowy *Chamfer distance dome* + relief Sobela luminancji, `opengl` `+Y` / `directx` `-Y`, zero przeciekania między klatkami).
+- Flaga opt-in `--require-en-humanized` w `skills/localization-manager/scripts/check_i18n.py` oraz testy `#14` i EN-gate w `scripts/smoke_test_tools.py`.
+
+### Ulepszone
+- **`character-and-animation-2d-artist`:** *keyframes first*, hybryda *skeletal/cutout* vs *frame-by-frame* (ostrzeżenie dla pixel artu), budżety `idle 4–6` / `walk 6–8` / `attack 4–8` + przytrzymane *anticipation*, *smear frames* i *overlapping action*.
+- **`genre-mood-director` & `art-director`:** twórcze ograniczenia medium, test **2–3 *style lanes* na tych samych 2 obiektach** + test miniatury `0,3 s` bez loga + pomiar czasu produkcji 1 propa + zwięzły przewodnik `10–15` stron.
+- **`narrative-writer`, `localization-manager`, `release-and-trailer-producer`, `ORG_CHART.md` (40 ról w 11 działach), `PIPELINE.md`, `routing-table.md`, `README.md`, `plugin.json`, `marketplace.json`.**
+
 ## [1.4.0] - 2026-12-29
 
 ### Dodane

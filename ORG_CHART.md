@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**38 ról (skilli)** w **11 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
+**40 ról (skilli)** w **11 działach** — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
 
 ## Dział 0 — Kierownictwo i Produkcja (2)
 
@@ -26,14 +26,15 @@
 | `color-script-and-lighting-mood` | Color Script & Lighting Mood Artist | `design/mood-dossier.md` | `art/color-script.md` (oś barw i jasności, temperatura światła, `70/20/10`) | Nie generuje obrazków ani nie pisze shaderów/CSS |
 | `audio-and-pacing-mood-curator` | Kurator Klimatu Audio i Tempa | `design/mood-dossier.md` | `audio/sound-direction.md` (paleta brzmień, rola ciszy, krzywa napięcia) | Nie programuje Web Audio ani nie bada clippingu WAV (`procedural-audio-and-sfx`) |
 
-## Dział 3 — Dział 2D: Makiety, Środowiska i Animacja (4)
+## Dział 3 — Dział 2D i 2.5D: Makiety, Środowiska, Animacja, HD-2D (5)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
 | `mockup-2d-artist` | 2D Mockup / Composition Artist | `mood-dossier.md`, `color-script.md`, greybox | Makiety `1280×720` (`BG/MG/ACTORS/FG/UI`), *scale lineup*, czarne sylwetki (G2!) | Nie tnie atlasów ani nie robi blokoutów 3D |
 | `environment-and-tilemap-2d-artist` | 2D Environment & Tilemap Artist | Makiety 2D (G2), *anchor frame* (G3), ComfyUI | Tileset (16/47 bitmask), *decals*, *parallax*, raport `check_tile_seam.py` | Nie projektuje kolizji/BFS (`level-designer`) ani postaci |
-| `character-and-animation-2d-artist` | 2D Character & Animation Artist | *Scale lineup* (G2), *anchor frame* (G3) | Paski klatek (4 fazy ataku) lub *cutout* + `timing-sheet.json` | Nie pakuje atlasu (`sprite-and-atlas-engineer`) ani nie koduje AI |
-| `sprite-and-atlas-engineer` | 2D Sprite & Atlas Tech Artist | Surowe paski/arkusze 2D | Wycięte klatki (chroma-peel), atlas WebP + JSON, *contact sheet* (`sprite_tools.py`) | Nie projektuje ramek 9-slice UI (`game-ui-designer`) |
+| `character-and-animation-2d-artist` | 2D Character & Animation Artist | *Scale lineup* (G2), *anchor frame* (G3) | *Keyframes first*, paski klatek / *skeletal* + *smear* + `timing-sheet.json` | Nie pakuje atlasu (`sprite-and-atlas-engineer`) ani nie koduje AI |
+| `sprite-and-atlas-engineer` | 2D Sprite & Atlas Tech Artist | Surowe paski/arkusze 2D | Wycięte klatki, `pixel_snap.py`, `check_palette_ramps.py`, `generate_2d_normals.py`, atlas WebP+JSON | Nie projektuje ramek 9-slice UI (`game-ui-designer`) |
+| `sprite-25d-and-hd2d-artist` | 2.5D / HD-2D Technical Artist | Makiety 2D (G2), model/rig 3D lub `1×4` orto (G3) | Pre-render `5`/`8` kier. (`26,57°/35,26°/53,13°`), `camera-25d.json`, billboardy HD-2D, *sprite stack*, normal mapy | Nie tnie zwykłych atlasów (`sprite-and-atlas-engineer`) ani nie robi retopo 3D |
 
 ## Dział 4 — Dział 3D i Animacja: Makiety, Produkcja, Rigging (3)
 
@@ -78,13 +79,14 @@
 | `procedural-audio-and-sfx` | Sound Designer (Procedural / Foley) | `audio/sound-direction.md`, lista `AudioEvent` | Kod syntezy Web Audio/PCM lub WAV, panorama 2D, raport `analyze_audio.py` | Nie pisze dialogów ani muzyki z płatnych API |
 | `vfx-and-shader-artist` | Technical VFX & Shader Artist | `art-bible.md`, `color-script.md`, limity FPS | Cząsteczki, raycast cienie, mgła, shadery (`<= 3 Hz` fotosensytywność) | Nie generuje ilustracji tła |
 
-## Dział 9 — Narracja, Lokalizacja i Obowiązkowa Redakcja Polska (3)
+## Dział 9 — Narracja, Lokalizacja i Obowiązkowa Redakcja PL/EN (4)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
-| `narrative-writer` | Narrative Designer & Copywriter | `game-brief.md`, `mood-dossier.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe (szkic) | **Nie zamyka tekstu PL bez `polish-editor-humanizer`!** |
-| `localization-manager` | Localization Lead (PL/EN/i18n) | Szkice tekstów i stringi z kodu | Klucze JSON/CSV, glosariusz, liczebniki PL, raport `check_i18n.py` | Nie zatwierdza stylu PL bez `polish-editor-humanizer` |
-| `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani kluczy JSON |
+| `narrative-writer` | Narrative Designer & Copywriter | `game-brief.md`, `mood-dossier.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe (szkic) | **Nie zamyka tekstu PL bez `polish-editor-humanizer` ani EN bez `english-editor-humanizer`!** |
+| `localization-manager` | Localization Lead (PL/EN/i18n) | Szkice tekstów i stringi z kodu | Klucze JSON/CSV, glosariusz, liczebniki PL, raport `check_i18n.py` | Nie zatwierdza stylu PL/EN bez redaktorów humanizer |
+| `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani tekstu EN |
+| `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN bez AI-slopu (*0* zmienionych liczb/placeholderów, `humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
 
 ## Dział 10 — QA, Weryfikacja, Wydanie i Compliance (4)
 

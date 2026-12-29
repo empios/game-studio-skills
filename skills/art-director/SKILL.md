@@ -23,7 +23,7 @@ description: Tworzy art/art-bible.md definiującą paletę, gramatykę materiał
 
 ## Workflow
 
-1. Odczytaj `design/game-brief.md`, przedstaw 3 kierunki (1 *za* / 1 *przeciw*) i po wyborze wypełnij `art/art-bible.md` (w tym `Kept as they are` i `Rulings`).
+1. Odczytaj `design/game-brief.md` i `design/mood-dossier.md`, porównaj **2–3 *style lanes* na tych samych 2 obiektach** (1 postać + 1 budynek w prawdziwej kamerze gry → test szarości, sylwetki, **`0,3 s` miniatury bez loga** + zmierz czas produkcji 1 propa!). Po wyborze spisz zwięzły, wizualny `art/art-bible.md` (`10–15` stron przykładów i liczb, nie `50` stron tekstu; przetestuj na świeżej sesji!).
 2. Spisz zakazy gatunkowe, mapę zamienników epoki oraz *planned vs grown* (zakaz idealnych okręgów z kodu dla natury/obozów).
 3. Na bramce **G2** oceń sylwetki i proporcje z `mockup-2d-artist`, `blender-3d-mockup` oraz `ui-wireframe-mockup`.
 4. Na bramce **G3** wybierz dokładnie **1 *anchor frame*** z `concept-gen-subscription` dla każdej rodziny assetów — dopiero wtedy odblokuj `comfyui-local-pipeline`.

@@ -13,7 +13,8 @@
 | **Makieta 2D**, kompozycja `1280×720`, *scale lineup*, sylwetki | `mockup-2d-artist` |
 | **Tileset 2D**, autotiling 16/47, *parallax*, szwy kafelków | `environment-and-tilemap-2d-artist` |
 | **Animacja postaci 2D**, klatki kluczowe, *cutout*, `timing-sheet` | `character-and-animation-2d-artist` |
-| Cięcie sprite-sheetów, chroma-key, atlas WebP | `sprite-and-atlas-engineer` |
+| Cięcie sprite-sheetów, chroma-key, `pixel_snap`, normal mapy 2D, atlas WebP | `sprite-and-atlas-engineer` |
+| **Sprite’y 2.5D, HD-2D billboardy, pre-render 3D→2D, *sprite stacking*** | `sprite-25d-and-hd2d-artist` *(po G2/G3!)* |
 | **Makieta 3D**, greybox 3D, proporcje, kamera | `blender-3d-mockup` |
 | Finalny model 3D, retopo, UV, bake, LOD, GLB | `blender-3d-production` *(po G2!)* |
 | **Rigging 3D, animacja, retargeting, IK/foot-lock, state machine, mikro-ruch UI** | `animation-and-rigging-artist` *(po G2/G3!)* |
@@ -32,9 +33,10 @@
 | Hit-stop, screen shake, squash & stretch, odczucie gry | `game-feel-and-juice` |
 | Web Audio synteza, SFX, ambient loop, głośność | `procedural-audio-and-sfx` |
 | Cząsteczki, światła, cienie, shadery, mgła | `vfx-and-shader-artist` |
-| Lore, dialogi, opisy kart, tekst strony sklepowej | `narrative-writer` → `polish-editor-humanizer` |
-| Klucze JSON/CSV, PL/EN, liczebniki, glosariusz | `localization-manager` → `polish-editor-humanizer` |
+| Lore, dialogi, opisy kart, tekst strony sklepowej | `narrative-writer` → `polish-editor-humanizer` / `english-editor-humanizer` |
+| Klucze JSON/CSV, PL/EN, liczebniki, glosariusz | `localization-manager` → `polish-editor-humanizer` / `english-editor-humanizer` |
 | Dowolna redakcja polskiego tekstu bez zmiany sensu | `polish-editor-humanizer` |
+| Dowolna redakcja angielskiego tekstu bez zmiany sensu | `english-editor-humanizer` |
 | Testy unit, `std.Tape`, `pkg/verify`, soak test, bugi | `qa-formal-and-soak-tester` |
 | Przejazd w przeglądarce, zrzuty ekranu, błędy konsoli | `playtest-visual-reviewer` |
 | Steam/itch checklist, tagi, kapsuły, GIF, trailer | `release-and-trailer-producer` |

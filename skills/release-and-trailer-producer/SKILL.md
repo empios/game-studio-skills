@@ -18,7 +18,7 @@ description: Przygotowuje pakiet wydawniczy Steam i itch.io: harmonogram launchu
 2. **Wyłącznie prawdziwy gameplay:** Screeny, GIF-y i trailer pokazują rzeczywisty build (nie makiety i nie mylące obrazy AI).
 3. **Trailer z prawdziwych seedów zamiast zacinającego się nagrywania ekranu:** Przeskanuj np. `3000` headless seedów, wybierz najdramatyczniejsze/najzabawniejsze realne runy, nagraj deterministycznie w `60 fps` z timestampami bitów → Python + `ffmpeg` edit list (`1080p`) i wyrównanie głośności **`-14 LUFS`** (bez kursora myszy i licznika FPS).
 4. **Haczyk w pierwszych 5–10 sekundach:** Najlepszy moment rozgrywki na początku trailera i na 1–2 screenie; autoodtwarzanie na Steamie jest wyciszone — obraz musi tłumaczyć grę sam!
-5. **Polski copy sklepowy i patch notes zawsze przez `polish-editor-humanizer`.**
+5. **Copy sklepowy i patch notes zawsze przez redakcję:** PL → `polish-editor-humanizer`, EN → `english-editor-humanizer`.
 
 ## Workflow
 

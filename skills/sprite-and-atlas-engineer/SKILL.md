@@ -32,8 +32,9 @@ description: Przetwarza surowe arkusze 2D z ComfyUI lub ręczne w gotowe zasoby 
    ```sh
    python3 scripts/pixel_snap.py <sprite.png> --unfaker --palette palette.json --out <snapped.png>
    python3 scripts/check_palette_ramps.py palette.json --image <snapped.png>
+   python3 scripts/generate_2d_normals.py <sheet.png> --cols 4 --rows 1 --convention opengl --out <sheet_n.png>
    ```
-   (dla warstwowego ekwipunku wypal *clipping alpha* przed kwantyzacją; opcjonalnie wygeneruj 2D `normal/roughness/emissive`).
+   (dla warstwowego ekwipunku wypal *clipping alpha* przed kwantyzacją; `generate_2d_normals.py` działa per-komórka, bez przeciekania między klatkami!).
 4. Obejrzyj `contact_sheet.png` (zero *halo*, ucięć i mikseli); przy *spillu* zwiększ `--tolerance` / `--despill`.
 5. Przekaż `atlas.json` + WebP/PNG (z budżetem wagi) do `gameplay-engineer` / `asset-provenance-archivist`.
 

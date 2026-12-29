@@ -15,7 +15,7 @@ description: Dobiera unikalny klimat, ton i profil sensoryczny do konkretnego ga
 ## Twarde reguły
 
 1. **Rozbijaj domyślne klisze gatunku:** Wybierz 1 świadomy *zwrot klimatyczny* względem najpopularniejszych klonów — sprawdź tabelę w [`references/genre-mood-matrix.md`](references/genre-mood-matrix.md) (np. karcianka horrorowa = dokumentacja laboratoryjna i wilgoć, nie fioletowa magia).
-2. **Referencje spoza samych gier:** Podaj 3–5 konkretnych referencji mieszając **minimum 2 media** (architektura, film, fotografia, wzornictwo przemysłowe, literatura, gra).
+2. **Referencje spoza samych gier i twórcze ograniczenia:** Podaj 3–5 referencji mieszając **minimum 2 media** (architektura, film, fotografia, wzornictwo przemysłowe, literatura, gra). Dobierz **świadome ograniczenie narzędzia** (np. *linoryt, risograph 2–3 tusze, Polska Szkoła Plakatu, betonowy brutalizm PRL, atlas medyczny, ziarno papieru / halftone / drżenie tuszu*).
 3. **Klimat musi wspierać mechanikę:** Atmosfera nie może zabijać czytelności — np. horror skradankowy potrzebuje cienia *i* wyraźnych krawędzi bezpiecznych wyjść.
 4. **Jedna oś emocjonalna na sesję:** Zdefiniuj 2 dominujące emocje (np. *osaczenie + kliniczna kontrola*) i 1 emocję kontrastową (*krótka ulga w śluzie*).
 5. **Konkretny brief dla każdego działu:** Dossier kończy się po 3 punktach dla: `color-script-and-lighting-mood`, `audio-and-pacing-mood-curator`, `art-director` i `narrative-writer`.
@@ -23,13 +23,13 @@ description: Dobiera unikalny klimat, ton i profil sensoryczny do konkretnego ga
 ## Workflow
 
 1. Odczytaj gatunek i fantazję z `design/game-brief.md` i odszukaj bazę + listę klisz w [`references/genre-mood-matrix.md`](references/genre-mood-matrix.md).
-2. Wybierz 2–3 filary atmosferyczne i 1 nieoczywiste połączenie estetyczne (dlaczego ta gra będzie rozpoznawalna po 1 zrzucie ekranu?).
+2. Wybierz 2–3 filary atmosferyczne, **1 twórcze ograniczenie medium** i zaproponuj **2–3 radykalnie różne *style lanes*** (przetestuje je `art-director` na *tych samych* 2 obiektach: 1 postaci + 1 budynku!).
 3. Opisz zmysły: *temperatura*, *materiały*, *zapach/wilgoć (skojarzenie dla artu/tekstu)*, *gęstość dźwięku*, *rytm ruchu*.
 4. Zapisz `design/mood-dossier.md` i przekaż równolegle do `color-script-and-lighting-mood`, `audio-and-pacing-mood-curator` oraz `art-director`.
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Minimum 3 jawnie nazwane klisze gatunku, których projekt **odrzuca**.
-- [ ] Minimum 3 referencje z co najmniej 2 różnych mediów.
-- [ ] Zdefiniowano 2 emocje główne + 1 kontrastową (łuk napięcia).
+- [ ] Minimum 3 referencje z co najmniej 2 różnych mediów + jawne **twórcze ograniczenie medium**.
+- [ ] Zdefiniowano 2 emocje główne + 1 kontrastową (łuk napięcia) oraz 2–3 *style lanes* pod test w `art-director`.
 - [ ] Gotowe wytyczne wejściowe dla koloru, audio, artu i języka (`narrative-writer`).
