@@ -10,7 +10,7 @@ description: Projektuje minimalną, zgodną z RODO (opt-in / anonimową) telemet
 | **Handoff IN** | `design/gdd-systems.md`, cele FTUE z `level-designer`, wymogi prywatności z `compliance-and-rating-officer` |
 | **Handoff OUT** | `analytics/event-schema.json` (minimalny zestaw zdarzeń!), raport lejka/balansu, runbook `release/post-launch-hotfix.md` |
 | **Bramka / DoD** | Bramka **G6**: brak nieuzasadnionych danych osobowych (RODO), jawna zgoda/opt-out, gotowy schemat hotfixu Day-1/Week-1 |
-| **Nie robi** | Nie buduje sieciowego *LiveOps* / sklepów F2P (`packs/scopes/aaa-global-and-bizdev`), nie narzuca *dark patterns* ani śledzenia bez podstawy prawnej |
+| **Nie robi** | Nie buduje sieciowego *LiveOps* / sklepów F2P (`packs/aaa/liveops-and-monetization-designer`), nie narzuca *dark patterns* ani śledzenia bez podstawy prawnej |
 
 ## Twarde reguły
 

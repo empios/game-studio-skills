@@ -10,7 +10,7 @@ description: Tworzy lore-bible.md, dialogi, barks, nazwy i opisy kart (mechanika
 | **Handoff IN** | `design/game-brief.md`, `design/mood-dossier.md`, `design/gdd-systems.md`, limity `maxLen` z `ui-wireframe-mockup` |
 | **Handoff OUT** | Szkic `narrative/lore-bible.md`, dialogi, teksty kart, opisy Steam/itch (`NEEDS_HUMANIZER_PL` / `NEEDS_HUMANIZER_EN`) |
 | **Bramka / DoD** | Zrozumiała mechanika w 1 sekundę, spełniony `maxLen`, **przekazane do `polish-editor-humanizer` (PL) i `english-editor-humanizer` (EN)!** |
-| **Nie robi** | **Nie zamyka tekstu PL bez `polish-editor-humanizer` ani EN bez `english-editor-humanizer`**, nie zarządza JSON i18n (`localization-manager`) |
+| **Nie robi** | **Nie zamyka tekstu PL bez `polish-editor-humanizer` ani EN bez `english-editor-humanizer`**, nie pisze natywnych kampanii EN (`narrative-writer-en`), nie zarządza JSON i18n (`localization-manager`) |
 
 ## Twarde reguły
 

@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "1.6.0",
-  "description": "45 skilli studia gier w 11 działach (zamknięty moduł indie-core: 2D/2.5D, 3D/animacja, klimat, Nano Banana -> ComfyUI, humanizer PL/EN, CI/CD, muzyka, kapsuły Steam, społeczność, telemetria RODO) + 6 pakietów w tym multiplayer-games, aa-production i aaa-global-and-bizdev.",
+  "version": "1.7.0",
+  "description": "Modułowe studio gier (67 skilli): Moduł 1 Indie (46 ról w 11 działach + narrative-writer-en + lokalny blader/humanizer v5.0.2 MIT), Moduł 2 AA (7 ról), Moduł 3 AAA (7 ról), Multiplayer (4 role) i 3 pakiety silnika/gatunku.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"

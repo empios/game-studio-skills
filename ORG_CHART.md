@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**45 ról (skilli)** w **11 działach** (zamknięty moduł `indie-core`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space* (komu deleguje resztę).
+**46 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **21 skilli pakietowych** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
 
 ## Dział 0 — Kierownictwo i Produkcja (2)
 
@@ -82,14 +82,15 @@
 | `music-composer-and-middleware` | Composer & Adaptive Audio Specialist | `audio/sound-direction.md`, fazy z `gdd-systems.md` | `audio/music-map.md`, *stems* / RTPC (`Wwise`/`FMOD`/lokalne `ACE-Step`), licencje | Nie tworzy foley/UI SFX (`procedural-audio-and-sfx`), **zakaz Suno/AIVA free tier** |
 | `vfx-and-shader-artist` | Technical VFX & Shader Artist | `art-bible.md`, `color-script.md`, limity FPS | Cząsteczki, raycast cienie, mgła, shadery (`<= 3 Hz` fotosensytywność) | Nie generuje ilustracji tła |
 
-## Dział 9 — Narracja, Lokalizacja i Obowiązkowa Redakcja PL/EN (4)
+## Dział 9 — Narracja, Lokalizacja i Obowiązkowa Redakcja PL/EN (5)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
-| `narrative-writer` | Narrative Designer & Copywriter | `game-brief.md`, `mood-dossier.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe (szkic) | **Nie zamyka tekstu PL bez `polish-editor-humanizer` ani EN bez `english-editor-humanizer`!** |
+| `narrative-writer` | Narrative Designer & Copywriter (PL) | `game-brief.md`, `mood-dossier.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe PL (szkic) | **Nie zamyka PL bez `polish-editor-humanizer`**, nie pisze natywnych kampanii EN (`narrative-writer-en`) |
+| `narrative-writer-en` | English Narrative Writer (native EN) | `game-brief.md`, `lore-bible.md`, `maxLen` | Natywne szkice EN: dialogi, *barks*, karty, Steam/itch, *pitch*, *patch notes* | **Nie zamyka EN bez `english-editor-humanizer`**, nie pisze PL (`narrative-writer`) |
 | `localization-manager` | Localization Lead (PL/EN/i18n) | Szkice tekstów i stringi z kodu | Klucze JSON/CSV, glosariusz, liczebniki PL, raport `check_i18n.py` | Nie zatwierdza stylu PL/EN bez redaktorów humanizer |
 | `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani tekstu EN |
-| `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN zredagowany wg `blader/humanizer` v5.0.2 (`0` zmienionych liczb/placeholderów, `humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
+| `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN zredagowany wg **lokalnego `blader/humanizer` v5.0.2 (MIT)** (`humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
 
 ## Dział 10 — QA, Weryfikacja, Wydanie, Społeczność i Compliance (6)
 
@@ -102,20 +103,43 @@
 | `telemetry-and-postlaunch-analyst` | Telemetry & Post-Launch Analyst | `gdd-systems.md`, cele FTUE, wymogi RODO | `analytics/event-schema.json` (`<= 20` zdarzeń, brak PII), lejek FTUE, runbook *Day-1/Week-1* | Nie buduje F2P *LiveOps* ani nie zastępuje oceny prawnej |
 | `compliance-and-rating-officer` | Compliance & Rating Officer | `provenance-ledger.json`, GDD, telemetria | Szkic Steam AI Disclosure, self-check PEGI 2026, RODO, audyt licencji OSS | Nie zastępuje licencjonowanego radcy prawnego |
 
-## Pakiety kontekstowe (`packs/` — 6 pakietów ładowanych tylko per projekt)
+## Pakiety modułowe (`packs/` — 21 skilli ładowanych per skala/projekt)
 
+### Silniki i gatunki (3 — dodatki do Modułu 1: Indie)
 - `packs/engines/blood-engine` — `anomalyco/blood 0.0.26` (`caps: []`, `std.SoA`, `std.hot`, ABI WASM↔JS).
 - `packs/genres/deckbuilder-roguelite` — niezmienniki talii, ekonomia usuwania kart, pacing bossów.
 - `packs/genres/topdown-survival-horror` — napięcie, zasoby światła/amunicji, pętle korytarzy.
-- `packs/scopes/multiplayer-games` — specjalista od gier sieciowych, co-op i PvP (`P2P+Relay` vs `Authoritative` vs `Rollback` vs `Lockstep`, prediction/reconciliation/lag comp, `ReplayTape` *desync hash*, Docker, anti-cheat, moderacja i `PEGI 18+`).
-- `packs/scopes/aa-production` — skala AA (`ArtOps`/Tools, in-engine lighting, 3D biome/hero prop, questy i dialogi rozgałęzione, combat/encounter, kamera/cutscenki, UXR).
-- `packs/scopes/aaa-global-and-bizdev` — skala AAA i globalne wydawnictwo (`TRC`/`TCR`/`Lotcheck`, *interruption/compatibility QA*, LQA `CJK`/`RTL`, VO + zgody głosowe, LiveOps bez *dark patterns*, Trust & Safety, BizDev/IP/umowy, fizyka/mocap/*facial rigging*).
+
+### Dodatek sieciowy: `packs/multiplayer/` (4 role)
+- `multiplayer-games` — Lead Netcode (`P2P+Relay` vs `Authoritative` vs `Rollback` vs `Lockstep`, prediction/lag comp, *desync hash*).
+- `backend-matchmaking-and-servers` — *stateless lobby*, kontenery `Docker`, *reconnect*, migracja hosta, brak wycieku IP.
+- `anti-cheat-and-net-security` — *zero-trust* wobec klienta, *rate limits*, `report/block/mute`, PEGI `18+` dla czatu/UGC.
+- `network-qa-and-soak-tester` — symulacja `150–250 ms` lagu, `5–10%` straty pakietów, *reconnect* na zmianie fazy, *soak test*.
+
+### Moduł 2: AA — `packs/aa/` (7 ról)
+- `technical-artist-tools` (`ArtOps`: batch importery, walidatory budżetów/*texel density*, LOD, *shader presets*).
+- `graphics-and-lighting-engineer` (`Forward`/`Deferred`, HDR, GI/*lightmaps*, *wet surfaces*, profile `Low/Med/High`).
+- `environment-3d-biome-artist` (modułowe kity, *trim sheets*, *foliage*, *decals*, *hero props*, *environmental storytelling*).
+- `quest-and-dialogue-designer` (grafy zadań, flagi stanu, *fail-safes* przeciw *soft-lockom*, `Ink`/`Yarn`/JSON).
+- `combat-and-encounter-designer` (budżety `DPS/TTK`, fazy bossów, `startup/active/recovery/i-frames`, *encounter points*).
+- `camera-and-cinematics-director` (kamera *damping/look-ahead/occlusion*, *motion sickness*, *storyboard*, *Skip!*).
+- `games-ux-researcher` (`UXR`: badania bez podpowiedzi, mapy cieplne zgonów/wahania, macierz `Częstotliwość × Wpływ`).
+
+### Moduł 3: AAA — `packs/aaa/` (7 ról)
+- `console-porting-and-cert-qa` (`TRC`/`TCR`/`Lotcheck`, *interruption QA*, *compatibility QA*, *min-spec*).
+- `lqa-and-culturalization-lead` (test `> 2` języków w żywym buildzie, `CJK`, `RTL`, ucięcia, kulturalizacja).
+- `voice-director-and-vo-pipeline` (casting, pisemne zgody głosowe / zakaz nieautoryzowanego AI, `CHAR_SCENE_LINE_TAKE`, *lip-sync*).
+- `liveops-and-monetization-designer` (*feature flags / remote config*, sezony/eventy, zero *dark patterns* UE/DSA, PEGI 2026).
+- `trust-safety-and-player-support` (kolejka zgłoszeń, *Code of Conduct*, odwołania, ochrona nieletnich, *SLA* supportu).
+- `bizdev-publishing-and-ip-manager` (*pitch deck*, `P&L`, ryzyka umów wydawniczych / *recoupment* / **IP**, *outsourcing*).
+- `physics-mocap-and-facial-artist` (fizyka/ragdoll/destrukcja, budżet CPU, *mocap cleanup*, fotogrametria, *facial blendshapes*).
 
 ## Profile modułów (`profiles.json`)
 
 Wybieraj jednym parametrem w `scripts/sync_to_project.py --profile <nazwa>`:
-- `indie-core` — zamknięty rdzeń **45** ról w 11 działach (bez pakietów dodatkowych).
-- `indie-blood` — `indie-core` + `engines/blood-engine`.
-- `multiplayer` — `indie-core` + `scopes/multiplayer-games`.
-- `aa` — `indie-core` + `scopes/aa-production`.
-- `aaa` — `indie-core` + `scopes/multiplayer-games` + `scopes/aa-production` + `scopes/aaa-global-and-bizdev`.
+- `indie` (alias: `indie-core`) — **Moduł 1: Indie** (**46** ról w 11 działach).
+- `indie-blood` — `indie` + `engines/blood-engine` (**47**).
+- `multiplayer` — `indie` + `packs/multiplayer/*` (**50**).
+- `aa` — **Moduł 2: AA** (`indie` + `packs/aa/*` = **53**).
+- `aa-multiplayer` — `aa` + `packs/multiplayer/*` (**57**).
+- `aaa` — **Moduł 3: AAA** (`indie` + `packs/aa/*` + `packs/multiplayer/*` + `packs/aaa/*` = **64**).

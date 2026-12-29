@@ -36,16 +36,32 @@
 | Web Audio synteza, SFX, ambient loop, głośność | `procedural-audio-and-sfx` |
 | **Muzyka adaptacyjna, warstwy (*stems*), RTPC, `Wwise`/`FMOD`/`ACE-Step`** | `music-composer-and-middleware` *(po G1, przed G5)* |
 | Cząsteczki, światła, cienie, shadery, mgła | `vfx-and-shader-artist` |
-| Lore, dialogi, opisy kart, tekst strony sklepowej | `narrative-writer` → `polish-editor-humanizer` / `english-editor-humanizer` |
+| Lore, dialogi, opisy kart, tekst sklepu PL | `narrative-writer` → `polish-editor-humanizer` |
+| **Natywne copy EN (karty, dialogi, Steam, pitch, patch notes)** | `narrative-writer-en` → `english-editor-humanizer` |
 | Klucze JSON/CSV, PL/EN, liczebniki, glosariusz | `localization-manager` → `polish-editor-humanizer` / `english-editor-humanizer` |
 | Dowolna redakcja polskiego tekstu bez zmiany sensu | `polish-editor-humanizer` |
-| Dowolna redakcja angielskiego tekstu bez zmiany sensu | `english-editor-humanizer` |
+| Dowolna redakcja angielskiego tekstu bez zmiany sensu | `english-editor-humanizer` *(lokalny `blader/humanizer` v5.0.2)* |
 | Testy unit, `std.Tape`, `pkg/verify`, soak test, bugi | `qa-formal-and-soak-tester` |
 | Przejazd w przeglądarce, zrzuty ekranu, błędy konsoli | `playtest-visual-reviewer` |
 | Steam/itch checklist, tagi, GIF, trailer | `release-and-trailer-producer` |
 | **Discord, devlogi, lista `200–400` twórców, press pitch, recenzje** | `community-pr-and-creator-manager` *(PL/EN humanizer!)* |
 | **Telemetria RODO (`<= 20` zdarzeń), lejek FTUE, hotfix *Day-1/Week-1*** | `telemetry-and-postlaunch-analyst` *(G4–postlaunch)* |
 | PEGI 2026, Steam AI Disclosure, RODO, licencje OSS | `compliance-and-rating-officer` |
-| **Multiplayer, co-op, PvP, netcode, rollback, anti-cheat, serwery** | `packs/scopes/multiplayer-games` *(`--profile multiplayer`)* |
-| **Skala AA: ArtOps, lighting, 3D biome, questy, combat, kamera, UXR** | `packs/scopes/aa-production` *(`--profile aa`)* |
-| **Skala AAA: cert konsol, LQA CJK/RTL, VO, LiveOps, BizDev/IP, mocap** | `packs/scopes/aaa-global-and-bizdev` *(`--profile aaa`)* |
+| **Multiplayer: netcode, rollback, lockstep, desync hash** | `packs/multiplayer/multiplayer-games` *(`--profile multiplayer`)* |
+| **Multiplayer: lobby, matchmaking, Docker server, reconnect** | `packs/multiplayer/backend-matchmaking-and-servers` |
+| **Multiplayer: anti-cheat, zero-trust, rate limit, czat PEGI 18+** | `packs/multiplayer/anti-cheat-and-net-security` |
+| **Multiplayer: testy lag/packet loss/chaos/soak sieciowy** | `packs/multiplayer/network-qa-and-soak-tester` |
+| **AA: ArtOps, batch importery, walidatory budżetów, shader presets** | `packs/aa/technical-artist-tools` *(`--profile aa`)* |
+| **AA: Forward/Deferred, HDR, GI/lightmaps, profile Low/Med/High** | `packs/aa/graphics-and-lighting-engineer` |
+| **AA: modułowe kity 3D, trim sheets, foliage, hero props** | `packs/aa/environment-3d-biome-artist` |
+| **AA: grafy zadań, fail-safes soft-lock, Ink/Yarn dialogi** | `packs/aa/quest-and-dialogue-designer` |
+| **AA: budżety DPS/TTK, fazy bossów, parry/i-frames, fale** | `packs/aa/combat-and-encounter-designer` |
+| **AA: kamera damping/occlusion, storyboard, cutscenki + Skip** | `packs/aa/camera-and-cinematics-director` |
+| **AA: badania użyteczności, mapy cieplne, niezależny raport UXR** | `packs/aa/games-ux-researcher` |
+| **AAA: TRC/TCR/Lotcheck, interruption/compatibility QA** | `packs/aaa/console-porting-and-cert-qa` *(`--profile aaa`)* |
+| **AAA: LQA w żywym buildzie (`>2` jęz., CJK, RTL, kulturalizacja)** | `packs/aaa/lqa-and-culturalization-lead` |
+| **AAA: VO casting, zgody głosowe/AI, `CHAR_SCENE_LINE_TAKE`, lip-sync** | `packs/aaa/voice-director-and-vo-pipeline` |
+| **AAA: LiveOps, remote config, monetyzacja bez dark patterns** | `packs/aaa/liveops-and-monetization-designer` |
+| **AAA: Trust & Safety, moderacja, odwołania, SLA supportu** | `packs/aaa/trust-safety-and-player-support` |
+| **AAA: pitch deck, P&L, umowy wydawnicze, IP/sequel, outsourcing** | `packs/aaa/bizdev-publishing-and-ip-manager` |
+| **AAA: fizyka/ragdoll/destrukcja, mocap cleanup, facial blendshapes** | `packs/aaa/physics-mocap-and-facial-artist` |

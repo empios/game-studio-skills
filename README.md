@@ -1,12 +1,12 @@
 # game-studio-skills
 
-Kompletny system **45 wyspecjalizowanych skilli** (zamknięty moduł rdzenia **`indie-core`** w **11 działach**) oraz **6 opcjonalnych pakietów kontekstowych** (w tym **`multiplayer-games`**, **`aa-production`** i **`aaa-global-and-bizdev`**) — z twardymi bramkami międzyfazowymi (*Stage Gates*), kontraktami przekazywania pracy (*Handoff IN/OUT*), walidacją CI i deterministycznymi skryptami.
+Kompletny system **46 wyspecjalizowanych skilli** (zamknięty **Moduł 1: `indie`** w **11 działach**) oraz **21 skilli pakietowych** podzielonych na **Moduł 2: `AA` (7)**, **Moduł 3: `AAA` (7)**, **`multiplayer` (4)** oraz pakiety silników/gatunków (3) — z twardymi bramkami (*Stage Gates*), kontraktami (*Handoff IN/OUT*), walidacją CI i skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
 ## Najważniejsze zasady studia
 
-1. **Jedna czynność = jeden pracownik (skill):** 45 niezależnych ról w 11 działach (`indie-core`) + modularne pakiety `packs/` ładowane tylko wtedy, gdy wymaga ich projekt (`multiplayer`, `aa`, `aaa`). `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
+1. **Jedna czynność = jeden pracownik (skill):** 46 niezależnych ról w 11 działach (`indie` / `indie-core`) + osobne paczki `packs/aa/` (7 ról), `packs/aaa/` (7 ról) i `packs/multiplayer/` (4 role). `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
 2. **Najpierw klimat do gatunku, bez klisz (*Mood Dossier*):** `genre-mood-director`, `color-script-and-lighting-mood` i `audio-and-pacing-mood-curator` dobierają świeży klimat, paletę i profil dźwiękowy do gatunku przed jakimikolwiek makietami i artem.
 3. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
    - Design → 1-stronicowy `game-brief.md` i symulacja matematyczna przed kodem.
@@ -48,7 +48,7 @@ Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla 
          │
          ▼  [G4: Vertical Slice Gate]
 4. Feel, Audio, PL/EN     game-feel-and-juice + procedural-audio-and-sfx + music-composer-and-middleware + vfx-and-shader-artist
-                          narrative-writer + localization-manager -> polish-editor-humanizer / english-editor-humanizer
+                          narrative-writer + narrative-writer-en + localization-manager -> polish-editor-humanizer / english-editor-humanizer (offline v5.0.2)
          │
          ▼  [G5: Content & PL/EN-Edit Lock Gate]
 5. QA, Release & Legal    qa-formal-and-soak-tester + playtest-visual-reviewer
@@ -65,19 +65,21 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 45 pracowników w 11 działach (indie-core) + 6 pakietów
+├── ORG_CHART.md                         # 46 ról Indie (11 działów) + 21 ról pakietowych
 ├── PIPELINE.md                          # 7 faz produkcji i 6 twardych bramek Stage Gate
-├── profiles.json                        # profile modułów: indie-core, indie-blood, multiplayer, aa, aaa
+├── profiles.json                        # indie, indie-core, indie-blood, multiplayer, aa, aa-multiplayer, aaa
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
 │   └── sync_to_project.py               # syndykacja profili/skilli/pakietów do gier + SHA-256
 ├── templates/                           # gotowe szablony artefaktów studia (brief, GDD, gate, bug)
-├── skills/                              # 45 skilli rdzenia indie-core (każdy <= 500 linii!)
-└── packs/                               # ładowane WYŁĄCZNIE per projekt (bez Context Storm!)
-    ├── engines/blood-engine/
-    ├── genres/{deckbuilder-roguelite,topdown-survival-horror}/
-    └── scopes/{multiplayer-games,aa-production,aaa-global-and-bizdev}/
+├── skills/                              # Moduł 1 — Indie (46 skilli, każdy <= 500 linii!)
+└── packs/                               # ładowane per skala/projekt (bez Context Storm!)
+    ├── engines/blood-engine/            # 1 pakiet silnika
+    ├── genres/{deckbuilder-roguelite,topdown-survival-horror}/  # 2 pakiety gatunkowe
+    ├── multiplayer/                     # 4 osobne role sieciowe (netcode, backend, anti-cheat, net-QA)
+    ├── aa/                              # Moduł 2 — AA (7 osobnych ról)
+    └── aaa/                             # Moduł 3 — AAA (7 osobnych ról)
 ```
 
 ## Szybki start i walidacja
@@ -86,18 +88,13 @@ game-studio-skills/
 # 1. Walidacja wszystkich skilli, pakietów, linków i składni skryptów Python
 python3 scripts/validate_skills.py
 
-# 2. Podgląd syndykacji zamkniętego modułu indie-core (45 skilli)
-python3 scripts/sync_to_project.py \
-  --target ../my-indie-game/skills \
-  --profile indie-core \
-  --dry-run
+# 2. Podgląd syndykacji 3 głównych paczek (Indie / AA / AAA) + Multiplayer
+python3 scripts/sync_to_project.py --target ../my-indie-game/skills --profile indie --dry-run         # 46
+python3 scripts/sync_to_project.py --target ../my-coop-game/skills  --profile multiplayer --dry-run   # 50
+python3 scripts/sync_to_project.py --target ../my-aa-game/skills    --profile aa --dry-run            # 53
+python3 scripts/sync_to_project.py --target ../my-aaa-game/skills   --profile aaa --dry-run           # 64
 
-# 3. Moduły rozszerzone: multiplayer / aa / aaa / indie-blood
-python3 scripts/sync_to_project.py --target ../my-coop-game/skills --profile multiplayer --dry-run
-python3 scripts/sync_to_project.py --target ../my-aa-game/skills   --profile aa --dry-run
-python3 scripts/sync_to_project.py --target ../my-aaa-game/skills  --profile aaa --dry-run
-
-# 4. Wybrane role (np. blood-engine) i weryfikacja dryfu SHA-256
+# 3. Wybrane role (np. blood-engine) i weryfikacja dryfu SHA-256
 python3 scripts/sync_to_project.py \
   --target ../blood-engine/skills \
   --skills studio-producer,game-ui-designer,anti-ai-slop-design,engine-architect,qa-formal-and-soak-tester \

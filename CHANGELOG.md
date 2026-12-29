@@ -2,6 +2,21 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.7.0] - 2026-12-29
+
+### Dodane i rozdzielone (3 moduły: Indie · AA · AAA + Multiplayer + offline `blader/humanizer`)
+- **Moduł 1 — Indie (`skills/`, 46 ról w 11 działach):**
+  - `#46` **`skills/narrative-writer-en/`** (Dział 9): dedykowany angielski pisarz/copywriter (*native EN*, `en-US`/`en-GB`, bez kalek z PL), z obowiązkowym handoffem do `english-editor-humanizer`.
+  - **Lokalny vendor offline [`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, SHA `897c4c2d4ba6af94e842382c0a1df9fea419e121`):** pełny `references/blader-humanizer-SKILL.md` (408 linii) + `references/blader-humanizer-LICENSE` w `skills/english-editor-humanizer/`.
+- **Moduł 2 — AA (`packs/aa/`, 7 osobnych pracowników zamiast jednego pliku `packs/scopes/aa-production`):**
+  - `technical-artist-tools`, `graphics-and-lighting-engineer`, `environment-3d-biome-artist`, `quest-and-dialogue-designer`, `combat-and-encounter-designer`, `camera-and-cinematics-director`, `games-ux-researcher`.
+- **Moduł 3 — AAA (`packs/aaa/`, 7 osobnych pracowników zamiast `packs/scopes/aaa-global-and-bizdev`):**
+  - `console-porting-and-cert-qa`, `lqa-and-culturalization-lead`, `voice-director-and-vo-pipeline`, `liveops-and-monetization-designer`, `trust-safety-and-player-support`, `bizdev-publishing-and-ip-manager`, `physics-mocap-and-facial-artist`.
+- **Dodatek sieciowy (`packs/multiplayer/`, 4 osobnych pracowników zamiast `packs/scopes/multiplayer-games`):**
+  - `multiplayer-games` (Lead Netcode), `backend-matchmaking-and-servers`, `anti-cheat-and-net-security`, `network-qa-and-soak-tester`.
+- **Profile w `profiles.json`:** `indie` (alias `indie-core`, 46), `indie-blood` (47), `multiplayer` (50), `aa` (53), `aa-multiplayer` (57), `aaa` (64).
+- Usunięto przestarzały katalog zbiorczy `packs/scopes/`; zaktualizowano `ORG_CHART.md`, `PIPELINE.md`, `routing-table.md`, `README.md`, `plugin.json`, `marketplace.json` i `smoke_test_tools.py`.
+
 ## [1.6.0] - 2026-12-29
 
 ### Dodane (zamknięcie modułu `indie-core` — 45 ról + pakiety `scopes/`)
