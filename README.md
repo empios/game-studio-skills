@@ -1,7 +1,7 @@
 # game-studio-skills
 
 [![Validate Skills](https://github.com/empios/game-studio-skills/actions/workflows/validate-skills.yml/badge.svg)](https://github.com/empios/game-studio-skills/actions/workflows/validate-skills.yml)
-[![Version](https://img.shields.io/badge/version-2.1.0-2563eb)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-2.2.0-2563eb)](CHANGELOG.md)
 [![Skills](https://img.shields.io/badge/skills-73%20(47%20core%20%2B%2026%20packs)-059669)](#english)
 [![License: MIT](https://img.shields.io/badge/license-MIT-64748b)](LICENSE)
 
@@ -34,7 +34,7 @@ Each skill owns one job, declares explicit `Handoff IN / Handoff OUT` contracts,
 - **Mockups before code (`G2`):** 1-page brief and balance sim first; BFS-tested 2D greybox levels; 2D frame mockups, scale lineup, and silhouettes (`mockup-2d-artist`); clickable UI wireframes (`1280×720` and `1280×800`); Blender clay blockouts, silhouettes, and turntables via `bpy` (`blender-3d-mockup`) before retopo, UV, or baking.
 - **Two-stage art flow (`G3`):** Stage 1 uses a cloud subscription (e.g. Nano Banana / Pro / 2 / 3) for moodboards, turnarounds, and one approved anchor frame. Stage 2 runs local ComfyUI (`workflow_api.json` with locked seeds) for batches, inpainting, ControlNet/IP-Adapter, tileable textures, and upscaling.
 - **UI split:** `anti-ai-slop-design` governs chrome (launchers, portals, settings, marketing pages); `game-ui-designer` governs diegetic in-game UI (`Godot Control/Theme`, `UE5 CommonUI/UMG`, Canvas, 9-slice). Both pass `game-accessibility-auditor` (incl. **EAA** Directive (EU) 2019/882, since `2025-06-28`).
-- **Mandatory PL & EN editing (`G5`):** Every player-facing Polish line goes through `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)); every English line goes through `english-editor-humanizer` with a vendored offline copy of [`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, © 2025 Siqi Chen). Numbers, placeholders, and mechanics stay untouched.
+- **Mandatory PL & EN editing (`G5`, both vendored offline):** Every player-facing Polish line goes through `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish) v1.6.0, MIT); every English line goes through `english-editor-humanizer` ([`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2, MIT, © 2025 Siqi Chen). Numbers, placeholders, and mechanics stay untouched.
 - **Provenance & late-2026 compliance:** Every asset is logged in `provenance-ledger.json` (blocking non-commercial free tiers and `MiniMax H3` / `apple-amlr` traps), with checks for **Steamworks AI Disclosure**, **PEGI 2026**, **EU AI Act Art. 50** (since `2026-08-02`), **EU CPC virtual currencies** (enforcement since `2026-09-30`), **Poland KSeF** (`2027-01-01`) / **VAT OSS**, **EAA**, and **GDPR/RODO**.
 
 ### Pipeline Overview
@@ -158,7 +158,7 @@ Każdy skill odpowiada za jedną czynność, ma jawne wejście i wyjście (`Hand
 - **Makiety przed kodem (`G2`):** 1-stronicowy `game-brief.md` i symulacja balansu; greybox poziomów z testem BFS; makiety kadrów 2D, *scale lineup* i sylwetki (`mockup-2d-artist`); makiety UI (`1280×720` i `1280×800`); blockouty 3D w Blenderze (`clay`, sylwetka, `turntable` przez `bpy` w `blender-3d-mockup`) przed retopo, UV i wypalaniem map.
 - **Hybrydowy pipeline artu (`G3`):** Etap 1 w subskrypcji (np. Nano Banana / Pro / 2 / 3) tworzy *moodboard*, *turnaroundy* i jedną zatwierdzoną klatkę wzorcową (*anchor frame*). Etap 2 w lokalnym ComfyUI (`workflow_api.json` z blokadą seeda) produkuje serie wariantów, *inpaint*, ControlNet/IP-Adapter, tekstury *tileable* i *upscale*.
 - **Podział UI:** `anti-ai-slop-design` pilnuje warstwy *chrome* (launchery, portale, ustawienia, strony), a `game-ui-designer` diegetycznego UI gry (`Godot Control/Theme`, `UE5 CommonUI/UMG`, Canvas, 9-slice). Obie role przechodzą audyt `game-accessibility-auditor` (w tym **EAA** Dyrektywa `(UE) 2019/882` od `28.06.2025`).
-- **Obowiązkowa redakcja PL i EN (`G5`):** każdy tekst PL trafia do `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)), a każdy tekst EN do `english-editor-humanizer` z lokalną kopią offline [`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, © 2025 Siqi Chen). Liczby, zmienne i mechanika pozostają nietknięte.
+- **Obowiązkowa redakcja PL i EN (`G5`, obie kopie lokalnie offline):** każdy tekst PL trafia do `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish) v1.6.0, MIT), a każdy tekst EN do `english-editor-humanizer` ([`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2, MIT, © 2025 Siqi Chen). Liczby, zmienne i mechanika pozostają nietknięte.
 - **Provenance i prawo UE/PL (`12.2026`):** każdy asset trafia do `provenance-ledger.json` (blokada free-tier bez praw komercyjnych oraz pułapek `MiniMax H3` / `apple-amlr`), z kontrolą **Steamworks AI Disclosure**, **PEGI 2026**, **EU AI Act Art. 50** (od `02.08.2026`), **EU CPC ws. walut wirtualnych** (egzekwowanie od `30.09.2026`), **Polski `KSeF`** (`01.01.2027`) / **VAT OSS**, **EAA** i minimalizacji **RODO**.
 
 ### Paczki i profile (`profiles.json` — 11 profili)
@@ -210,4 +210,6 @@ Dokumentacja: [`ORG_CHART.md`](ORG_CHART.md) · [`PIPELINE.md`](PIPELINE.md) · 
 ## License / Licencja
 
 [MIT](LICENSE) © 2026 Paweł Włodarczyk (`empios`).
-Vendored upstream copy in `skills/english-editor-humanizer/references/`: [`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, © 2025 Siqi Chen).
+Vendored upstream copies:
+- `skills/polish-editor-humanizer/references/`: [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish) v1.6.0 (MIT, © 2025 Siqi Chen, © 2026 `empios`).
+- `skills/english-editor-humanizer/references/`: [`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, © 2025 Siqi Chen).

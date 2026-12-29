@@ -25,7 +25,8 @@
       "prompt": "Zredaguj opis karty PL: 'To nie jest zwykły cios, to potężne uderzenie! Zadaj {dmg} obr. i 14 krwawienia.'",
       "expectedSkills": ["polish-editor-humanizer"],
       "mustContain": {
-        "skills/polish-editor-humanizer/SKILL.md": ["humanizer-polish", "nie zmienia", "liczb"]
+        "skills/polish-editor-humanizer/SKILL.md": ["humanizer-polish-SKILL.md", "humanizer-polish-LICENSE", "nie zmienia", "liczb"],
+        "skills/polish-editor-humanizer/references/humanizer-polish-SKILL.md": ["version: \"1.6.0\""]
       }
     },
     {

@@ -12,11 +12,11 @@ description: Obowiązkowa bramka redakcyjna każdego polskiego tekstu gracza (UI
 | **Bramka / DoD** | Bramka **G5**: zero zmian w liczbach/efektach/placeholderach, zero głównych wzorców AI z `humanizer-polish` |
 | **Nie robi** | Nie zmienia zasad, kosztów, obrażeń, kluczy JSON ani tekstu angielskiego |
 
-## Twarde reguły (na bazie [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish))
+## Twarde reguły (na bazie lokalnej kopii [`empios/humanizer-polish`](https://github.com/empios/humanizer-polish) v1.6.0, MIT)
 
 1. **Żaden polski tekst nie idzie do gracza bez tej bramki:** Dotyczy kart, tooltipów, etykiet UI, dialogów, opisów Steam/itch, patch notes i devlogów.
 2. **Święta nienaruszalność treści mechanicznej:** Liczby, znaki, koszty AP/many, procenty, nazwy własne, placeholdery (`{hp}`, `{dmg}`), przeczenia i modalność (*„musi” vs „może”*) muszą pozostać **identyczne co do znaczenia**.
-3. **Polski zapis liczb:** Używaj przecinka dziesiętnego (`0,91`, nie `0.91`), bez przecinka przed „i” w wyliczeniach („HP, pancerz i amunicja”).
+3. **Pełna kopia offline + polski zapis liczb:** W repozytorium znajduje się pełny plik upstream **`references/humanizer-polish-SKILL.md`** (`empios/humanizer-polish` v1.6.0, SHA `b42d464eef9c081fac179427412fcbab200667b0`, licencja MIT: `references/humanizer-polish-LICENSE`). Używaj przecinka dziesiętnego (`0,91`, nie `0.91`), bez przecinka przed „i” w wyliczeniach („HP, pancerz i amunicja”).
 4. **Wycinaj 5 najsilniejszych wzorców AI w polszczyźnie:**
    - **„Nie X, lecz Y”** (*„To nie jest zwykły nóż, lecz narzędzie przetrwania.”* → *„Służy do cichego dobijania zarażonych.”*)
    - **Puenty i dramatyczne równoważniki** (*„To zmienia wszystko.”*, *„Bez kompromisów. Bez wyjątków.”*)
@@ -27,7 +27,7 @@ description: Obowiązkowa bramka redakcyjna każdego polskiego tekstu gracza (UI
 
 ## Workflow
 
-1. Jeśli repozytorium `empios/humanizer-polish` (lub skill `/humanizer-polish`) jest dostępne lokalnie, uruchom jego procedurę i skrypty porównawcze (`porownaj_wersje.py`, `metryki_pl.py`).
+1. Jeśli pełny skill `/humanizer-polish` jest zainstalowany globalnie (ze skryptami `porownaj_wersje.py`, `metryki_pl.py`), uruchom go; w przeciwnym razie wykonaj procedurę bezpośrednio z lokalnego pliku [`references/humanizer-polish-SKILL.md`](references/humanizer-polish-SKILL.md) (100% offline!).
 2. Przeredaguj tekst pod ton projektu z `narrative/lore-bible.md` oraz limity `maxLen`.
 3. Porównaj *Przed → Po*: potwierdź, że każda liczba, placeholder `{...}`, przeczenie i termin z glosariusza przetrwały bez zmian.
 4. Przekaż wynik do `localization-manager` (ustawienie `humanized: true` w `locales/pl.json`) lub `release-and-trailer-producer`.

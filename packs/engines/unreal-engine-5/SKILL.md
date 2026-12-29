@@ -31,7 +31,7 @@ description: "Domyślny pakiet silnika dla Modułów 2 i 3 (AA / AAA): Unreal En
 ## Workflow & CI
 
 1. Załóż repo z przypiętym `EngineAssociation`, LFS/Perforce lockingiem oraz strukturą `Source/`, `Content/<Game>/`, `Config/`, `Plugins/`.
-2. Uruchamiaj automatyczne testy (`Unreal Automation Framework` / Functional Tests) i cook/package bez GUI przez **`RunUAT BuildCookRun`** (`build-and-devops-engineer`).
+2. Skonfiguruj LFS/lockowanie i CI według [`references/gitattributes-and-runuat.md`](references/gitattributes-and-runuat.md): testy `Unreal Automation Framework` oraz cook/package bez GUI przez **`RunUAT BuildCookRun`** (`build-and-devops-engineer`).
 3. Przed G4 i G6 wykonaj przelot profilujący w **`Unreal Insights`** na docelowym sprzęcie `min-spec` + weryfikację certyfikacji konsol (`packs/aaa/console-porting-and-cert-qa`).
 
 ## Check-lista odbioru (DoD)

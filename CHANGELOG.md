@@ -2,6 +2,17 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [2.2.0] - 2026-12-29 *(Frozen Baseline)*
+
+### Dopracowane i domknięte
+- **Offline `empios/humanizer-polish` v1.6.0 (MIT, SHA `b42d464eef9c081fac179427412fcbab200667b0`):** lokalna kopia `references/humanizer-polish-SKILL.md` (379 linii) + `references/humanizer-polish-LICENSE` w `skills/polish-editor-humanizer/` (oba humanizery — PL i EN — działają w 100% offline!).
+- **Czystka pozostałości `blood-engine`:** podmiana keywordów w `.claude-plugin/plugin.json` (`godot`, `unreal-engine`, `web-rpg`) oraz uogólnienie `build_crest_blood()` → `build_crest_emblem()` (`ui_crest_emblem.webp` / `crestEmblem`) w `skills/game-ui-designer/scripts/generate-ui-assets.py`.
+- **Startery `references/` dla głównych silników i *via WWW*:**
+  - `packs/engines/godot-4/references/ci-and-gitignore.md` (`.gitignore` + `.github/workflows/godot-export.yml` + notatka `COOP/COEP`),
+  - `packs/engines/unreal-engine-5/references/gitattributes-and-runuat.md` (Git LFS `lockable` dla `.uasset`/`.umap` + `.gitignore` + `RunUAT BuildCookRun`),
+  - `packs/web-games/via-www-game-architect/references/auth-mail-and-e2e.md` (`Argon2id`, `SPF/DKIM/DMARC`, `Playwright` `390×844` + `1280×720`, `k6`).
+- Zaktualizowany eval `pl-humanizer-protects-numbers` (`13` przypadków w `evals/studio-eval-cases.json`) oraz `README.md`.
+
 ## [2.1.0] - 2026-12-29
 
 ### Zmienione (główne silniki: `Godot 4.x` dla Indie · `Unreal Engine 5.x` dla AA/AAA)

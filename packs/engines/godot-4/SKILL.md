@@ -31,7 +31,7 @@ description: "Domyślny pakiet silnika dla Modułu 1 (Indie — 2D, 2.5D, 3D, de
 
 1. Utwórz `project.godot` z jawną architekturą (`scenes/`, `src/`, `resources/`, `assets/`, `locales/`, `tests/`) i przypiętą wersją eksport-szablonów.
 2. Zdefiniuj czyste warstwy danych/symulacji testowalne **bez sceny graficznej** (`RefCounted` + `GUT` lub `GdUnit4`).
-3. W CI (`build-and-devops-engineer`) uruchamiaj: `godot --headless --path . --quit` (smoke) → testy `GUT`/`GdUnit4` → `godot --headless --export-release <preset> <out>`.
+3. W CI (`build-and-devops-engineer`) użyj startera [`references/ci-and-gitignore.md`](references/ci-and-gitignore.md): `godot --headless --path . --quit` (smoke) → testy `GUT`/`GdUnit4` → `godot --headless --export-release <preset> <out>`.
 
 ## Check-lista odbioru (DoD)
 - [ ] Przypięta wersja `Godot 4.x`, `.godot/` poza repo, wyłączone ciche błędy w logu `--headless --quit`.

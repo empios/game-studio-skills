@@ -291,7 +291,7 @@ def build_slot_bezel() -> dict:
     return {"file": "./assets/ui/ui_slot_bezel.webp", "w": size, "h": size, "slice": 22}
 
 
-def build_crest_blood() -> dict:
+def build_crest_emblem() -> dict:
     # Supersample 2x for ultra-crisp anti-aliased octagon & prism edges!
     S = 512
     cx = cy = S // 2
@@ -353,9 +353,9 @@ def build_crest_blood() -> dict:
         draw_rivet(d, int(vx), int(vy), 8)
 
     out = img.resize((256, 256), Image.Resampling.LANCZOS)
-    path = OUT_DIR / "ui_crest_blood.webp"
+    path = OUT_DIR / "ui_crest_emblem.webp"
     out.save(path, "WEBP", quality=92, method=6)
-    return {"file": "./assets/ui/ui_crest_blood.webp", "w": 256, "h": 256}
+    return {"file": "./assets/ui/ui_crest_emblem.webp", "w": 256, "h": 256}
 
 
 def build_hazard_tape() -> dict:
@@ -407,7 +407,7 @@ def main() -> None:
             "buttonPlate": build_button_plate(),
             "cardDossier": build_card_dossier(),
             "slotBezel": build_slot_bezel(),
-            "crestBlood": build_crest_blood(),
+            "crestEmblem": build_crest_emblem(),
             "hazardTape": build_hazard_tape(),
             "scanlineOverlay": build_scanline_overlay(),
         },
