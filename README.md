@@ -1,12 +1,12 @@
 # game-studio-skills
 
-Kompletny system **46 wyspecjalizowanych skilli** (zamknięty **Moduł 1: `indie`** w **11 działach**) oraz **21 skilli pakietowych** podzielonych na **Moduł 2: `AA` (7)**, **Moduł 3: `AAA` (7)**, **`multiplayer` (4)** oraz pakiety silników/gatunków (3) — z twardymi bramkami (*Stage Gates*), kontraktami (*Handoff IN/OUT*), walidacją CI i skryptami.
+Kompletny system **47 wyspecjalizowanych skilli** (zamknięty **Moduł 1: `indie`** w **11 działach**, **2 wejścia startowe: `G0` przejęcie gry / `G1` nowa gra**) oraz **21 skilli pakietowych** podzielonych na **Moduł 2: `AA` (7)**, **Moduł 3: `AAA` (7)**, **`multiplayer` (4)** oraz pakiety silników/gatunków (3) — z twardymi bramkami (*Stage Gates*), kontraktami (*Handoff IN/OUT*), walidacją CI i skryptami.
 
 Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla skilli studia gier w ekosystemie `empios` (w tym [`blood-engine`](https://github.com/empios/blood-engine)), bez dryfu między lokalnymi kopiami a repozytoriami gier.
 
 ## Najważniejsze zasady studia
 
-1. **Jedna czynność = jeden pracownik (skill):** 46 niezależnych ról w 11 działach (`indie` / `indie-core`) + osobne paczki `packs/aa/` (7 ról), `packs/aaa/` (7 ról) i `packs/multiplayer/` (4 role). `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
+1. **Jedna czynność = jeden pracownik (skill):** 47 niezależnych ról w 11 działach (`indie` / `indie-core`) + osobne paczki `packs/aa/` (7 ról), `packs/aaa/` (7 ról) i `packs/multiplayer/` (4 role). `studio-producer` ładuje tylko 1–3 role potrzebne w bieżącym kroku (zero *Context Storm*).
 2. **Najpierw klimat do gatunku, bez klisz (*Mood Dossier*):** `genre-mood-director`, `color-script-and-lighting-mood` i `audio-and-pacing-mood-curator` dobierają świeży klimat, paletę i profil dźwiękowy do gatunku przed jakimikolwiek makietami i artem.
 3. **Najpierw makiety, potem implementacja (*Mockup Gate*):**
    - Design → 1-stronicowy `game-brief.md` i symulacja matematyczna przed kodem.
@@ -21,10 +21,19 @@ Repozytorium stanowi **jedyne źródło prawdy (*Single Source of Truth*)** dla 
 6. **Obowiązkowa redakcja PL i EN bez AI-slopu:** każdy polski tekst przechodzi przez `polish-editor-humanizer` ([`empios/humanizer-polish`](https://github.com/empios/humanizer-polish)), a każdy angielski przez `english-editor-humanizer` ([`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2) — dla UI, kart, dialogów, tutoriali, stron Steam/itch i devlogów, przy `100%` ochronie liczb, placeholderów i terminów mechaniki.
 7. **Pełna rozliczalność (Provenance & Compliance 2026):** rejestr pochodzenia każdego assetu (`provenance-ledger.json`), szkic Steamworks AI Disclosure (01.2026), self-check PEGI 2026 (karty/loot-boxy `16+`, FOMO `12+`, daily quests z karą `12+`) i RODO/GDPR.
 
+## Dwa wejścia do studia
+
+1. **Wejście 1 — Przejmujemy grę w trakcie tworzenia (`Takeover / Brownfield`):**
+   `studio-producer` → **`takeover-and-baseline-auditor`** (**bramka `G0`**, szablon [`templates/takeover-audit.md`](templates/takeover-audit.md)) → punkt powrotu (`git tag`), *smoke-launch*, *reverse brief* As-Is, decyzja `KEEP / REFACTOR / REPLACE / CUT`, lista `UNKNOWN_LEGACY` → **doskok do właściwej bramki `G1–G6`** (bez przepisywania od zera!).
+2. **Wejście 2 — Tworzymy grę od nowa (`Greenfield`):**
+   `studio-producer` → `game-director-brief` + `genre-mood-director` → pełny przepływ **`G1 → G2 → G3 → G4 → G5 → G6`**.
+
 ## Jak działa przepływ pracy
 
 ```text
-0. Brief & Klimat         game-director-brief -> genre-mood-director
+[WEJŚCIE 1: TAKEOVER]     takeover-and-baseline-auditor [G0] -> doskok do G1..G6
+                                   │
+[WEJŚCIE 2: OD ZERA]      game-director-brief -> genre-mood-director
                           -> color-script-and-lighting-mood + audio-and-pacing-mood-curator
                           -> scope-and-change-controller
          │
@@ -65,15 +74,15 @@ Szczegółowy schemat organizacyjny: [`ORG_CHART.md`](ORG_CHART.md) · Bramki fa
 
 ```text
 game-studio-skills/
-├── ORG_CHART.md                         # 46 ról Indie (11 działów) + 21 ról pakietowych
-├── PIPELINE.md                          # 7 faz produkcji i 6 twardych bramek Stage Gate
+├── ORG_CHART.md                         # 47 ról Indie (11 działów) + 21 ról pakietowych
+├── PIPELINE.md                          # 2 wejścia (G0 / G1) i bramki Stage Gate G0-G6
 ├── profiles.json                        # indie, indie-core, indie-blood, multiplayer, aa, aa-multiplayer, aaa
 ├── AGENTS.md                            # konwencje autorstwa i utrzymania skilli
 ├── scripts/
 │   ├── validate_skills.py               # walidator CI: YAML, limity linii, linki, Negative Space
 │   └── sync_to_project.py               # syndykacja profili/skilli/pakietów do gier + SHA-256
-├── templates/                           # gotowe szablony artefaktów studia (brief, GDD, gate, bug)
-├── skills/                              # Moduł 1 — Indie (46 skilli, każdy <= 500 linii!)
+├── templates/                           # szablony: takeover-audit (G0), game-brief (G1), GDD, gate, bug
+├── skills/                              # Moduł 1 — Indie (47 skilli, każdy <= 500 linii!)
 └── packs/                               # ładowane per skala/projekt (bez Context Storm!)
     ├── engines/blood-engine/            # 1 pakiet silnika
     ├── genres/{deckbuilder-roguelite,topdown-survival-horror}/  # 2 pakiety gatunkowe
@@ -89,10 +98,10 @@ game-studio-skills/
 python3 scripts/validate_skills.py
 
 # 2. Podgląd syndykacji 3 głównych paczek (Indie / AA / AAA) + Multiplayer
-python3 scripts/sync_to_project.py --target ../my-indie-game/skills --profile indie --dry-run         # 46
-python3 scripts/sync_to_project.py --target ../my-coop-game/skills  --profile multiplayer --dry-run   # 50
-python3 scripts/sync_to_project.py --target ../my-aa-game/skills    --profile aa --dry-run            # 53
-python3 scripts/sync_to_project.py --target ../my-aaa-game/skills   --profile aaa --dry-run           # 64
+python3 scripts/sync_to_project.py --target ../my-indie-game/skills --profile indie --dry-run         # 47
+python3 scripts/sync_to_project.py --target ../my-coop-game/skills  --profile multiplayer --dry-run   # 51
+python3 scripts/sync_to_project.py --target ../my-aa-game/skills    --profile aa --dry-run            # 54
+python3 scripts/sync_to_project.py --target ../my-aaa-game/skills   --profile aaa --dry-run           # 65
 
 # 3. Wybrane role (np. blood-engine) i weryfikacja dryfu SHA-256
 python3 scripts/sync_to_project.py \

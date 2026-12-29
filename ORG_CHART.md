@@ -1,12 +1,13 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**46 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **21 skilli pakietowych** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
+**47 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **21 skilli pakietowych** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
 
-## Dział 0 — Kierownictwo i Produkcja (2)
+## Dział 0 — Kierownictwo i Produkcja (3)
 
 | Pracownik (slug) | Rola | Wejście (IN) | Wyjście (OUT) | Deleguje (nie robi) |
 |---|---|---|---|---|
-| `studio-producer` | Producent / Router | Prośba użytkownika, `studio/board.md` | Plan sprintu, wybrane 1–3 skille, status bramek G1–G6 | Nie pisze kodu, nie rysuje, nie projektuje mechanik |
+| `studio-producer` | Producent / Router | Prośba użytkownika (Wejście 1 lub 2!), `studio/board.md` | Wybór wejścia (`G0` vs `G1`), plan sprintu, 1–3 skille, status bramek G0–G6 | Nie pisze kodu, nie rysuje, nie projektuje mechanik |
+| `takeover-and-baseline-auditor` | Audytor Przejęcia i *Baseline* (**G0**) | Istniejące repo / prototyp / build | `studio/takeover-audit.md`, *reverse brief*, `KEEP/REFACTOR/REPLACE/CUT`, bramka wejścia `G1–G6`, profil | Nie przepisuje gry od zera, nie dodaje funkcji przed `G0` |
 | `scope-and-change-controller` | Kontroler Zakresu i Zmian | Nowy pomysł, wniosek o zmianę, `game-brief.md` | Decyzja keep/cut (`/cut`), mapa propagacji zmian w GDD/UI/testach/L10n | Nie decyduje o stylu artu ani implementacji |
 
 ## Dział 1 — Game Design i Balans (4)
@@ -137,9 +138,9 @@
 ## Profile modułów (`profiles.json`)
 
 Wybieraj jednym parametrem w `scripts/sync_to_project.py --profile <nazwa>`:
-- `indie` (alias: `indie-core`) — **Moduł 1: Indie** (**46** ról w 11 działach).
-- `indie-blood` — `indie` + `engines/blood-engine` (**47**).
-- `multiplayer` — `indie` + `packs/multiplayer/*` (**50**).
-- `aa` — **Moduł 2: AA** (`indie` + `packs/aa/*` = **53**).
-- `aa-multiplayer` — `aa` + `packs/multiplayer/*` (**57**).
-- `aaa` — **Moduł 3: AAA** (`indie` + `packs/aa/*` + `packs/multiplayer/*` + `packs/aaa/*` = **64**).
+- `indie` (alias: `indie-core`) — **Moduł 1: Indie** (**47** ról w 11 działach).
+- `indie-blood` — `indie` + `engines/blood-engine` (**48**).
+- `multiplayer` — `indie` + `packs/multiplayer/*` (**51**).
+- `aa` — **Moduł 2: AA** (`indie` + `packs/aa/*` = **54**).
+- `aa-multiplayer` — `aa` + `packs/multiplayer/*` (**58**).
+- `aaa` — **Moduł 3: AAA** (`indie` + `packs/aa/*` + `packs/multiplayer/*` + `packs/aaa/*` = **65**).

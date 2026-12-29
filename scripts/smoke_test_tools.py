@@ -314,28 +314,28 @@ def main() -> int:
             "--target", str(tmp / "prof_indie"), "--profile", "indie", "--dry-run",
         ])
         ic_lines = [ln for ln in out_ic.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(ic_lines) == 46, (len(ic_lines), out_ic.stdout[:400])
+        assert len(ic_lines) == 47, (len(ic_lines), out_ic.stdout[:400])
 
         out_mp = run([
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "prof_mp"), "--profile", "multiplayer", "--dry-run",
         ])
         mp_lines = [ln for ln in out_mp.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(mp_lines) == 50 and "packs/multiplayer/multiplayer-games" in out_mp.stdout, len(mp_lines)
+        assert len(mp_lines) == 51 and "packs/multiplayer/multiplayer-games" in out_mp.stdout, len(mp_lines)
 
         out_aa = run([
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "prof_aa"), "--profile", "aa", "--dry-run",
         ])
         aa_lines = [ln for ln in out_aa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(aa_lines) == 53 and "packs/aa/technical-artist-tools" in out_aa.stdout, len(aa_lines)
+        assert len(aa_lines) == 54 and "packs/aa/technical-artist-tools" in out_aa.stdout, len(aa_lines)
 
         out_aaa = run([
             sys.executable, "scripts/sync_to_project.py",
             "--target", str(tmp / "prof_aaa"), "--profile", "aaa", "--dry-run",
         ])
         aaa_lines = [ln for ln in out_aaa.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
-        assert len(aaa_lines) == 64 and "packs/aaa/console-porting-and-cert-qa" in out_aaa.stdout, len(aaa_lines)
+        assert len(aaa_lines) == 65 and "packs/aaa/console-porting-and-cert-qa" in out_aaa.stdout, len(aaa_lines)
 
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0

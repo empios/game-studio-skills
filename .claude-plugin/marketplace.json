@@ -8,7 +8,7 @@
     {
       "name": "game-studio-skills",
       "source": "./",
-      "description": "Trójpoziomowe studio gier: Indie (46 ról, w tym narrative-writer-en i lokalny blader/humanizer v5.0.2 MIT), AA (7 ról), AAA (7 ról), Multiplayer (4 role) i 3 pakiety silnika/gatunku."
+      "description": "Trójpoziomowe studio gier z 2 wejściami (G0 przejęcie istniejącej gry / G1 nowa gra): Indie (47 ról + lokalny blader/humanizer v5.0.2 MIT), AA (7), AAA (7), Multiplayer (4) i 3 pakiety silnika/gatunku."
     }
   ]
 }

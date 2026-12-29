@@ -1,11 +1,28 @@
 # Pipeline Produkcyjny i Bramki Jakości (`PIPELINE.md`)
 
-Każda gra powstaje w 7 fazach oddzielonych **6 twardymi bramkami (*Stage Gates*)**. Żaden pracownik nie przechodzi do produkcji docelowej, dopóki poprzednia bramka nie ma statusu `PASS` w `studio/gates/gate-GN.md` (szablon: [`templates/gate-review.md`](templates/gate-review.md)).
+Studio obsługuje **dwa jawne wejścia** przed przejściem przez **bramki jakości (*Stage Gates*)**. Żaden pracownik nie przechodzi do produkcji docelowej, dopóki odpowiednia bramka nie ma statusu `PASS` (lub `WAIVED_LEGACY` z **G0**) w `studio/gates/gate-GN.md` (szablon: [`templates/gate-review.md`](templates/gate-review.md)).
+
+## Dwa wejścia do studia (`Takeover` vs `Greenfield`)
+
+```text
+Wejście 1 — Przejęcie gry w trakcie (Takeover / Brownfield)
+  istniejące repo / prototyp / build
+    -> studio-producer -> takeover-and-baseline-auditor [G0: Takeover & Baseline Audit]
+    -> punkt powrotu (git tag) + studio/takeover-audit.md (KEEP / REFACTOR / REPLACE / CUT)
+    -> wybór profilu (indie / aa / aaa / multiplayer)
+    -> DOSKOK do właściwej bramki (G1, G2, G3, G4, G5 lub G6) — bez przepisywania od zera!
+
+Wejście 2 — Tworzenie gry od nowa (Greenfield)
+  pomysł / brief
+    -> studio-producer -> game-director-brief + genre-mood-director [G1]
+    -> G2 (makiety 2D/3D/UI) -> G3 (Nano Banana -> ComfyUI) -> G4 -> G5 -> G6
+```
 
 ## Tabela bramek międzyfazowych
 
 | Bramka | Moment przejścia | Wymagane dowody (Go / No-Go) | Odpowiedzialni |
 |---|---|---|---|
+| **G0: Takeover & Baseline Audit** *(tylko Wejście 1!)* | Przejęcie istniejącej gry → doskok do `G1–G6` | Punkt powrotu (`git tag`/backup), wynik *smoke-launch* + zrzuty *baseline*, wypełniony `studio/takeover-audit.md` (`KEEP / REFACTOR / REPLACE / CUT`), lista `UNKNOWN_LEGACY` assetów i nieprzeredagowanych tekstów PL/EN, wybrany profil `profiles.json`, plan 1. sprintu **tylko stabilizacyjnego** (bez nowych funkcji!). | `takeover-and-baseline-auditor`, `studio-producer`, `scope-and-change-controller` |
 | **G1: Concept & Mood Gate** | Faza 0 → 1 | 1-stronicowy `design/game-brief.md` + `design/mood-dossier.md` (`genre-mood-director`, `color-script-and-lighting-mood`, `audio-and-pacing-mood-curator`): *core loop*, czasowniki gracza, **dobrany klimat bez klisz**, platformy, lista `non-goals`, ryzyka + plan *Coming Soon* (`6–12 mies.`). | `game-director-brief`, `genre-mood-director`, `scope-and-change-controller`, `studio-producer` |
 | **G2: Mockup / Blockout Gate** | Faza 1 → 2/3 | **Zero kodu produkcyjnego bez makiet!** (1) `gdd-systems.md` + symulacja `sim_balance.py`; (2) greybox poziomu 2D z testem łączności BFS; (3) makieta UI (`1280×720` i `1280×800`); (4) **dla gier 2D — makieta kadru `1280×720`, *scale lineup* i czarne sylwetki** (`mockup-2d-artist`); (5) **dla elementów 3D — rendery *clay*, sylwetka i *turntable* z Blendera** (`blender-3d-mockup`). | `systems-designer`, `economy-balancer`, `level-designer`, `ui-wireframe-mockup`, `mockup-2d-artist`, `blender-3d-mockup`, `art-director` |
 | **G3: Anchor Art Gate** | Etap 1 art → Etap 2 art | `art/art-bible.md` + zatwierdzony *anchor frame* z subskrypcji (**Nano Banana**), zapisany prompt i metadane w `provenance-ledger.json`. Po G3 wolno odpalić batche w **lokalnym ComfyUI**, `environment-and-tilemap-2d-artist`, `character-and-animation-2d-artist`, `sprite-25d-and-hd2d-artist`, `blender-3d-production`, `animation-and-rigging-artist` oraz kapsuły *Coming Soon* (`marketing-and-capsule-artist` + start społeczności `community-pr-and-creator-manager`). | `art-director`, `concept-gen-subscription`, `marketing-and-capsule-artist`, `asset-provenance-archivist` |
@@ -22,10 +39,10 @@ Każda gra powstaje w 7 fazach oddzielonych **6 twardymi bramkami (*Stage Gates*
 4. `sprite-and-atlas-engineer` lub `blender-3d-production` przygotowuje wersję silnikową (WebP / atlas JSON / GLB).
 5. `asset-provenance-archivist` dopisuje pełny wpis do `assets/provenance-ledger.json`.
 
-### B. Pętla redakcji polskiej (zero AI-slopu tekstowego)
-1. `narrative-writer` lub `localization-manager` tworzy szkic PL (z zachowaniem limitu znaków slotu UI i jasnej mechaniki przed klimatem).
-2. **Obowiązkowe przekazanie do `polish-editor-humanizer`** (zasady i skrypty `empios/humanizer-polish`).
-3. Weryfikacja `check_i18n.py`: identyczne liczby/zmienne `{hp}`, `{dmg}`, formy liczebników PL i pole `humanized: true`.
+### B. Pętla redakcji PL i EN (zero AI-slopu tekstowego)
+1. `narrative-writer` (PL), `narrative-writer-en` (EN) lub `localization-manager` tworzy szkic (z zachowaniem limitu znaków slotu UI i jasnej mechaniki przed klimatem).
+2. **Obowiązkowe przekazanie do redakcji:** PL → **`polish-editor-humanizer`** (`empios/humanizer-polish`), EN → **`english-editor-humanizer`** (lokalny `blader/humanizer` v5.0.2 MIT).
+3. Weryfikacja `check_i18n.py --require-en-humanized`: identyczne liczby/zmienne `{hp}`, `{dmg}`, formy liczebników PL i `humanized: true`.
 4. Dopiero potem tekst trafia do gry, strony Steam/itch, trailera lub patch notes.
 
 ### C. Propagacja zmian designu (Zero cichych rozjazdów)

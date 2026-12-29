@@ -2,7 +2,8 @@
 
 | Typ zadania / sygnał w prośbie | Wywołaj skill (max 1–3 naraz) |
 |---|---|
-| Nowy pomysł, pitch, zakres pierwszej wersji | `game-director-brief` → `scope-and-change-controller` |
+| **Wejście 1: Przejęcie gry w trakcie**, audyt istniejącego repo/buildu, *rescue* | `studio-producer` → `takeover-and-baseline-auditor` *(bramka **G0**!)* |
+| **Wejście 2: Nowa gra od zera**, pomysł, pitch, zakres pierwszej wersji | `studio-producer` → `game-director-brief` → `scope-and-change-controller` *(bramka **G1**)* |
 | **Dobór klimatu do gatunku**, ton, referencje, anty-klisze | `genre-mood-director` |
 | **Paleta nastroju, *color script*, światło, kontrast wartości** | `color-script-and-lighting-mood` |
 | **Kierunek dźwiękowy, cisza, krzywa napięcia audio** | `audio-and-pacing-mood-curator` |

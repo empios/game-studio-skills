@@ -2,6 +2,13 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.8.0] - 2026-12-29
+
+### Dodane (dwa wejścia do studia: przejęcie gry `G0` vs nowa gra `G1`)
+- **`#47` `skills/takeover-and-baseline-auditor/`** (Dział 0 — Kierownictwo i Produkcja) + szablon **`templates/takeover-audit.md`**:
+  - **Wejście 1 (`Takeover / Brownfield`, bramka `G0`):** przejęcie gry w trakcie tworzenia bez ślepego przepisywania od zera — punkt powrotu (`git tag`/backup), *smoke-launch* + zrzuty *baseline*, *reverse brief* As-Is, macierz bramek `G1–G6` (`PASS / PARTIAL / MISSING / WAIVED_LEGACY`), klasyfikacja `KEEP / REFACTOR / REPLACE / CUT`, audyt `UNKNOWN_LEGACY` assetów oraz nieprzeredagowanych tekstów PL/EN, dobór profilu z `profiles.json` i plan 1. sprintu wyłącznie stabilizacyjnego.
+- **Zaktualizowany `studio-producer` (`SKILL.md` + `routing-table.md`) i `PIPELINE.md`:** jawna klasyfikacja wejścia (`G0` Takeover vs `G1` Greenfield), pętla redakcji PL i EN (lokalny `blader/humanizer` v5.0.2) oraz aktualizacja `ORG_CHART.md`, `README.md`, `profiles.json` (`47/48/51/54/58/65`), `plugin.json`, `marketplace.json` i `smoke_test_tools.py`.
+
 ## [1.7.0] - 2026-12-29
 
 ### Dodane i rozdzielone (3 moduły: Indie · AA · AAA + Multiplayer + offline `blader/humanizer`)

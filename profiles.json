@@ -2,22 +2,22 @@
   "schemaVersion": "1.1.0",
   "profiles": {
     "indie": {
-      "description": "Moduł 1 — Indie (46 ról w 11 działach: 2D/2.5D/3D, klimat, Nano Banana -> ComfyUI, pisarze i humanizery PL/EN offline, CI/CD, muzyka, kapsuły Steam, społeczność, telemetria RODO).",
+      "description": "Moduł 1 — Indie (47 ról w 11 działach: oba wejścia G0 takeover + G1 greenfield, 2D/2.5D/3D, klimat, Nano Banana -> ComfyUI, pisarze i humanizery PL/EN offline, CI/CD, muzyka, kapsuły Steam, społeczność, telemetria RODO).",
       "skills": ["ALL"],
       "packs": []
     },
     "indie-core": {
-      "description": "Alias modułu 'indie' (46 ról rdzenia w 11 działach).",
+      "description": "Alias modułu 'indie' (47 ról rdzenia w 11 działach).",
       "skills": ["ALL"],
       "packs": []
     },
     "indie-blood": {
-      "description": "Moduł 1 (indie) + pakiet silnika empios/blood-engine (47 skilli).",
+      "description": "Moduł 1 (indie) + pakiet silnika empios/blood-engine (48 skilli).",
       "skills": ["ALL"],
       "packs": ["engines/blood-engine"]
     },
     "multiplayer": {
-      "description": "Moduł 1 (indie) + 4 role sieciowe z packs/multiplayer/ (50 skilli).",
+      "description": "Moduł 1 (indie) + 4 role sieciowe z packs/multiplayer/ (51 skilli).",
       "skills": ["ALL"],
       "packs": [
         "multiplayer/multiplayer-games",
@@ -27,7 +27,7 @@
       ]
     },
     "aa": {
-      "description": "Moduł 2 — AA: indie (46) + 7 dedykowanych ról z packs/aa/ (53 skilli).",
+      "description": "Moduł 2 — AA: indie (47) + 7 dedykowanych ról z packs/aa/ (54 skille).",
       "skills": ["ALL"],
       "packs": [
         "aa/technical-artist-tools",
@@ -40,7 +40,7 @@
       ]
     },
     "aa-multiplayer": {
-      "description": "Moduł 2 (AA) + 4 role sieciowe z packs/multiplayer/ (57 skilli).",
+      "description": "Moduł 2 (AA) + 4 role sieciowe z packs/multiplayer/ (58 skilli).",
       "skills": ["ALL"],
       "packs": [
         "aa/technical-artist-tools",
@@ -57,7 +57,7 @@
       ]
     },
     "aaa": {
-      "description": "Moduł 3 — AAA: indie (46) + AA (7) + AAA (7) + Multiplayer (4) = 64 skilli.",
+      "description": "Moduł 3 — AAA: indie (47) + AA (7) + AAA (7) + Multiplayer (4) = 65 skilli.",
       "skills": ["ALL"],
       "packs": [
         "aa/technical-artist-tools",

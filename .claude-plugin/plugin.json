@@ -1,7 +1,7 @@
 {
   "name": "game-studio-skills",
-  "version": "1.7.0",
-  "description": "Modułowe studio gier (67 skilli): Moduł 1 Indie (46 ról w 11 działach + narrative-writer-en + lokalny blader/humanizer v5.0.2 MIT), Moduł 2 AA (7 ról), Moduł 3 AAA (7 ról), Multiplayer (4 role) i 3 pakiety silnika/gatunku.",
+  "version": "1.8.0",
+  "description": "Modułowe studio gier (68 skilli, 2 wejścia: G0 przejęcie gry / G1 nowa gra): Moduł 1 Indie (47 ról + lokalny blader/humanizer v5.0.2 MIT), Moduł 2 AA (7 ról), Moduł 3 AAA (7 ról), Multiplayer (4 role) i 3 pakiety silnika/gatunku.",
   "author": {
     "name": "Paweł Włodarczyk (empios)",
     "url": "https://github.com/empios"
