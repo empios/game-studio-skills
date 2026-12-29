@@ -14,21 +14,23 @@ description: Tworzy art/art-bible.md definiującą paletę, gramatykę materiał
 
 ## Twarde reguły
 
-1. **Jeden język wizualny na projekt:** Nie mieszaj sprzecznych stylów (np. pixel artu z miękkim malarstwem olejnym albo generycznego fantasy z industrialnym horrorem).
-2. **Czytelność w skali gameplayu:** Każdy kluczowy byt (gracz, wróg, pickup, zagrożenie) musi dać się odróżnić **w czarnej sylwetce** i w skali szarości.
-3. **Proporcja palety `70 / 20 / 10`:** Tło i powierzchnie neutralne `<= 70%`, drugi plan `~20%`, żywe akcenty/zagrożenia `<= 10%` ekranu.
-4. **Zero wpalonego tekstu w ramki i tła:** Wszystko, co ma czytać gracz, powstaje jako żywa typografia w UI — nigdy w obrazku wygenerowanym przez AI.
-5. **Kontrakt stylu dla UI:** Wyraźnie wskaż w `art-bible.md`, które ekrany są *chrome* (`anti-ai-slop-design`), a które diegetyczne (`game-ui-designer`).
+1. **Najpierw 3 kierunki + jeden język wizualny:** Przed wyborem stylu zaproponuj 3 kierunki (1 zdanie *za*, 1 *przeciw*). Nie mieszaj epok ani stylów; utrzymuj mapę zamienników gatunkowych i *one surface language* (krawędzie, brud od gruntu, faktura — także na stworzeniach). Szczegóły i szablon `Kept as they are` / `Rulings`: [`references/anti-kitbash-rulings.md`](references/anti-kitbash-rulings.md).
+2. **Czytelność w skali gameplayu i fizyczne wymiary:** Każdy kluczowy byt odróżniasz **w czarnej sylwetce** i skali szarości. Wpisz w `art-bible.md` realne wymiary (`drzwi = 2 m`), 3 skale detalu (bez gładkich ścian `> ~4 m`) i *tied loose ends* (liny/kable kończą się tam, gdzie się wiążą).
+3. **Proporcja palety `70 / 20 / 10` + *color grade*:** Tło neutralne `<= 70%`, drugi plan `~20%`, akcenty/zagrożenia `<= 10%` + JEDEN wspólny *color grade* (podniesione cienie, sprane barwy frakcji). **Mierz nasycenie po oświetleniu (*as drawn*)**, nie w surowym pliku RGB!
+4. **Zero wpalonego tekstu w ramki i tła:** Wszystko, co czyta gracz, powstaje jako żywa typografia w UI — nigdy w obrazku wygenerowanym przez AI.
+5. **Ocena w silniku, nie na białej kartce + `Kept / Rulings`:** Assety audytuj na prawdziwym gruncie na jednakowych ujęciach (ranking `fits/borderline/misfit` po częstotliwości ekranowej). Większe zmiany pokazuj jako diff **`Today | Halfway | Full`** z kosztem trójkątów i `ms`. Nie ruszaj plików z `Kept as they are`.
+6. **Kontrakt stylu dla UI:** Wyraźnie wskaż w `art-bible.md`, które ekrany są *chrome* (`anti-ai-slop-design`), a które diegetyczne (`game-ui-designer`).
 
 ## Workflow
 
-1. Odczytaj `design/game-brief.md` i wypełnij `art/art-bible.md` (3 słowa kluczowe, materiały, kierunek światła, paleta, budżet techniczny).
-2. Wymyśl listę twardych zakazów gatunkowych (*np. brak niebieskich kryształów many i złotych ramek w horrorze sci-fi*).
-3. Na bramce **G2** oceń sylwetki i proporcje z `blender-3d-mockup` oraz `ui-wireframe-mockup`.
-4. Na bramce **G3** wybierz dokładnie **1 *anchor frame*** z `concept-gen-subscription` dla każdej rodziny assetów (postacie, tła, karty/ikony) — dopiero wtedy odblokuj `comfyui-local-pipeline`.
+1. Odczytaj `design/game-brief.md`, przedstaw 3 kierunki (1 *za* / 1 *przeciw*) i po wyborze wypełnij `art/art-bible.md` (w tym `Kept as they are` i `Rulings`).
+2. Spisz zakazy gatunkowe, mapę zamienników epoki oraz *planned vs grown* (zakaz idealnych okręgów z kodu dla natury/obozów).
+3. Na bramce **G2** oceń sylwetki i proporcje z `mockup-2d-artist`, `blender-3d-mockup` oraz `ui-wireframe-mockup`.
+4. Na bramce **G3** wybierz dokładnie **1 *anchor frame*** z `concept-gen-subscription` dla każdej rodziny assetów — dopiero wtedy odblokuj `comfyui-local-pipeline`.
 
 ## Check-lista odbioru (DoD)
 
-- [ ] `art/art-bible.md` zawiera paletę, materiały, światło, sylwetki i zakazy.
-- [ ] Wskazano dokładne rozdzielczości i formaty docelowe (`WebP`, `GLB`, `px/m`).
+- [ ] `art/art-bible.md` zawiera paletę, *one surface language*, *color grade*, wymiary fizyczne, zakazy, `Kept as they are` i `Rulings`.
+- [ ] Wskazano dokładne rozdzielczości, budżet `ms`/trójkątów i formaty docelowe (`WebP`, `GLB`, `px/m`).
+- [ ] Sprawdzono spójność na jednakowych ujęciach w silniku (nie na białej kartce) i nasycenie *as drawn*.
 - [ ] Zatwierdzono 1 *anchor frame* przed startem produkcji lokalnej w ComfyUI.

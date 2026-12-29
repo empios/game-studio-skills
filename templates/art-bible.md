@@ -25,7 +25,17 @@
 - **Etap 2 (lokalne ComfyUI):** nazwa workflowu `workflow_api.json`, LoRA, seed range, CFG, sampler, upscale.
 - **3D (Blender):** skala (`1 unit = 1 m`), oś `+Z` up, docelowe budżety trójkątów i texel density.
 
-## 6. Zakazy twarde
-- Zero wpalonego tekstu/liczb w ramki UI, tła kart i przyciski.
-- Zero mieszania sprzecznych stylów (np. pixel art + miękkie malowane tła).
-- Każdy wygenerowany plik wpisany do `assets/provenance-ledger.json`.
+## 6. Reguły anty-kitbash i budżet
+- **3 kierunki rozważone na start** (wybrany + 1 zdanie *za/przeciw*):
+- ***One surface language*** (zużycie krawędzi, brud od gruntu, faktura; w tym stworzenia):
+- ***Planned vs grown*** i ślady aktywności na ziemi (zakaz idealnych okręgów z kodu):
+- **Wymiary fizyczne** (np. `drzwi = 2.0 m`, `broń = 0.2 m`) + limit gładkiej ściany (`<= ~4 m`):
+- **Budżet renderu:** trójkąty / `ms` per etap (np. `1 ms/etap, max 4 ms`) + nasycenie mierzone ***as drawn*** po oświetleniu:
+- **Zero wpalonego tekstu/liczb** w ramki UI, tła kart i przyciski.
+- **Zero mieszania epok/stylów**; każdy plik wpisany do `assets/provenance-ledger.json`.
+
+## 7. Kept as they are (NIE ruszać bez polecenia człowieka)
+- `<ścieżka assetu>` — zatwierdzone `<data>`
+
+## 8. Rulings (data — dosłowne słowa właściciela projektu)
+- `<data>`: „`<np. mur zostaje prosty, nie proponuj krzywego drugi raz>`”

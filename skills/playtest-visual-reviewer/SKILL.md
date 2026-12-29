@@ -14,23 +14,23 @@ description: Uruchamia prawdziwy build gry w headless browserze lub środowisku 
 
 ## Twarde reguły
 
-1. **Zrzut musi być obejrzany, nie tylko zapisany:** Otwórz zapisane screenshoty bezpośrednio i oceń czytelność, nakładanie się elementów, ucięcia na krawędziach i kontrast.
-2. **Dwie rozdzielczości docelowe:** Zawsze testuj `1280×720` oraz `1280×800` (Steam Deck), a dla stron/launcherów także węższe okno mobilne.
-3. **Uczciwa karta odbioru:** Każdy punkt briefu oznacz jednym ze statusów: `BUILT & VERIFIED`, `BROKEN`, `MISSING`, albo `NOT ASSESSED` (gdy czegoś nie dało się uruchomić). Na końcu raportu zawsze dopisz, czy gra była już grana przez człowieka (*„Not yet played by a person”* jeśli tylko automat!).
-4. **Sprawdzaj interakcje, nie tylko ekran startowy:** Wykonaj co najmniej 1 pełny cykl: start → akcja → zmiana motywu/gęstości (jeśli jest) → modal (`Esc` zamyka!) → wygrana/przegrana → restart.
-5. **Seria klatek w ruchu:** Dla gier akcji uchwyć kilka klatek w krótkim odstępie (ruch, strzał, światło/cienie), żeby wyłapać migotanie i opóźnienia.
+1. **Zrzut musi być obejrzany, nie tylko zapisany:** Otwórz zapisane screenshoty bezpośrednio i oceń czytelność, nakładanie się elementów, ucięcia na krawędziach, kontrast i nasycenie *as drawn* (po oświetleniu).
+2. **Dwie rozdzielczości docelowe i zablokowane ustawienia:** Testuj `1280×720` oraz `1280×800` (Steam Deck) przy **zablokowanej kamerze, skali UI i ustawieniach grafiki** przed każdym porównaniem. Utrzymuj `~25` *golden captures* do porównywania regresji bajt-do-bajtu.
+3. **Audyt poza południem (wielowarunkowy):** Nie zatrzymuj się na jasnym ekranie startowym — sprawdzaj **różne poziomy, noc, pogodę (mokre powierzchnie), efekty w `0.4×`, wszystkie stany (uszkodzony/spadający/płonący/daleko)** oraz **najprostszy widok bez obrysu** (ukryte szpary!). Defekty rankuj wg częstotliwości na ekranie (`fits / borderline / misfit`).
+4. **Uczciwa karta odbioru:** Każdy punkt briefu oznacz jako `BUILT & VERIFIED`, `BROKEN`, `MISSING`, albo `NOT ASSESSED`. Zawsze dopisz na końcu, czy gra była już grana przez człowieka (*„Not yet played by a person”* jeśli tylko automat!).
+5. **Pełny cykl interakcji i seria klatek:** Przejdź start → akcja → zmiana motywu/gęstości → modal (`Esc` zamyka!) → wygrana/przegrana → restart oraz uchwyć krótką serię klatek w ruchu.
 
 ## Workflow
 
-1. Uruchom lokalny build i podepnij przeglądarkę headless (np. Playwright lub subagent browser).
+1. Uruchom lokalny build i podepnij przeglądarkę headless (Playwright lub subagent browser) z zablokowaną kamerą i skalą UI.
 2. Zbieraj logi `console.error`, `pageerror`, błędy sieci (`>= 400`) i uszkodzone `img.naturalWidth === 0` / fonty.
-3. Wykonaj skryptowane kroki sterowania, zapisz zrzuty kluczowych momentów (menu, rozgrywka, modal, wynik, motyw alternatywny).
-4. Przejrzyj zrzuty, oceń spójność z `game-ui-designer` / `anti-ai-slop-design` i wypisz ewentualne `BUG-*.md` (`templates/bug-report.md`).
+3. Wykonaj skryptowane kroki oraz ujęcia w wielu warunkach (poziomy, noc, pogoda, VFX `0.4×`, stany uszkodzeń/dystansu, *golden* diff).
+4. Przejrzyj zrzuty (ranking po częstotliwości ekranowej), oceń spójność z `game-ui-designer` / `anti-ai-slop-design` i wypisz `BUG-*.md` (`templates/bug-report.md`).
 5. Zapisz `qa/playtest-report.md` pod bramkę **G4/G6**.
 
 ## Check-lista odbioru (DoD)
 
 - [ ] `0` błędów konsoli, `0` wyjątków runtime i `0` zepsutych assetów/obrazów.
-- [ ] Brak nakładania się lub ucinania tekstu na `1280×720` i `1280×800`.
-- [ ] Sprawdzono pełny przepływ start → akcja → modal/`Esc` → wynik → restart.
-- [ ] Zrzuty zostały realnie obejrzane i opisane w raporcie.
+- [ ] Brak nakładania się lub ucinania tekstu na `1280×720` i `1280×800` (ustawienia zablokowane).
+- [ ] Sprawdzono pełny przepływ start → akcja → modal/`Esc` → wynik → restart oraz warunki: noc / pogoda / `0.4×` VFX / stany.
+- [ ] Zrzuty zostały realnie obejrzane, porównane z *golden captures* i opisane w raporcie.

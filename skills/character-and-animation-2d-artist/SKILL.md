@@ -14,22 +14,22 @@ description: Projektuje animacje 2D postaci i wrogów: arkusze kluczowych klatek
 
 ## Twarde reguły
 
-1. **Jedna kotwica + cały pasek naraz:** Nigdy nie generuj pojedynczych klatek animacji niezależnie (tożsamość postaci natychmiast „płynie”). Zawsze opieraj cały pasek na zatwierdzonym *anchor frame* z `concept-gen-subscription` + prowadnicy pozy (ControlNet/pose) w `comfyui-local-pipeline`.
-2. **Zasada 4 faz dla ataku:** Nawet w 4–6 klatkach zawrzyj: *anticipation* (zapowiedź pod *telegraphing*!) → *active/contact* (uderzenie) → *follow-through* → *recovery*.
-3. **Klatki zdarzeń w `timing-sheet.json`:** Oznacz dokładny numer klatki `footstep`, `impact` (do synchronizacji `AudioEvent` / `FxEvent` / *hit-stop*!) i flagę `loop: true/false`.
-4. **Stała geometria bazowa:** Stopy/punkt ciężkości postaci muszą leżeć na jednej linii poziomej (*ground baseline*), a wszystkie klatki na równym tle chroma-key (`magenta` lub `green`).
-5. **Cutout / warstwy gdy szybciej i czyściej:** Dla większych postaci / portretów / bossów rozważ podział na warstwy (`head`, `torso`, `arm_front`, `arm_back`, `weapon`) animowane transformacjami `SceneTree`/`TweenPool`.
+1. **Jedna kotwica + arkusze pod kątem prostym (`0°` / `90°`):** Nie generuj klatek niezależnie ani z widoków `3/4` (deformują długość kończyn!). Opracuj tabelę bitów (`frame, label, spacing, note, pose`) i arkusze **przód + dokładny bok `90°`**, oparte na *anchor frame* (`comfyui-local-pipeline` / `Wan 2.2`).
+2. **Zasada 4 faz i śladów ruchu:** W ataku zawrzyj *anticipation* → *active/contact* → *follow-through* → *recovery*. Weryfikuj płynność ze stop-klatek przez **ghost strips, tory łuków nadgarstka/głowy i wykres prędkości** (1 gładki dzwon; szpilki = *pop*).
+3. **Klatki zdarzeń i `foot slide < 3 mm`:** Oznacz dokładny numer klatki `footstep`, `impact` (pod `AudioEvent` / `FxEvent` / *hit-stop*) i `loop: true/false`. Stopy leżą na jednej linii bazowej, a ślizg stóp utrzymuj **`< 3 mm`**.
+4. **Skalowalny ekwipunek modularny:** Zamiast kombinatorycznego 2D wybieraj: (a) tabelę kolejności warstw per kierunek + override na klatkę, (b) broń jako osobny sprite na *hand socket* per klatka, albo (c) **pre-rendering 3D-to-2D** (ortograficzna kamera w Blenderze + Rigify/Mixamo, np. *PolySprite* / *SpriteCast*).
+5. **Kolejność przeglądu:** Oceniaj zawsze ***najgorszy kierunek najpierw, najniższy tier drugi, hero shot na końcu*** (wyłapuje np. brak płaszcza na ujęciu z tyłu!).
 
 ## Workflow
 
-1. Zdefiniuj listę klipów z `design/gdd-systems.md` (np. `idle` 4 kr., `walk` 6–8 kr., `attack` 5 kr., `hurt` 2 kr., `death` 4 kr.) oraz ich FPS i *loop*.
-2. Przygotuj prosty schemat pozy/szkieletu dla każdego klipu i wygeneruj pasek w `comfyui-local-pipeline` (lub złóż warstwy *cutout*).
-3. Zapisz `timing-sheet.json` (indeksy klatek, czas trwania, markery `sfx`/`hit`) i przekaż surowe arkusze do `sprite-and-atlas-engineer`.
-4. Po otrzymaniu `contact_sheet.png` sprawdź, czy sylwetka nie miga i czy pętla płynnie łączy ostatnią klatkę z pierwszą.
+1. Zdefiniuj listę klipów z `design/gdd-systems.md` (`idle`, `walk`, `attack`, `hurt`, `death`) oraz tabelę bitów (`frame, label, spacing, note, pose`).
+2. Przygotuj prowadnicę pozy przód/bok `90°` i wygeneruj pasek w `comfyui-local-pipeline` (albo pre-render 3D-to-2D / warstwy *cutout*).
+3. Zapisz `timing-sheet.json` (indeksy klatek, czas trwania, markery `sfx`/`hit`, *hand sockets*) i przekaż surowe arkusze do `sprite-and-atlas-engineer`.
+4. Po otrzymaniu `contact_sheet.png` sprawdź kolejno: najgorszy kierunek, najniższy tier, łuki ruchu, ślizg stóp i płynność pętli.
 
 ## Check-lista odbioru (DoD)
 
-- [ ] Każdy klip z GDD ma zdefiniowaną liczbę klatek, FPS, `loop` i klatki zdarzeń.
-- [ ] Brak „przeskoku” tożsamości lub wysokości stóp między klatkami.
-- [ ] Ataki mają czytelną klatkę *anticipation* (*telegraphing* dla gracza).
-- [ ] Surowy pasek przekazany do `sprite-and-atlas-engineer`, a źródła do `asset-provenance-archivist`.
+- [ ] Każdy klip ma tabelę bitów, FPS, `loop` i klatki zdarzeń (`footstep`/`impact`).
+- [ ] Brak skoków tożsamości/kończyn; `foot slide < 3 mm`; gładki wykres prędkości (*ghost strips*).
+- [ ] Ataki mają czytelną klatkę *anticipation* (*telegraphing*).
+- [ ] Obejrzano najpierw najgorszy kierunek, a źródła zgłoszono do `asset-provenance-archivist`.

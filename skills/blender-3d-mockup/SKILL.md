@@ -17,7 +17,7 @@ description: Buduje obowiązkowe makiety 3D (greybox/blockout) w Blenderze 4.2+/
 1. **Makieta 3D zawsze w Blenderze, nigdy „na oko” w kodzie silnika:** Najpierw prosty *blockout* głównych brył w `blender-3d-mockup`, dopiero po **G2** produkcja.
 2. **Odtwarzalne skrypty `bpy`:** Każdą scenę zapisuj jako skrypt w `3d/<asset>/build/01_blockout.py` na bazie `scripts/blockout_template.py`. Uruchamiaj headless: `blender --background --python <script> -- --out <dir>`.
 3. **Jedna skala i kolekcje:** `1 unit = 1 m`, oś `+Z` w górę, człowiek referencyjny / linijka `2.0 m` w kolekcji `REF`. Używaj stałych kolekcji: `REF`, `BLOCKOUT`, `LOW`, `COLLISION`, `SOCKETS`.
-4. **Sylwetka przed detalem:** Ustaw punkty obrotów (*pivots*) i stawy od razu. Obiekt musi być rozpoznawalny w **czarnej sylwetce** i renderze **clay** z kamery gry.
+4. **Sylwetka, najprostszy widok i jeden prop naraz:** Buduj **po jednym propie/module naraz** i porównuj do zatwierdzonego konceptu. Ustaw pivoty i stawy od razu; obiekt musi być rozpoznawalny w **czarnej sylwetce**, *clay* i **w najprostszym widoku bez obrysu/cel-shadingu** (grube kontury ukrywają nawet `15 m` lewitujących szpar!).
 5. **Render jest dowodem:** Viewport to nie dowód — zawsze generuj i oglądaj pliki PNG (`clay_front`, `clay_3q`, `silhouette`, `turntable_00..07`). Na serwerze Linux bez GPU użyj fallbacku `--engine CYCLES` (CPU).
 
 ## Workflow
@@ -25,12 +25,12 @@ description: Buduje obowiązkowe makiety 3D (greybox/blockout) w Blenderze 4.2+/
 1. Sprawdź instalację Blendera (`which blender` lub `$BLENDER_BIN`) oraz uwagi kompatybilności w [`references/blender-notes.md`](references/blender-notes.md).
 2. Zbierz wymiary w metrach (oznaczone `# brief` lub `# inferred` — bez zgadywania niewidocznych tyłów).
 3. Skopiuj `scripts/blockout_template.py` do projektu i zbuduj główne bryły (oddzielne obiekty dla części ruchomych: drzwi, ramiona, koła, broń).
-4. Wyrenderuj *clay*, sylwetkę oraz 8-klatkowy *turntable* (dla kilku assetów: lineup obok siebie w tej samej skali!).
+4. Wyrenderuj *clay*, sylwetkę (bez obrysu!) oraz 8-klatkowy *turntable* (dla kilku assetów: lineup obok siebie na gruncie w tej samej skali!).
 5. Obejrzyj rendery, popraw proporcje i przekaż pakiet do `art-director` / bramki **G2** (przed `blender-3d-production`).
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Plik `.blend` + powtarzalny skrypt `01_blockout.py` uruchamiający się bez błędów.
-- [ ] Potwierdzona skala metryczna (`REF` ruler `2.0 m`) i poprawnie ustawione pivoty.
+- [ ] Potwierdzona skala metryczna (`REF` ruler `2.0 m`), pivoty i brak szpar w widoku bez obrysu.
 - [ ] Wygenerowano i sprawdzono rendery `clay`, `silhouette` oraz `turntable` (lub lineup).
 - [ ] Zatwierdzenie `art-director` / użytkownika na bramce **G2** przed startem `blender-3d-production`.

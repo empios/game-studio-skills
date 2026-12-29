@@ -14,23 +14,23 @@ description: Realizuje Etap 1 hybrydowego pipeline'u graficznego w narzędziach 
 
 ## Twarde reguły
 
-1. **Tylko eksploracja i kotwice (*anchor frames*):** Subskrypcję (np. **Nano Banana / Nano Banana Pro / Nano Banana 2 / Nano Banana 3**) oszczędzaj na *moodboardy*, *key art*, *character sheets* i **1 wzorcową klatkę** na postać/lokację — masowe warianty przejmuje `comfyui-local-pipeline`.
-2. **Spójność wieloreferencyjna:** Wykorzystuj obrazy referencyjne (nowsze modele Nano Banana obsługują do 14 referencji) zamiast opisywać postać od zera w każdym prompcie.
-3. **Czyste tła pod ComfyUI i wycinanie:** Postacie, przedmioty i karty bez wpalonego tekstu zamawiaj na jednolitym neutralnym lub magentowym/zielonym tle (*flat solid chroma background, no shadows on backdrop*).
-4. **Precyzyjne edycje zamiast losowania od nowa:** Poprawki detali wykonuj edycją regionu w tym samym wątku, żeby nie stracić tożsamości postaci i światła.
-5. **Pełny ślad pod AI Disclosure:** Zawsze zapisuj dokładną nazwę modelu (np. `Nano Banana 3`), datę, prompt i liczbę referencji — uwzględnij obecność znaków wodnych **SynthID / C2PA** i zgłoś plik do `asset-provenance-archivist`.
+1. **Tylko eksploracja i kotwice (*anchor frames*):** Subskrypcję (np. **Nano Banana / Pro / 2 / 3**) oszczędzaj na *moodboardy*, *key art*, *character sheets* i **1 wzorcową klatkę** na postać/lokację — masowe warianty przejmuje `comfyui-local-pipeline`. Wykorzystuj **Nano Banana 3** do czystych przezroczystych teł (nie rozjeżdża stylu jak niektóre generatory proszone o alpha BG).
+2. **Spójność wieloreferencyjna i porównanie z kotwicą:** Używaj obrazów referencyjnych (nowsze Nano Banana: do 14 referencji) zamiast opisywać postać od zera. Każdą iterację porównuj do **zatwierdzonego konceptu** (nie do tego, co „wygląda fajnie”) — usuwaj niezatwierdzone dodatki!
+3. **Neutralny balans bieli (zero *„piss filter”*):** Dla wielorazowych sprite’ów 2D wymuszaj **neutralny balans bieli** i równomierne miękkie światło bez wpiekanego żółto-bursztynowego zafarbu — scenę oświetli dopiero renderer z normal mapą.
+4. **Czyste tła i arkusze pod kątem prostym:** Gdy potrzebny chroma-key, zamawiaj płaskie tło bez cieni (*flat solid chroma background, no shadows*). Dla animacji generuj **przód + dokładny bok `90°`** (ujęcia `3/4` deformują długość kończyn!).
+5. **Pełny ślad pod AI Disclosure:** Zapisuj dokładną nazwę modelu (np. `Nano Banana 3`), datę, prompt i liczbę referencji — uwzględnij znaki wodne **SynthID / C2PA** i zgłoś plik do `asset-provenance-archivist`.
 
 ## Workflow
 
-1. Przeczytaj `art/art-bible.md` i przygotuj szablon promptu: `[TEMAT + SYLWETKA] + [MATERIAŁY] + [OŚWIETLENIE] + [KAMERA/PERSPEKTYWA] + [PALETA] + [TŁO POD WYCIĘCIE] + [ZAKAZY: no text, no UI frame, no watermark]`.
-2. Wygeneruj 3–4 eksploracje kierunku dla każdego głównego obiektu w subskrypcji.
-3. Dla zwycięskiego konceptu wygeneruj *turnaround* (przód / bok / 3/4) lub pełny arkusz pozycji do przekazania jako wejście do `comfyui-local-pipeline` (albo jako referencja do `blender-3d-mockup`).
-4. Zapisz zatwierdzone obrazy w `art/anchors/` oraz pełne prompty w `art/prompts/<nazwa>.md`.
+1. Przeczytaj `art/art-bible.md` i przygotuj szablon promptu: `[TEMAT + SYLWETKA] + [MATERIAŁY] + [NEUTRALNE ŚWIATŁO] + [KAMERA 0°/90°] + [PALETA] + [ALPHA LUB CHROMA BG] + [ZAKAZY: no text, no UI frame, no amber cast, no watermark]`.
+2. Wygeneruj **4 warianty eksploracji** dla kluczowego obiektu/ekranu (człowiek wybiera kierunek).
+3. Dla zwycięskiego konceptu wygeneruj *straight-angle pose sheet* (przód + bok `90°`, ewentualnie tył) jako wejście do `comfyui-local-pipeline` lub referencję dla `blender-3d-mockup`.
+4. Zapisz zatwierdzone obrazy w `art/anchors/` oraz pełne prompty w `art/prompts/<nazwa>.md` (zastosuj edycję regionu zamiast losowania od nowa).
 5. Przekaż listę plików do `art-director` (bramka **G3**) i `asset-provenance-archivist`.
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Każdy asset z `art/anchors/` ma zapisany plik promptu i dokładną nazwę modelu/wersji.
-- [ ] Brak wpalonego tekstu, ramek UI ani artefaktów dłoni/oczu/broni.
-- [ ] Tło umożliwia łatwy chroma-peel lub dalszy inpaint w lokalnym ComfyUI.
+- [ ] Brak wpalonego tekstu, ramek UI, żółtego zafarbu (*piss filter*) i niezatwierdzonych detali.
+- [ ] Czyste przezroczyste tło (NB3) lub płaski chroma-key oraz arkusz przód + bok `90°` pod animację.
 - [ ] Zgłoszono pliki do `asset-provenance-archivist` (kategoria `pre-generated` pod Steam).

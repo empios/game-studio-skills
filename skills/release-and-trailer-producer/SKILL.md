@@ -16,7 +16,7 @@ description: Przygotowuje pakiet wydawniczy Steam i itch.io: harmonogram launchu
 
 1. **Tylko zweryfikowane daty i wymiary:** Nigdy nie zgaduj wymiarów kapsuł Steamworks ani terminów festiwali (Next Fest) z pamięci — sprawdź dokumentację przed eksportem ([`references/store-specs-2026.md`](references/store-specs-2026.md)).
 2. **Wyłącznie prawdziwy gameplay:** Screeny, GIF-y i trailer pokazują rzeczywisty build (nie makiety i nie mylące obrazy AI).
-3. **Trailer z kodu zamiast zacinającego się nagrywania ekranu:** Dla gier web/HTML/WASM nagrywaj deterministycznie klatka po klatce (np. `headless` + `ffmpeg` → `1080p`), bez kursora myszy, licznika FPS ani dropów klatek.
+3. **Trailer z prawdziwych seedów zamiast zacinającego się nagrywania ekranu:** Przeskanuj np. `3000` headless seedów, wybierz najdramatyczniejsze/najzabawniejsze realne runy, nagraj deterministycznie w `60 fps` z timestampami bitów → Python + `ffmpeg` edit list (`1080p`) i wyrównanie głośności **`-14 LUFS`** (bez kursora myszy i licznika FPS).
 4. **Haczyk w pierwszych 5–10 sekundach:** Najlepszy moment rozgrywki na początku trailera i na 1–2 screenie; autoodtwarzanie na Steamie jest wyciszone — obraz musi tłumaczyć grę sam!
 5. **Polski copy sklepowy i patch notes zawsze przez `polish-editor-humanizer`.**
 

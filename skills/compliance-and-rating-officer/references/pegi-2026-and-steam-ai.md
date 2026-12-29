@@ -20,3 +20,14 @@ Nowe kryteria weszły w życie w czerwcu/lipcu 2026 r., a od października 2026 
 ## 3. RODO / GDPR i konsument (UE/PL)
 - Gry całkowicie offline / lokalne (`localStorage` / plik zapisu bez wysyłki na serwer) mają minimalny ślad RODO.
 - Jakakolwiek telemetria, crash reporter, konta, sklep lub analityka wymagają minimalizacji danych, jawnej podstawy prawnej, polityki prywatności i respektowania zakazu *dark patterns* (UE Consumer Law / DSA).
+
+## 4. Pułapki licencyjne i blokady regionalne modeli AI (stan: 10–12.2026)
+
+| Narzędzie / Model | Ryzyko / ograniczenie | Bezpieczny wybór w studiu |
+|---|---|---|
+| **`MiniMax H3`** (opcja w `GameAssetStudio`) | **Wykluczenie terytorialne UE / UK / USA / KR** (dotyczy Polski!). | **`Wan 2.2`** (Apache 2.0 na cały świat). |
+| **`Apple Depth Pro`** (wagi) | Licencja badawcza `apple-amlr` — brak zgody komercyjnej. | `hypbr synth` (MIT) / `Depth Anything V2 Small` (Apache 2.0). |
+| **Recraft / Suno / AIVA / Luma AI / Cascadeur** (free tier) | Brak praw komercyjnych (własność dostawcy, watermark, brak eksportu lub credit). | Płatny plan z archiwum licencji lub lokalne modele Apache 2.0 / MIT (np. `ACE-Step`, `Qwen-Image`, `BiRefNet`, Blender). |
+| **Midjourney** | Brak free tier; `> 1 mln USD` przychodu brutto wymaga Pro/Mega. | Nano Banana (wg warunków planu) + lokalne ComfyUI. |
+
+> **Zasada uczciwości Steamworks:** Nigdy nie ukrywaj użycia AI w formularzu Steam (nawet jeśli w sieci krążą porady, by „nie ujawniać i nie wyglądać jak AI”). Eliminuj wizualne *telle* slopu i składaj rzetelne oświadczenie AI.

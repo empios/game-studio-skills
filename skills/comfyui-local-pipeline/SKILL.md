@@ -14,23 +14,23 @@ description: Realizuje Etap 2 hybrydowego pipeline'u graficznego w lokalnym Comf
 
 ## Twarde reguły
 
-1. **Zawsze po G3:** Lokalny ComfyUI służy do skalowania i precyzyjnej obróbki **zatwierdzonej kotwicy** z subskrypcji (Nano Banana) — nie do chaotycznego szukania stylu od zera.
-2. **Wersjonowane workflowy API:** Eksportuj każdy pipeline w formacie *Save (API Format)* do `art/comfyui/<cel>_api.json` i odnotuj nazwy checkpointu, LoRA, ControlNet, IP-Adapter i custom nodes.
-3. **Blokada seeda i powtarzalność:** Używaj jawnych seedów (`scripts/comfyui_batch.py`) i cache'owania pośrednich etapów; zapisuj metadane każdego batchu (`*.run.json`), żeby móc zregenerować pojedynczy kadr bez niszczenia reszty.
-4. **Spójność ponad różnorodność:** Przekazuj *anchor frame* przez IP-Adapter / img2img / ControlNet (pose/depth/canny) i niskie `denoise` (`0.25–0.55` przy wariantach i inpaintingu).
-5. **Bezpieczeństwo lokalnego serwera:** Domyślnie łącz się wyłącznie z `http://127.0.0.1:8188`; nie wystawiaj ComfyUI na publiczny interfejs i audytuj licencje wag checkpointów/LoRA przed użyciem komercyjnym.
+1. **Zawsze po G3 i jeden moduł naraz:** Lokalny ComfyUI służy do skalowania i precyzyjnej obróbki **zatwierdzonej kotwicy** z subskrypcji (Nano Banana). Buduj **po jednym propie/module naraz**, żeby nie rozjechać jakości całego pokoju.
+2. **Buforowanie *latent* + *conditioning* i wersjonowane API:** Eksportuj każdy pipeline (*Save API Format*) do `art/comfyui/<cel>_api.json`. Buforuj źródłowy *latent* i pozytywny/negatywny *conditioning* kotwicy, aby edytować **po jednej pozie naraz** (np. Flux Klein / Qwen-Image-Edit S/E/N/W + Auto-Mirror `W ← E`) z podglądem różnicy względem kotwicy.
+3. **Blokada seeda, tiling i 9-slice (`inkwell-io`):** Używaj jawnych seedów (`scripts/comfyui_batch.py`). Do bezszwowych kafelków i ramek UI stosuj węzły **`Elzean/comfyui-inkwell-io`** (podgląd `2×2` / *half-offset* także na Krea2 oraz *9-Slice UI Generator*), a do wycięć zamiast brudnego green-screenu — **`BiRefNet`**.
+4. **Spójność ponad różnorodność i VFX flipbooki:** Utrzymuj `denoise 0.25–0.55` przy wariantach. Dla efektów wizualnych generuj **8-klatkowy arkusz na płaskiej magencie** → cięcie + *chroma-peel* + *palette snap* + zachowanie ziarna papieru (`12 fps`).
+5. **Bezpieczeństwo lokalne i blokada regionalna UE/PL:** Łącz się wyłącznie z `http://127.0.0.1:8188`. Do lokalnego wideo/animacji (np. w `JaySpiffy/GameAssetStudio`, MIT, 126 narzędzi MCP) używaj **wyłącznie modeli globalnych Apache 2.0/MIT** (`Qwen-Image`, `BiRefNet`, **`Wan 2.2`**). **Nie używaj `MiniMax H3` — wyklucza UE/Polskę, UK, USA i Koreę Płd.!**
 
 ## Workflow
 
-1. Odbierz zatwierdzony `art/anchors/*.png` i dobierz odpowiedni typ workflowu (`img2img` / `inpaint` / `tileable` / `upscale` / `controlnet-pose`).
+1. Odbierz zatwierdzony `art/anchors/*.png` i dobierz typ workflowu (`img2img` / `latent-edit` / `tileable` / `9-slice` / `vfx-flipbook` / `wan22-clip`).
 2. Przetestuj uruchamialność przez `scripts/comfyui_batch.py --dry-run` bez obciążania GPU.
 3. Wygeneruj serię próbną (`--count 2`), oceń wizualnie względem *anchor frame* i `art/art-bible.md`.
-4. Uruchom produkcyjny batch, zapisując `*.run.json` z dokładnymi seedami, promptem i wersją modelu.
-5. Przekaż surowe arkusze do `sprite-and-atlas-engineer` (jeśli sprite/atlas) lub bezpośrednio do `asset-provenance-archivist`.
+4. Uruchom produkcyjny batch, zapisując `*.run.json` z dokładnymi seedami, promptem, `denoise` i wersją modelu/LoRA.
+5. Przekaż surowe arkusze do `sprite-and-atlas-engineer` lub `environment-and-tilemap-2d-artist` oraz metadane do `asset-provenance-archivist`.
 
 ## Check-lista odbioru (DoD)
 
-- [ ] `workflow_api.json` zapisany w repo razem z listą modeli/LoRA i licencji.
+- [ ] `workflow_api.json` zapisany w repo razem z listą modeli/LoRA i ich licencji (brak `MiniMax H3` dla UE/PL!).
 - [ ] Każdy wygenerowany plik ma zapisany `seed`, `prompt`, `denoise` i źródłowy *anchor frame*.
-- [ ] Brak artefaktów szwu (dla tekstur *tileable*) i zgodność oświetlenia z `art-bible.md`.
+- [ ] Tekstury *tileable* sprawdzone na siatce `2×2` / `3×3`, a sprite’y na czystym wycięciu (`BiRefNet` / NB3 alpha / chroma).
 - [ ] Pliki przekazane do `asset-provenance-archivist` (kategoria `pre-generated`).

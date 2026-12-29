@@ -22,14 +22,14 @@ description: Tworzy czytelne efekty wizualne i shadery 2D/3D (cząsteczki SoA, r
 
 ## Workflow
 
-1. Zdefiniuj listę efektów wg priorytetu: *gameplay-critical* (pocisk, obrażenia, hazard) vs *ambient* (kurz, mgła, ziarno).
+1. Zdefiniuj listę efektów wg priorytetu: *gameplay-critical* (pocisk, obrażenia, hazard) vs *ambient* (kurz, mgła, ziarno). Dla stylizowanego 2D rozważ **8-klatkowy flipbook na płaskiej magencie (`12 fps`, z ziarnem papieru)** zamiast generycznych cząsteczek.
 2. Zaimplementuj emiter/shader z jawnym limitem cząsteczek i parametrami w stałych/danych.
-3. Sprawdź czytelność w skali szarości oraz przy najbardziej zatłoczonej walce (stress test).
-4. Przekaż do `game-accessibility-auditor` (test błysków) i `save-input-and-perf-engineer` (koszt renderu).
+3. Sprawdź efekty **w tempie `0.4×`** oraz w nocy i na jasnym niebie: czy złote iskry nie zielenieją przy zanikaniu (chłódź przez przygaszoną czerwień → czerń), czy nieoświetlone eliksiry nie świecą mocniej niż pochodnie i czy cienkie smugi strzał nie znikają na niebie.
+4. Przekaż do `game-accessibility-auditor` (test błysków) i `save-input-and-perf-engineer` (koszt renderu w `ms`).
 
 ## Check-lista odbioru (DoD)
 
 - [ ] Brak efektów przekraczających `3 Hz` migania pełnoekranowego.
 - [ ] Prealokowany limit puli cząsteczek bez spadku FPS poniżej celu.
-- [ ] Najważniejsze obiekty rozgrywki pozostają wyraźne pośród VFX.
+- [ ] Efekty obejrzane w tempie `0.4×` (w nocy i na jasnym tle); kluczowe hitboxy pozostają wyraźne.
 - [ ] Kod/shader nie zgłasza ostrzeżeń kompilacji w konsoli.

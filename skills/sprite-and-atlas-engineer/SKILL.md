@@ -14,27 +14,27 @@ description: Przetwarza surowe arkusze 2D z ComfyUI lub ręczne w gotowe zasoby 
 
 ## Twarde reguły
 
-1. **Nigdy nie zmieniaj surowych źródeł:** Trzymaj oryginały w `art/raw/`, zapisuj wyniki do `assets/sprites/` lub `web/assets/`.
-2. **Automatyczne cięcie i chroma-peel:** Używaj `scripts/sprite_tools.py` (Pillow) zamiast ręcznego wycinania na oko — zachowasz powtarzalność przy regeneracji klatki.
-3. **Wyrównanie *baseline* / pivotów:** Wszystkie klatki jednej postaci muszą mieć ten sam rozmiar komórki i spójny punkt zaczepienia stóp (np. `pivot=(0.5, 1.0)`), inaczej animacja „drży”.
-4. **Inspekcja *contact sheet* obowiązkowa:** Zawsze obejrzyj `contact_sheet.png` (powiększony podgląd na ciemnym i jasnym tle szachownicy), żeby wyłapać fioletową/zieloną obwódkę (*halo*) lub ucięte kończyny.
-5. **Konwersja końcowa do WebP z budżetem:** Dla web/WASM zapisuj lean WebP (`quality=84–90`), a dla pixel artu bezstratny PNG/WebP z filtrowaniem `nearest`.
+1. ***„Prompts are requests, not constraints”*:** Nie ufaj promptom w kwestii dokładnej palety, grubości obrysu ani wyrównania — **wymuszaj je deterministycznie kodem na wyjściu** (`scripts/sprite_tools.py`, OKLab/sRGB snap). Trzymaj oryginały w `art/raw/`.
+2. **Czyste wycinanie, *pixel-snap* i *unfaker*:** Dla pixel artu generuj **wyżej**, potem zmniejszaj na `32/48/64 px` z usuwaniem mikseli (**`Hugo-Dz/spritefusion-pixel-snapper`**, `Neural Pixelate V2` lub `unfaker` `2×2` open/close). W silniku skaluj **wyłącznie całkowitymi krotnościami nearest-neighbor** (`3×`, `4×`).
+3. **Rozłączne rampy paletowe i 2D PBR (*palette-native lighting*):** Gdy używasz oświetlenia 2D, nie dziel jednego koloru między różnymi materiałami (inaczej nie da się ich posegmentować!) — przypisz rozłączne rampy `(rząd, krok)` + **neutralny balans bieli** i mapy `normal/roughness/emissive` (pochylenie normal `~30°`; przy świetle przesuwaj o `±1` krok po rampie, poza końcem → obrys).
+4. **Wypal *clipping alpha* PRZED kwantyzacją i ruch w silniku:** Dla warstwowego ekwipunku scal kanały alpha maskujące przed finalną kwantyzacją (normal mapa traktuje ciało+ubranie jak jedną bryłę). Wyrównuj *baseline* stóp (`pivot=(0.5, 1.0)`) — **ruch środka ciężkości obsługuje silnik, nie arkusz sprite’ów**.
+5. **Inspekcja *contact sheet* i format:** Zawsze obejrzyj `contact_sheet.png` na ciemnym i jasnym tle szachownicy (najgorszy kierunek najpierw). Dla web/WASM zapisuj lean WebP (`quality=84–90`), a dla pixel artu bezstratny PNG/WebP z filtrowaniem `nearest`.
 
 ## Workflow
 
-1. Sprawdź siatkę (`cols × rows`) oraz kolor tła chroma-key (`magenta` lub `green`).
+1. Sprawdź siatkę (`cols × rows`) i źródło przezroczystości (NB3 alpha / `BiRefNet` / `magenta` lub `green`).
 2. Uruchom:
    ```sh
    python3 scripts/sprite_tools.py slice-and-peel <sheet.png> \
      --cols 4 --rows 1 --key magenta --out <out_dir>
    ```
-3. Wygenerowany `contact_sheet.png` obejrzyj wizualnie — zweryfikuj obrys, kontrast, ciągłość pozy i brak wycieków tła.
-4. Jeśli widać *spill* na krawędziach, zwiększ `--tolerance` / `--despill` i wygeneruj ponownie.
-5. Przekaż `atlas.json` + pliki WebP do `gameplay-engineer` / `asset-provenance-archivist`.
+3. Dla pixel artu przeprowadź *pixel-snap* → *powder/unfaker* → kwantyzację do rozłącznych ramp paletowych (i wypalenie *clipping alpha* dla warstw); opcjonalnie wygeneruj 2D `normal/roughness/emissive`.
+4. Obejrzyj `contact_sheet.png` (zero *halo*, ucięć i mikseli); przy *spillu* zwiększ `--tolerance` / `--despill`.
+5. Przekaż `atlas.json` + WebP/PNG (z budżetem wagi) do `gameplay-engineer` / `asset-provenance-archivist`.
 
 ## Check-lista odbioru (DoD)
 
-- [ ] Wszystkie klatki mają identyczne wymiary i poprawny kanał alfa (zero *halo*).
-- [ ] Plik `atlas.json` pasuje do liczby klatek i nazw klipów w silniku.
-- [ ] Obejrzano `contact_sheet.png` na ciemnym tle kontrolnym.
-- [ ] Waga końcowa WebP/PNG mieści się w budżecie `art-bible.md`.
+- [ ] Wszystkie klatki mają identyczne wymiary, stały pivot stóp i czysty kanał alfa (zero *halo* i mikseli).
+- [ ] Pixel art skalowany wyłącznie całkowitymi krotnościami `nearest` (zweryfikowana siatka `1×`).
+- [ ] Jeśli sprite jest oświetlany w 2D: neutralny WB, rozłączne rampy paletowe i 2D `normal/roughness/emissive`.
+- [ ] Obejrzano `contact_sheet.png` na ciemnym tle; waga plików mieści się w budżecie `art-bible.md`.

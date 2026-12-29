@@ -17,7 +17,7 @@ description: Prowadzi rejestr pochodzenia i licencji każdego assetu (assets/pro
 1. **Zero anonimowych plików w buildzie:** Każdy plik graficzny/dźwiękowy/font/3D w `assets/` lub `web/assets/` musi mieć wpis w `provenance-ledger.json` (szablon: `templates/assets-provenance-ledger.example.json`).
 2. **Klasyfikacja pod Steamworks AI Disclosure (01.2026):** Rozróżniaj dokładnie: `none` (proceduralny skrypt / ręczne / CC0), `pre-generated` (Nano Banana / ComfyUI dostarczone w buildzie), `live-generated` (AI działające podczas gry!).
 3. **Pełny łańcuch dla hybrydowego artu:** Jeśli obraz przeszedł Nano Banana → ComfyUI → edycja ręczna / Pillow, zapisz **wszystkie** etapy i pole `humanWork`.
-4. **Czerwona flaga licencyjna:** Natychmiast blokuj pliki bez znanej licencji komercyjnej oraz artefakty o licencji `AGPL-3.0` / `NC` (non-commercial) / `SA` niekompatybilne z zamkniętą grą.
+4. **Czerwona flaga licencyjna i regionalna (UE/PL):** Natychmiast blokuj `AGPL-3.0`, `NC`/`SA`, wagi badawcze **`apple-amlr`** (np. `Apple Depth Pro`), moduły wykluczające UE/Polskę (**`MiniMax H3` wyklucza UE/UK/USA/KR!**) oraz darmowe plany bez praw komercyjnych (m.in. **Recraft, Suno, AIVA, Luma AI, Cascadeur**). Szczegóły: `skills/compliance-and-rating-officer/references/pegi-2026-and-steam-ai.md`.
 
 ## Workflow
 

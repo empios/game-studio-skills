@@ -17,8 +17,9 @@ description: Projektuje i buduje dopracowane, diegetyczne UI wewnątrz gry (HUD,
 ## 1. Doktryna anty-kliszowa
 
 - **Bez klonów gatunkowych:** Nie kopiuj estetyki Hearthstone (owalne portrety, niebieskie kryształy, błyszczące złoto) do horroru, sci-fi ani gier taktycznych.
-- **Zero fioletowego AI-slopu:** Bez neonowego fioletu, tęczowych obramowań, gradientowych nagłówków i pulsujących pigułek.
-- **Diegetyka z umiarem:** Paski, sloty i ostrzeżenia powinny wyglądać jak sprzęt lub dokumentacja świata gry (np. segmentowane ogniwa, wytłoczone karty, szkło radaru) — bez zasłaniania danych.
+- **Zero fioletowego AI-slopu i ścian tekstu:** Bez neonowego fioletu, tęczowych obramowań, gradientowych nagłówków, pulsujących pigułek ani *„paragraphs of purple text”* — podawaj krótkie, skanowalne wartości z czytelnym wyróżnieniem odstępstw (na kartach: krótki efekt na przodzie, notatka fabularna na rewersie!).
+- **„Draw the UI like a sprite”:** W pixel arcie i stylizowanym 2D dawaj ramkom UI tę samą skalę pikseli (wyłącznie całkowitą, np. `4×` w 1080p), obrys `1 art-pixel`, ścięte rogi i światło z lewego górnego rogu co sprite’y — menu nie może „wisieć” nad grą.
+- **Diegetyka z umiarem (bez tanich hintów):** Zamiast luźnych podpowiedzi (`"E / Space: next"`) używaj diegetycznych fiszek/malowanych keycapów osadzonych w świecie gry — bez zasłaniania danych.
 - **Zero kolizji tekstu:** Jawne prostokąty przy `1280×720` (`margin >= 16px`, `gap >= 8px`, `tabular-nums` dla liczb dynamicznych).
 
 ## 2. System 3-warstwowych tokenów i motywów

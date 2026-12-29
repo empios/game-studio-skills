@@ -2,6 +2,16 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.2.0] - 2026-12-29
+
+### Dodane i ulepszone (warstwa graficzna anty-slop z `r/aigamedev`)
+- **`art-director` (+ `references/anti-kitbash-rulings.md`) & `templates/art-bible.md`:** wybór z 3 kierunków, *one surface language*, *planned vs grown*, 3 skale detalu, *tied loose ends*, wspólny *color grade*, pomiar nasycenia *as drawn*, `Today | Halfway | Full`, ranking `fits/borderline/misfit` po częstotliwości ekranowej oraz dziennik `Kept as they are` + datowane `Rulings`.
+- **`concept-gen-subscription` & `comfyui-local-pipeline`:** przewaga alpha BG w Nano Banana 3, neutralny balans bieli (zero „piss filter”), arkusze `0°/90°`, buforowanie *latent/conditioning*, `Elzean/comfyui-inkwell-io` (`2×2` / 9-slice), `GameAssetStudio`/`Wan 2.2` (Apache 2.0), `BiRefNet`, 8-klatkowe flipbooki VFX na magencie oraz **blokada regionalna `MiniMax H3` (UE/PL)**.
+- **`environment-and-tilemap-2d-artist`, `character-and-animation-2d-artist`, `sprite-and-atlas-engineer`:** ślady aktywności i brak okręgów z kodu, tabele bitów, *ghost strips*/łuki/`foot slide < 3 mm`, ekwipunek modularny / 3D-to-2D, `spritefusion-pixel-snapper` / *unfaker*, rozłączne rampy paletowe z 2D PBR i wypalanie *clipping alpha* przed kwantyzacją.
+- **`blender-3d-mockup` & `blender-3d-production`:** widok bez obrysu (wykrywa szpary), `>= 3` pętle krawędzi na każdym stawie przed riggingiem, *look-dev pass* przeciw `roughness = 1.0`, `wrong-nebula/hypbr` (MIT/Apache 2.0 vs blokada `apple-amlr`).
+- **`ui-wireframe-mockup`, `game-ui-designer`, `vfx-and-shader-artist`, `playtest-visual-reviewer`, `release-and-trailer-producer`:** reguła 4 mockupów UI, *„draw UI like a sprite”*, zakaz ścian fioletowego tekstu i tanich hintów, audyt VFX w `0.4×`, testy noc/pogoda/stany + *golden captures*, trailer z `3000` headless seedów (`-14 LUFS`).
+- **`asset-provenance-archivist` & `compliance-and-rating-officer`:** tabela pułapek free-tier (Recraft/Suno/AIVA/Luma/Cascadeur/Midjourney), blokady `MiniMax H3` (UE/PL) i `apple-amlr`, oraz bezwzględne uczciwe Steamworks AI Disclosure.
+
 ## [1.1.0] - 2026-12-29
 
 ### Dodane
