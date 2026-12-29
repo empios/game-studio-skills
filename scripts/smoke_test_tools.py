@@ -351,6 +351,24 @@ def main() -> int:
         ])
         assert "OK: selftest passed" in out_race.stdout, out_race.stdout
 
+        # 18. scan_takeover.py (brownfield G0 scanner detects stack, legacy risk & Date.now)
+        fake_repo = tmp / "legacy_web_rpg"
+        (fake_repo / "locales").mkdir(parents=True)
+        (fake_repo / "package.json").write_text("{}", encoding="utf-8")
+        (fake_repo / "schema.sql").write_text("CREATE TABLE t (id INT);", encoding="utf-8")
+        (fake_repo / "app.js").write_text("const t = Date.now(); localStorage.setItem('auth_token', 'x');", encoding="utf-8")
+        (fake_repo / "hero.png").write_bytes(b"png")
+        (fake_repo / "locales" / "pl.json").write_text(json.dumps({"a": {"text": "Hej"}}), encoding="utf-8")
+        out_scan = run([
+            sys.executable, "skills/takeover-and-baseline-auditor/scripts/scan_takeover.py",
+            str(fake_repo),
+        ])
+        scan_data = json.loads(out_scan.stdout)
+        assert scan_data["recommendedProfile"] == "web-rpg", scan_data
+        assert scan_data["unknownLegacyRisk"] is True, scan_data
+        assert scan_data["unhumanizedLocaleKeys"]["locales/pl.json"] == 1, scan_data
+        assert len(scan_data["riskHints"]) == 2, scan_data
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

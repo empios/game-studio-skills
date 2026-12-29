@@ -23,7 +23,7 @@ description: Prowadzi komunikację ze społecznością, prasą i twórcami od po
 ## Workflow
 
 1. Skonfiguruj prostą strukturę Discorda (`#announcements`, `#playtest`, `#bug-reports`, `#feedback`, zasady + podstawowa moderacja).
-2. Zbuduj listę `marketing/creator-list.csv` wokół `3` *comps* (`nazwa, platforma, kontakt, gatunek, status, klucz`).
+2. Zbuduj listę `marketing/creator-list.csv` wokół `3` *comps* (szablon CSV i *press pitch*: [`references/creator-outreach-kit.md`](references/creator-outreach-kit.md)).
 3. Przygotuj szkic **press pitch** (`< 120` słów!), harmonogram devlogów/Steam Events i posty pod Steam Next Fest → przekaż do `polish-editor-humanizer` / `english-editor-humanizer`.
 4. Po udostępnieniu dema/premiery zbieraj pytania, najczęstsze punkty porzucenia oraz cytaty graczy (pod stronę sklepu i hotfixy).
 5. Przed każdą realną wysyłką lub publikacją przedstaw paczkę do zatwierdzenia przez człowieka.

@@ -26,7 +26,7 @@ description: "Wejście 1 studia (przejęcie gry w trakcie tworzenia / Brownfield
 
 ## Workflow
 
-1. **Snapshot stanu:** Sprawdź strukturę repo, gałęzie, zależności, narzędzia CI, build/uruchomienie i wykonaj `baseline` zrzutów ekranu (`1280×720` / `1280×800`).
+1. **Snapshot stanu:** Uruchom [`scripts/scan_takeover.py`](scripts/scan_takeover.py) `<sciezka-repo>` (tylko odczyt — wykrywa stack, brakujące artefakty, `UNKNOWN_LEGACY` i ryzyka `Date.now()`/`localStorage`), a następnie zabezpiecz punkt powrotu (`git tag`) i `baseline` zrzutów (`1280×720` / `1280×800`).
 2. **Odtwórz *Reverse Brief* (As-Is):** Jeśli brakuje `design/game-brief.md`, `mood-dossier.md` lub `art/art-bible.md`, zapisz ich skrótową wersję z tego, co **już istnieje** w grze (i wypisz sprzeczności).
 3. **Wypełnij [`templates/takeover-audit.md`](../../templates/takeover-audit.md):**
    - oceń każdą bramkę `G1–G6`,

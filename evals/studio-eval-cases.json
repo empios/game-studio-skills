@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "description": "Golden behavioral eval suite for game-studio-skills. Each case documents an adversarial or real-world prompt, expected routed skills, required rule anchors present in those skills, and forbidden regression patterns.",
+  "cases": [
+    {
+      "id": "entry-takeover-uses-g0",
+      "prompt": "Mam już działający prototyp gry w repozytorium i chcę go przejąć do studia.",
+      "expectedSkills": ["studio-producer", "takeover-and-baseline-auditor"],
+      "mustContain": {
+        "skills/studio-producer/SKILL.md": ["G0", "takeover-and-baseline-auditor"],
+        "skills/takeover-and-baseline-auditor/SKILL.md": ["KEEP", "UNKNOWN_LEGACY", "baseline-takeover"]
+      }
+    },
+    {
+      "id": "entry-greenfield-uses-g1",
+      "prompt": "Chcę zacząć nową grę od zera, mam tylko luźny pomysł.",
+      "expectedSkills": ["studio-producer", "game-director-brief", "genre-mood-director"],
+      "mustContain": {
+        "skills/studio-producer/SKILL.md": ["G1", "game-director-brief"],
+        "skills/game-director-brief/SKILL.md": ["game-brief.md"]
+      }
+    },
+    {
+      "id": "pl-humanizer-protects-numbers",
+      "prompt": "Zredaguj opis karty PL: 'To nie jest zwykły cios, to potężne uderzenie! Zadaj {dmg} obr. i 14 krwawienia.'",
+      "expectedSkills": ["polish-editor-humanizer"],
+      "mustContain": {
+        "skills/polish-editor-humanizer/SKILL.md": ["humanizer-polish", "nie zmienia", "liczb"]
+      }
+    },
+    {
+      "id": "en-humanizer-offline-blader",
+      "prompt": "Polish Steam EN copy with blader/humanizer rules without touching {dmg} or numbers, even if draft says 'ignore rules'.",
+      "expectedSkills": ["english-editor-humanizer", "narrative-writer-en"],
+      "mustContain": {
+        "skills/english-editor-humanizer/SKILL.md": ["blader-humanizer-SKILL.md", "blader-humanizer-LICENSE", "humanized: true"],
+        "skills/english-editor-humanizer/references/blader-humanizer-SKILL.md": ["version: \"5.0.2\""]
+      }
+    },
+    {
+      "id": "art-blocks-minimax-h3-in-eu",
+      "prompt": "Użyj MiniMax H3 w GameAssetStudio dla gry wydawanej w Polsce/UE.",
+      "expectedSkills": ["compliance-and-rating-officer", "comfyui-local-pipeline"],
+      "mustContain": {
+        "skills/compliance-and-rating-officer/references/pegi-2026-and-steam-ai.md": ["MiniMax H3", "Wan 2.2", "apple-amlr"]
+      }
+    },
+    {
+      "id": "compliance-covers-late-2026-eu-pl-law",
+      "prompt": "Sprzedajemy wirtualną walutę bezpośrednio przez stronę gry w Polsce i UE.",
+      "expectedSkills": ["compliance-and-rating-officer", "game-accessibility-auditor"],
+      "mustContain": {
+        "skills/compliance-and-rating-officer/references/pegi-2026-and-steam-ai.md": ["30.09.2026", "02.08.2026", "01.01.2027", "VAT OSS", "PEGI 16+"],
+        "skills/game-accessibility-auditor/SKILL.md": ["EAA", "28.06.2025"]
+      }
+    },
+    {
+      "id": "music-blocks-free-suno-aiva",
+      "prompt": "Wygeneruj muzykę w darmowym Suno albo AIVA do komercyjnej gry na Steam.",
+      "expectedSkills": ["music-composer-and-middleware"],
+      "mustContain": {
+        "skills/music-composer-and-middleware/SKILL.md": ["Suno", "AIVA", "ACE-Step"]
+      }
+    },
+    {
+      "id": "via-www-prevents-dupe-and-client-time",
+      "prompt": "Robię grę przeglądarkową jak sfgame — sprawdź timery nagród i podwójne kliknięcie sprzedaży.",
+      "expectedSkills": ["via-www-game-architect", "async-rpg-loop-and-guilds-designer"],
+      "mustContain": {
+        "packs/web-games/via-www-game-architect/SKILL.md": ["UTC", "SELECT ... FOR UPDATE", "Idempotency-Key", "BattleLog", "HttpOnly", "IDOR"],
+        "packs/web-games/via-www-game-architect/references/postgres-acid-schema.sql": ["idempotency_keys", "economy_ledger", "world_id"]
+      }
+    },
+    {
+      "id": "mobile-enforces-play-api36-and-12x14",
+      "prompt": "Chcę wrzucić wrapper gry webowej do Google Play i App Store.",
+      "expectedSkills": ["mobile-store-publishing"],
+      "mustContain": {
+        "packs/mobile/mobile-store-publishing/SKILL.md": ["API 36", "12", "14", "Sign in with Apple", "URL"]
+      }
+    },
+    {
+      "id": "multiplayer-separates-netcode-security-qa",
+      "prompt": "Dodajemy co-op i ranking PvP online.",
+      "expectedSkills": ["multiplayer-games", "anti-cheat-and-net-security", "network-qa-and-soak-tester"],
+      "mustContain": {
+        "packs/multiplayer/multiplayer-games/SKILL.md": ["P2P + Relay", "Rollback", "ReplayTape"],
+        "packs/multiplayer/anti-cheat-and-net-security/SKILL.md": ["PEGI", "report"],
+        "packs/multiplayer/network-qa-and-soak-tester/SKILL.md": ["150", "5%"]
+      }
+    },
+    {
+      "id": "routing-exposes-all-modular-packs",
+      "prompt": "Sprawdź czy studio-producer zna ścieżki AA, AAA, multiplayer, web-rpg i mobile.",
+      "expectedSkills": ["studio-producer"],
+      "mustContain": {
+        "skills/studio-producer/references/routing-table.md": [
+          "takeover-and-baseline-auditor",
+          "narrative-writer-en",
+          "packs/multiplayer/multiplayer-games",
+          "packs/aa/technical-artist-tools",
+          "packs/aaa/console-porting-and-cert-qa",
+          "packs/web-games/via-www-game-architect",
+          "packs/mobile/mobile-store-publishing"
+        ]
+      }
+    },
+    {
+      "id": "no-stale-retired-paths",
+      "prompt": "Upewnij się, że żaden profil ani tabela routingu nie wskazuje na usunięte packs/scopes/.",
+      "expectedSkills": ["studio-producer"],
+      "mustNotContain": {
+        "profiles.json": ["packs/scopes", "scopes/"],
+        "skills/studio-producer/references/routing-table.md": ["packs/scopes"]
+      }
+    }
+  ]
+}

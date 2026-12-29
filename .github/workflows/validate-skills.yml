@@ -29,5 +29,8 @@ jobs:
       - name: Compile-check all Python scripts
         run: python3 -m py_compile scripts/*.py skills/*/scripts/*.py packs/*/*/scripts/*.py
 
+      - name: Run studio contract evals
+        run: python3 scripts/run_evals.py
+
       - name: Smoke-test deterministic helper scripts
         run: python3 scripts/smoke_test_tools.py

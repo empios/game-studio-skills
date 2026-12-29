@@ -22,7 +22,7 @@ description: Projektuje minimalną, zgodną z RODO (opt-in / anonimową) telemet
 
 ## Workflow
 
-1. Zdefiniuj `analytics/event-schema.json` (max `10–20` kluczowych zdarzeń z typami pól i pytaniem decyzyjnym).
+1. Zdefiniuj `analytics/event-schema.json` (szablon: [`references/event-schema.example.json`](references/event-schema.example.json), max `10–20` zdarzeń z pytaniem decyzyjnym i brakiem PII).
 2. Zweryfikuj schemat z `compliance-and-rating-officer` (polityka prywatności, zgoda/opt-out, brak PII).
 3. Podczas dema/Next Fest/premiery przeanalizuj lejek FTUE, najczęstsze zgony i *pick rate* przedmiotów/kart → przekaż rekomendacje do `level-designer` i `economy-balancer`.
 4. Przygotuj i utrzymuj `release/post-launch-hotfix.md` (progi reakcji, kanał `beta`, notatki *patch notes* przez humanizery PL/EN).

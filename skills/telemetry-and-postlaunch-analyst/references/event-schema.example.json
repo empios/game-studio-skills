@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "1.0.0",
+  "gdprPolicy": "anonymous-opt-in-no-pii",
+  "events": [
+    {"name": "session_start", "props": ["app_version", "os_family"], "decisionQuestion": "Czy rośnie liczba crashy lub porzuceń na konkretnej platformie?"},
+    {"name": "ftue_step_complete", "props": ["step_id", "elapsed_s"], "decisionQuestion": "Na którym kroku pierwszych 5 minut odpada > 20% graczy?"},
+    {"name": "run_start", "props": ["mode", "build_archetype"], "decisionQuestion": "Która klasa/tryb jest najczęściej wybierany na starcie?"},
+    {"name": "run_end", "props": ["result", "duration_s", "floor_or_level"], "decisionQuestion": "Czy mediana czasu runu mieści się w założeniu game-brief.md?"},
+    {"name": "death_cause", "props": ["enemy_or_hazard_id", "level_id"], "decisionQuestion": "Czy jeden przeciwnik/pułapka powoduje nieproporcjonalną liczbę zgonów?"},
+    {"name": "item_pick_rate", "props": ["item_id", "offered_count", "picked_count"], "decisionQuestion": "Które przedmioty/karty mają pick rate < 5% lub > 80%?"},
+    {"name": "settings_changed", "props": ["setting_key", "new_value"], "decisionQuestion": "Czy gracze masowo ściszają audio albo wyłączają screen shake?"},
+    {"name": "locale_selected", "props": ["locale"], "decisionQuestion": "Które języki wymagają priorytetu LQA / aktualizacji?"},
+    {"name": "error_crash", "props": ["app_version", "os_family", "error_code"], "decisionQuestion": "Czy po patchu pojawił się regres crash rate (> 1% sesji)?"}
+  ]
+}

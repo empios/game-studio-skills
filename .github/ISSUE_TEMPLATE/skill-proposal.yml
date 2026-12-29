@@ -1,0 +1,34 @@
+name: Skill Proposal / Update
+description: Zgłoś nowy skill, poprawkę regulacji albo szablon/skrypt do game-studio-skills.
+title: "[skill] "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Docelowa paczka
+      options:
+        - skills/ (Moduł 1 — Indie)
+        - packs/aa/ (Moduł 2 — AA)
+        - packs/aaa/ (Moduł 3 — AAA)
+        - packs/multiplayer/
+        - packs/web-games/
+        - packs/mobile/
+        - packs/genres/ or packs/engines/
+        - evals/ or scripts/
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: Zakres i uzasadnienie
+      description: Jaką jedną czynność pokrywa zmiana i czego NIE robi (negative space)?
+    validations:
+      required: true
+  - type: textarea
+    id: dod
+    attributes:
+      label: Bramka / kryterium odbioru (DoD)
+      description: Jak zweryfikować wynik (test, skrypt, check-lista)?
+    validations:
+      required: false

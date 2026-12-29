@@ -24,7 +24,7 @@ description: Projektuje i utrzymuje CI/CD samej gry (nie tylko skilli): automaty
 
 1. Zdefiniuj matrycę docelowych platform i rozmiarów paczek z `save-input-and-perf-engineer`.
 2. Utwórz pipeline CI budujący i testujący artefakty przy każdym PR/tagu oraz zachowujący *build manifest* (`version`, `gitSha`, `date`, `checksum`).
-3. Skonfiguruj skrypty deployu (`butler push` / `steamcmd +run_app_build`) oraz kanały `internal → playtest → release`.
+3. Skonfiguruj skrypty deployu na bazie [`references/ci-and-deploy-templates.md`](references/ci-and-deploy-templates.md) (`butler push` / `steamcmd +run_app_build`) oraz kanały `internal → playtest → release`.
 4. Podepnij opcjonalny *crash reporter* i zweryfikuj symbolikację stack trace’ów z testowego crasha.
 5. Przekaż zielony build z sumą SHA-256 do `playtest-visual-reviewer` i `release-and-trailer-producer`.
 

@@ -2,6 +2,19 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [2.0.0] - 2026-12-29
+
+### Dodane (Fala 3 — testy kontraktowe `evals/`, skaner `G0`, szablony i higiena repo)
+- **`evals/studio-eval-cases.json` + `scripts/run_evals.py` (podpięte do CI!):** `12` złotych przypadków weryfikujących niezmienniki routingu (`G0` vs `G1`), blokady (`MiniMax H3`, `apple-amlr`, `Suno/AIVA` free tier), prawo UE/PL (`30.09.2026`, `02.08.2026`, `01.01.2027`, `EAA`), lokalnego `blader/humanizer` v5.0.2, `packs/web-games`, `packs/mobile` oraz spójność wszystkich `10` profili w `profiles.json`.
+- **`skills/takeover-and-baseline-auditor/scripts/scan_takeover.py`:** deterministyczny skaner *read-only* dla bramki **`G0`** (wykrywa stack, brakujące artefakty `G1–G6`, `UNKNOWN_LEGACY`, brak `humanized: true`, ryzyka `Date.now()`/`localStorage` i rekomenduje profil + bramkę wejścia; test `#18` w `smoke_test_tools.py`).
+- **Gotowe szablony i rozszerzenia (`references/`):**
+  - `skills/build-and-devops-engineer/references/ci-and-deploy-templates.md` (`butler`, SteamPipe `.vdf`, `build-manifest.json`),
+  - `skills/telemetry-and-postlaunch-analyst/references/event-schema.example.json` (`9` zdarzeń bez PII z `decisionQuestion`),
+  - `skills/community-pr-and-creator-manager/references/creator-outreach-kit.md` (`creator-list.csv` + *press pitch* EN `< 120` słów),
+  - pogłębienie obu pakietów gatunkowych (`packs/genres/deckbuilder-roguelite`, `packs/genres/topdown-survival-horror`).
+- **Higiena publicznego repo:** `CONTRIBUTING.md`, `SECURITY.md`, `.github/ISSUE_TEMPLATE/skill-proposal.yml`.
+- Zaktualizowane dwujęzyczne `README.md` (`71` skilli, `21` skryptów Python, `10` profili, `evals/`).
+
 ## [1.11.0] - 2026-12-29
 
 ### Dodane (Fala 2 — szablony i testy pod gry *via WWW* + `packs/mobile/`)

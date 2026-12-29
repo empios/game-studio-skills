@@ -49,7 +49,7 @@ def resolve_items(skills_csv: str, packs_csv: str) -> list[tuple[str, Path]]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Sync game-studio-skills into a target project.")
     parser.add_argument("--target", required=True, help="Target skills directory in the game repo")
-    parser.add_argument("--profile", default="", help="Named module profile from profiles.json (indie, indie-core, indie-blood, web-rpg, multiplayer, aa, aa-multiplayer, aaa)")
+    parser.add_argument("--profile", default="", help="Named module profile from profiles.json (indie, indie-core, indie-blood, mobile, web-rpg, web-rpg-mobile, multiplayer, aa, aa-multiplayer, aaa)")
     parser.add_argument("--skills", default="", help="Comma-separated skill slugs (or ALL)")
     parser.add_argument("--packs", default="", help="Comma-separated pack paths, e.g. engines/blood-engine")
     parser.add_argument("--dry-run", action="store_true", help="Print actions without modifying files")
