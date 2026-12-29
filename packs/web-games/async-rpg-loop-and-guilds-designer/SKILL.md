@@ -33,7 +33,7 @@ description: "Pakiet gier via WWW (styl sfgame): projektuje krótką pętlę ses
 
 1. Zdefiniuj unikalny świat/klasy (z `genre-mood-director`), 4–6 głównych statystyk oraz 3–4 główne źródła i odpływy złota (*faucets & sinks*).
 2. Rozpisz dokładną pętlę `FTUE (0–5 min)` oraz dzienną rutynę (`Day 1`, `Day 7`, `Day 30`).
-3. Zaprojektuj reguły **Arena/Elo**, **Lochy/Bossy**, **Gildie/Rajdy asynchroniczne** oraz **rotację eventów weekendowych** (XP / złoto / drop / sezon — przez *remote config* bez restartu!).
+3. Zaprojektuj reguły **Arena/Elo**, **Lochy/Bossy**, **Gildie/Rajdy asynchroniczne**, modularny wygląd postaci ([`references/paper-doll-2d-spec.md`](references/paper-doll-2d-spec.md)) oraz **rotację eventów weekendowych** (XP / złoto / drop / sezon — przez *remote config* bez restartu!).
 4. Zasymuluj `sim_balance.py` dla 3 profili graczy (`casual F2P`, `hardcore F2P`, `paying`) i przekaż specyfikację do `via-www-game-architect`, `ui-wireframe-mockup` i `compliance-and-rating-officer`.
 
 ## Check-lista odbioru (DoD)

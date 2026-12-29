@@ -344,6 +344,13 @@ def main() -> int:
         web_lines = [ln for ln in out_web.stdout.splitlines() if ln.startswith("[DRY-RUN] sync ")]
         assert len(web_lines) == 49 and "packs/web-games/via-www-game-architect" in out_web.stdout, len(web_lines)
 
+        # 17. test_race_condition.py --selftest (safe endpoint == 1, vulnerable race > 1)
+        out_race = run([
+            sys.executable, "packs/web-games/via-www-game-architect/scripts/test_race_condition.py",
+            "--selftest",
+        ])
+        assert "OK: selftest passed" in out_race.stdout, out_race.stdout
+
     print("ALL HELPER SCRIPT SMOKE TESTS PASSED.")
     return 0
 

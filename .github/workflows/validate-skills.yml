@@ -27,7 +27,7 @@ jobs:
         run: python3 scripts/validate_skills.py
 
       - name: Compile-check all Python scripts
-        run: python3 -m py_compile scripts/*.py skills/*/scripts/*.py
+        run: python3 -m py_compile scripts/*.py skills/*/scripts/*.py packs/*/*/scripts/*.py
 
       - name: Smoke-test deterministic helper scripts
         run: python3 scripts/smoke_test_tools.py

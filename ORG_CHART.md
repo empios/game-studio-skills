@@ -1,6 +1,6 @@
 # Schemat organizacyjny studia (`ORG_CHART.md`)
 
-**47 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **23 skille pakietowe** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `packs/web-games`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
+**47 ról (skilli)** w **11 działach** (zamknięty Moduł 1: `indie` / `indie-core`) + **24 skille pakietowe** (`packs/aa`, `packs/aaa`, `packs/multiplayer`, `packs/web-games`, `packs/mobile`, `engines`, `genres`) — każdy pracownik ma jedno zadanie, jawne wejście (*Handoff IN*), jawne wyjście (*Handoff OUT*) i wyraźny *Negative Space*.
 
 ## Dział 0 — Kierownictwo i Produkcja (3)
 
@@ -104,7 +104,7 @@
 | `telemetry-and-postlaunch-analyst` | Telemetry & Post-Launch Analyst | `gdd-systems.md`, cele FTUE, wymogi RODO | `analytics/event-schema.json` (`<= 20` zdarzeń, brak PII), lejek FTUE, runbook *Day-1/Week-1* | Nie buduje F2P *LiveOps* ani nie zastępuje oceny prawnej |
 | `compliance-and-rating-officer` | Compliance & Rating Officer | `provenance-ledger.json`, GDD, telemetria | Szkic Steam AI Disclosure, self-check PEGI 2026, RODO, audyt licencji OSS | Nie zastępuje licencjonowanego radcy prawnego |
 
-## Pakiety modułowe (`packs/` — 23 skille ładowane per skala/projekt)
+## Pakiety modułowe (`packs/` — 24 skille ładowane per skala/projekt)
 
 ### Silniki i gatunki (3 — dodatki do Modułu 1: Indie)
 - `packs/engines/blood-engine` — `anomalyco/blood 0.0.26` (`caps: []`, `std.SoA`, `std.hot`, ABI WASM↔JS).
@@ -112,8 +112,11 @@
 - `packs/genres/topdown-survival-horror` — napięcie, zasoby światła/amunicji, pętle korytarzy.
 
 ### Gry *via WWW* (`sfgame`-like): `packs/web-games/` (2 role)
-- `via-www-game-architect` (backend *server-authoritative* REST + `PostgreSQL` ACID, leniwe timery UTC `ends_at`, `Idempotency-Key` / blokady przeciw *dupe*, serwerowy `BattleLog`, bezpieczeństwo web `HttpOnly/CSRF/CSP/IDOR`, PWA `390×844` + `1280×720`).
-- `async-rpg-loop-and-guilds-designer` (pętla sesji `2–5 min`, `FTUE < 120 s`, karczma/misje `złoto vs XP vs czas`, warta, lochy, arena/Elo, gildie asynchroniczne, krzywa `D1/D7/D30/D90`, PEGI 2026).
+- `via-www-game-architect` (backend *server-authoritative* REST + `PostgreSQL` ACID, `references/postgres-acid-schema.sql`, `references/mor-vs-stripe-eu-2026.md`, `scripts/test_race_condition.py`, bezpieczeństwo web `HttpOnly/CSRF/CSP/IDOR`, PWA `390×844` + `1280×720`).
+- `async-rpg-loop-and-guilds-designer` (pętla sesji `2–5 min`, `FTUE < 120 s`, karczma/misje `złoto vs XP vs czas`, warta, lochy, arena/Elo, gildie asynchroniczne, `references/paper-doll-2d-spec.md`, PEGI 2026).
+
+### Mobile (`Google Play` / `App Store` / *Web→Mobile*): `packs/mobile/` (1 rola)
+- `mobile-store-publishing` (`API 36`, bramka `12×14`, usuwanie konta in-app + URL, Apple `$99/rok`, *Sign in with Apple*, `ATT`, UE `DMA`, `Capacitor/TWA`).
 
 ### Dodatek sieciowy: `packs/multiplayer/` (4 role)
 - `multiplayer-games` — Lead Netcode (`P2P+Relay` vs `Authoritative` vs `Rollback` vs `Lockstep`, prediction/lag comp, *desync hash*).
@@ -144,7 +147,9 @@
 Wybieraj jednym parametrem w `scripts/sync_to_project.py --profile <nazwa>`:
 - `indie` (alias: `indie-core`) — **Moduł 1: Indie** (**47** ról w 11 działach).
 - `indie-blood` — `indie` + `engines/blood-engine` (**48**).
+- `mobile` — `indie` + `packs/mobile/*` (**48**).
 - `web-rpg` — gry *via WWW* (`sfgame`-like): `indie` + `packs/web-games/*` (**49**).
+- `web-rpg-mobile` — `web-rpg` + `packs/mobile/*` (**50**).
 - `multiplayer` — `indie` + `packs/multiplayer/*` (**51**).
 - `aa` — **Moduł 2: AA** (`indie` + `packs/aa/*` = **54**).
 - `aa-multiplayer` — `aa` + `packs/multiplayer/*` (**58**).

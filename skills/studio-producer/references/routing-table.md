@@ -68,3 +68,4 @@
 | **AAA: fizyka/ragdoll/destrukcja, mocap cleanup, facial blendshapes** | `packs/aaa/physics-mocap-and-facial-artist` |
 | **Gry via WWW (`sfgame`-like): backend ACID, `ends_at` UTC, `Idempotency`, CSRF/IDOR, PWA** | `packs/web-games/via-www-game-architect` *(`--profile web-rpg`)* |
 | **Gry via WWW (`sfgame`-like): pętla `2–5 min`, karczma, lochy, arena, gildie async** | `packs/web-games/async-rpg-loop-and-guilds-designer` |
+| **Google Play (`API 36`, `12×14`), App Store, `Sign in with Apple`, `DMA`, `Capacitor/TWA`** | `packs/mobile/mobile-store-publishing` *(`--profile mobile` / `web-rpg-mobile`)* |

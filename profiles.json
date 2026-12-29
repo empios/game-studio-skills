@@ -87,6 +87,22 @@
         "web-games/via-www-game-architect",
         "web-games/async-rpg-loop-and-guilds-designer"
       ]
+    },
+    "web-rpg-mobile": {
+      "description": "Gry via WWW + publikacja mobilna (Capacitor/TWA, Play API 36 / Apple / DMA): 47 + 2 + 1 = 50 skilli.",
+      "skills": ["ALL"],
+      "packs": [
+        "web-games/via-www-game-architect",
+        "web-games/async-rpg-loop-and-guilds-designer",
+        "mobile/mobile-store-publishing"
+      ]
+    },
+    "mobile": {
+      "description": "Moduł 1 (indie) + publikacja Google Play / Apple App Store (48 skilli).",
+      "skills": ["ALL"],
+      "packs": [
+        "mobile/mobile-store-publishing"
+      ]
     }
   }
 }

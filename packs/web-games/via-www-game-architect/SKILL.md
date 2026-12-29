@@ -36,10 +36,10 @@ description: "Pakiet gier via WWW (browser/async RPG w stylu sfgame, gladiatus, 
 ## Workflow
 
 1. Odbierz pętlę gry i listę zasobów z `async-rpg-loop-and-guilds-designer` (lub `takeover-audit.md` przy przejęciu gry).
-2. Napisz ADR stacku (np. HTTP API + `PostgreSQL` + sesje `HttpOnly` + SPA/SSR/PWA + kolejka zadań dziennych) i schemat tabel `users / characters / items / quests / battles / guilds / ledger`.
-3. Zdefiniuj kontrakt `BattleLog`, reguły `Idempotency-Key` oraz politykę `visibilitychange` / synchronizacji czasu z serwerem (`serverTimeOffset`).
-4. Uruchom testy równoległości (`10` równoległych `POST` na tę samą nagrodę/sprzedaż), testy `IDOR`/`CSRF`/`rate limit` oraz przejazd `playtest-visual-reviewer` na **`390×844` i `1280×720`**.
-5. Zepnij monitoring błędów, backup bazy danych + test odtworzenia z backupu (`build-and-devops-engineer`).
+2. Napisz ADR stacku *via WWW* w oparciu o startowy schemat [`references/postgres-acid-schema.sql`](references/postgres-acid-schema.sql) (`world_id` pod *sharding/merge*, `economy_ledger`, `idempotency_keys`, `payment_events`).
+3. Wybierz model płatności wg [`references/mor-vs-stripe-eu-2026.md`](references/mor-vs-stripe-eu-2026.md) (*MoR* vs *Stripe + VAT OSS* + PL `KSeF` `01.01.2027` + reguły EU CPC `30.09.2026`).
+4. Uruchom testy równoległości przez [`scripts/test_race_condition.py`](scripts/test_race_condition.py) (`10` równoległych `POST` na odbiór nagrody/sprzedaż), testy `IDOR`/`CSRF`/`rate limit` oraz przejazd `playtest-visual-reviewer` na **`390×844` i `1280×720`**.
+5. Zepnij monitoring błędów, backup bazy danych + test odtworzenia z backupu (`build-and-devops-engineer`). *(Dla aplikacji Android/iOS dołącz `packs/mobile/mobile-store-publishing`.)*
 
 ## Check-lista odbioru (DoD)
 

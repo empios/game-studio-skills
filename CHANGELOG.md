@@ -2,6 +2,17 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.11.0] - 2026-12-29
+
+### Dodane (Fala 2 — szablony i testy pod gry *via WWW* + `packs/mobile/`)
+- **`packs/web-games/via-www-game-architect/`:**
+  - `references/postgres-acid-schema.sql`: startowy schemat PostgreSQL (`worlds`/`world_id` pod *sharding/merge*, `accounts`, `characters`, `items`, `quests`, `battles`/`BattleLog`, `guilds`, *append-only* `economy_ledger`, `idempotency_keys`, `payment_events`).
+  - `references/mor-vs-stripe-eu-2026.md`: porównanie `MoR` vs `Stripe + VAT OSS` + `KSeF` (`01.01.2027`) + EU CPC (`30.09.2026`).
+  - `scripts/test_race_condition.py`: wielowątkowy tester współbieżności/duplikacji z wbudowanym `--selftest` (test `#17` w `smoke_test_tools.py`).
+- **`packs/web-games/async-rpg-loop-and-guilds-designer/references/paper-doll-2d-spec.md`:** specyfikacja modularnych warstw postaci 2D (`Z-index`, kotwice, maski włosów, *tint masks* pod rzadkość).
+- **`packs/mobile/mobile-store-publishing/`:** nowy pakiet dystrybucji mobilnej (`Google Play API 36`, bramka `12×14`, usuwanie konta in-app + URL, `Apple $99/rok`, *Sign in with Apple*, `ATT`, UE `DMA`, `Capacitor/TWA`).
+- Nowe profile w `profiles.json`: **`mobile`** (`48`) i **`web-rpg-mobile`** (`50`); CI kompiluje teraz również `packs/*/*/scripts/*.py`.
+
 ## [1.10.0] - 2026-12-29
 
 ### Dodane i zaktualizowane (Fala 1 — prawo UE/PL 2025–2027 + CI Node 24)
