@@ -86,7 +86,7 @@
 | `narrative-writer` | Narrative Designer & Copywriter | `game-brief.md`, `mood-dossier.md`, `gdd-systems.md` | `lore-bible.md`, dialogi, teksty kart, opisy sklepowe (szkic) | **Nie zamyka tekstu PL bez `polish-editor-humanizer` ani EN bez `english-editor-humanizer`!** |
 | `localization-manager` | Localization Lead (PL/EN/i18n) | Szkice tekstów i stringi z kodu | Klucze JSON/CSV, glosariusz, liczebniki PL, raport `check_i18n.py` | Nie zatwierdza stylu PL/EN bez redaktorów humanizer |
 | `polish-editor-humanizer` | Redaktor Języka Polskiego | Każdy tekst PL kierowany do gracza | Tekst zredagowany wg `empios/humanizer-polish` (0 zmienionych liczb!) | Nie zmienia mechaniki, efektów ani tekstu EN |
-| `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN bez AI-slopu (*0* zmienionych liczb/placeholderów, `humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
+| `english-editor-humanizer` | Redaktor Języka Angielskiego | Każdy tekst EN kierowany do gracza | Tekst EN zredagowany wg `blader/humanizer` v5.0.2 (`0` zmienionych liczb/placeholderów, `humanized: true`) | Nie zmienia mechaniki, kluczy JSON ani tekstu PL |
 
 ## Dział 10 — QA, Weryfikacja, Wydanie i Compliance (4)
 

@@ -2,6 +2,11 @@
 
 Wszystkie istotne zmiany w repozytorium `game-studio-skills`.
 
+## [1.5.1] - 2026-12-29
+
+### Ulepszone
+- **`skills/english-editor-humanizer/`** podpięty bezpośrednio pod **[`blader/humanizer`](https://github.com/blader/humanizer) v5.0.2 (MIT, © 2025 Siqi Chen)**: lokalna integracja w workflow, skrót `references/blader-humanizer-26-patterns.md` (sekcje A–F, reguły *weak alone*, ochrona przed *prompt injection* w szkicach), aktualizacja `ORG_CHART.md` i `plugin.json`.
+
 ## [1.5.0] - 2026-12-29
 
 ### Dodane
